@@ -922,7 +922,7 @@ def block_supp_recheck(paper: dict, head: str, full: bool = False) -> str:
         f"(${d[r + '.cost.full_usd']} of a ${d[r + '.cost.cap_usd']} cap, {d[r + '.cost.full_min']} minutes) plus "
         f"two smoke runs (${d[r + '.cost.smoke_usd']}). The re-check's own per-item outputs "
         "are in the public dataset [" + RECHECK_DATASET + "](https://huggingface.co/datasets/" + RECHECK_DATASET + "). Our re-run's "
-        "per-item files with the raw generated ids are not yet published. The analysis code is "
+        "per-item files with the raw generated ids are not published. The analysis code is "
         "`cgrpo-repro/recheck_analyze.py` and its output `cgrpo-repro/recheck_summary.json` in `code/`.",
     ]
     if full:
