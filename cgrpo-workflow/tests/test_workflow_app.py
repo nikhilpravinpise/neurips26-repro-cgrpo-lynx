@@ -285,10 +285,11 @@ def test_running_totals_show_every_seed_with_its_cost(tmp_path):
     ver, _ = RV.node_verify(rp2, *outs)
     cmp_, _ = RV.node_compare(rp2, ver, bud)
     _, md = RV.node_aggregate(rp2, cmp_)
-    flat = md.replace("\u00a0", " ")  # the table keeps "Seed 0" and "(5 runs)" unbroken with no-break spaces
+    flat = md.replace("\u00a0", " ")  # the table keeps "Seed 0" unbroken with no-break spaces
     assert "\u00a0" in md
-    assert "INCONCLUSIVE" in md and "FALSIFIED" in md and "$93.00 (5 runs)" in flat and "$83.00 (4 runs)" in flat
-    assert "The 2 seeds disagree" in md and "$88.00 per verdict" in md and "for 2 verdicts" in md
+    assert "INCONCLUSIVE" in md and "FALSIFIED" in md and "$83.00" in flat and "$93.00" not in flat
+    assert "The 2 seeds disagree" in md and "$83.00 per verdict" in md and "$166.00" in md and "for 2 verdicts" in md
+    assert f"Base-model eval, not part of any verdict: {run} $10.00." in md and "(5 runs)" not in flat
     assert "-2.50" in md and "-3.60" in md and "8.90" in md
     assert f"Per-item outputs and the rollout replay above: {run} only." in md
     assert EM_DASH not in md

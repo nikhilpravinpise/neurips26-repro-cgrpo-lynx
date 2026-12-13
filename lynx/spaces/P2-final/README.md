@@ -51,7 +51,7 @@ The two accuracy comparisons need a matched operating point `c*` and are not par
 
 > Claim under test, as pre-registered: at a matched operating point `c*`, LYNX is at least 3.0 percentage points (pp) more accurate than DEER, and not worse than vanilla CoT, at comparable token savings.
 
-Headline run: `lynx-minimal-seed0`. Full deviation list and run record: [REPORT.md](REPORT.md). Authors' takeaway: below, pending.
+Headline run: `lynx-minimal-seed0`. Full deviation list and run record: [REPORT.md](REPORT.md). Authors' takeaway: below.
 
 ## Figures
 
@@ -298,7 +298,7 @@ My first choice, Master Key was already reproduced by 2 other teams, LYNX uses a
 
 ## Pre-registration (published unchanged)
 
-The block below is the pre-registration text exactly as published at commit `43ad5eba`, including its own empty authors' notes section. It was compared on 2026-12-09 with the file the Hub serves at that commit: equal after normalising line endings (yes; the Hub file uses CRLF on 144 lines, this page uses LF). Its "No verdict yet" status line describes that commit and is not updated; the verdict is the badge at the top of this page. Write the takeaway and the note in the two slots above, not inside this block. It is collapsed here; click the line below to read it.
+The block below is the pre-registration text exactly as published at commit `43ad5eba`, including its own empty authors' notes section. It was compared on 2026-12-09 with the file the Hub serves at that commit: equal after normalising line endings (yes; the Hub file uses CRLF on 144 lines, this page uses LF). Its "No verdict yet" status line describes that commit and is not updated; the verdict is the badge at the top of this page. The authors' own text is in the slots above, not inside this block. It is collapsed here; click the line below to read it.
 
 <details class="prereg">
 <summary>Pre-registration text, published unchanged (click to expand)</summary>

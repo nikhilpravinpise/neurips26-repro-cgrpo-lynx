@@ -29,7 +29,8 @@ Usage:
   python build_replay.py --smoke-sample --results-dir ../results   # writes replay.sample.json
 
 The per-item outputs (completions, samples) come from one run only; every other seed contributes its verdict.json
-and the ledger_usd of its run records (train_cgrpo, train_g32, eval_cgrpo, eval_g32 and, when present, eval_base).
+and the ledger_usd of its four verdict-input run records (train_cgrpo, train_g32, eval_cgrpo, eval_g32). The
+base-model eval ledger (eval_base), when present, is recorded separately and is not part of the cost per verdict.
 """
 from __future__ import annotations
 
@@ -274,28 +275,36 @@ def training_summary(repro: Repro, rec: Dict[str, Any]) -> Dict[str, Any]:
     return out
 
 
+# Cost per verdict is the four runs the verdict is computed from. The base-model eval is reported next to it
+# and is not part of the verdict (the results page defines it the same way).
+VERDICT_STAGES = ("train_cgrpo", "train_g32", "eval_g32", "eval_cgrpo")
+BASE_EVAL_STAGE = "eval_base"
+COST_NOTE = ("Cost per verdict = sum of the run ledgers (Modal GPU seconds x rate) of the four runs the verdict is "
+             "computed from: train and eval of static GRPO (G=32) and of C-GRPO. The base-model eval is listed "
+             "separately and is not part of the verdict.")
+
+
 def cost_block(sources: Dict[str, Optional[Dict[str, Any]]]) -> Dict[str, Any]:
-    wanted = ["train_cgrpo", "train_g32", "eval_base", "eval_g32", "eval_cgrpo"]
+    wanted = [*VERDICT_STAGES, BASE_EVAL_STAGE]
     ledgers = {k: float(sources[k]["ledger_usd"]) for k in wanted if sources.get(k) and "ledger_usd" in sources[k]}
-    missing = [k for k in wanted if k not in ledgers]
-    total = sum(ledgers.values())
+    missing = [k for k in VERDICT_STAGES if k not in ledgers]
+    total = sum(v for k, v in ledgers.items() if k in VERDICT_STAGES)
     return {
         "ledger_usd": ledgers, "missing_ledgers": missing, "total_usd": total, "verdicts": 1,
         "usd_per_verdict": total if not missing else None,
-        "note": "Sum of the run ledgers (Modal GPU seconds x rate) of the five runs behind one verdict (E1). "
-                "Partial while a ledger is missing." if missing else
-                "Sum of the run ledgers (Modal GPU seconds x rate) of the five runs behind one verdict (E1).",
+        "base_eval_usd": ledgers.get(BASE_EVAL_STAGE),
+        "note": COST_NOTE + (" Partial while a ledger is missing." if missing else ""),
     }
 
 
-SEED_LEDGER_FILES = ("train_cgrpo", "train_g32", "eval_base", "eval_g32", "eval_cgrpo")
+SEED_LEDGER_FILES = (*VERDICT_STAGES, BASE_EVAL_STAGE)
 
 
 def seed_summary(seed_dir: Path) -> Dict[str, Any]:
     """Verdict, CI and cost of one seed from its saved records (<seed_dir>/verdict.json and the run records).
 
-    Cost is the sum of the ledger_usd of the run records that exist in the folder; a seed without an eval_base
-    record has one run fewer (n_ledgers says how many were summed)."""
+    cost_usd is the sum of the ledger_usd of the four verdict-input runs (same definition for every seed); the
+    base-model eval ledger, when the folder has one, is kept apart as base_eval_usd and is not in cost_usd."""
     seed_dir = Path(seed_dir)
     verdict = read_json(seed_dir / "verdict.json")
     prim = verdict["primary"]
@@ -308,8 +317,9 @@ def seed_summary(seed_dir: Path) -> Dict[str, Any]:
         rec = read_json(f)
         ledgers[name] = float(rec["ledger_usd"])
         run_id = run_id or rec.get("run_id")
-    if "train_cgrpo" not in ledgers:
-        raise ReplayError(f"{seed_dir}: no train_cgrpo.json, cannot name the seed")
+    absent = [k for k in VERDICT_STAGES if k not in ledgers]
+    if absent:
+        raise ReplayError(f"{seed_dir}: no run record for {', '.join(absent)}, cannot total the cost per verdict")
     digits = "".join(ch for ch in str(run_id) if ch.isdigit())
     return {
         "run_id": run_id, "label": f"Seed {digits}" if digits else str(run_id),
@@ -317,7 +327,8 @@ def seed_summary(seed_dir: Path) -> Dict[str, Any]:
         "D_pp": prim["D"]["D_pp"], "L_D": prim["D"]["L_D"], "U_D": prim["D"]["U_D"], "n_items": prim["D"]["n_items"],
         "k_bar": prim["k"]["k_bar"], "L_k": prim["k"]["L_k"], "U_k": prim["k"]["U_k"],
         "greedy_verdict": (verdict.get("secondary_greedy") or {}).get("verdict"),
-        "ledger_usd": ledgers, "n_ledgers": len(ledgers), "cost_usd": sum(ledgers.values()),
+        "ledger_usd": ledgers, "n_ledgers": len(VERDICT_STAGES),
+        "cost_usd": sum(ledgers[k] for k in VERDICT_STAGES), "base_eval_usd": ledgers.get(BASE_EVAL_STAGE),
     }
 
 
@@ -334,6 +345,8 @@ def add_seed_summaries(replay: Dict[str, Any], seed_dirs: Sequence[Path]) -> Dic
     total = sum(sd["cost_usd"] for sd in seeds)
     meta["seeds"] = seeds
     meta["cost_seeds"] = {"verdicts": len(seeds), "total_usd": total, "usd_per_verdict": total / len(seeds)}
+    if meta.get("sources"):
+        meta["cost"] = cost_block(meta["sources"])  # same definition as the per-seed totals
     meta["per_item_run"] = own
     return replay
 

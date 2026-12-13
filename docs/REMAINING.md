@@ -70,6 +70,6 @@ These are ranked by value for the effort. None of them is needed to be eligible.
 |---|---|---|
 | F1 | Old Hub git history of the two pre-registration Spaces still has a deleted `PLACEHOLDERS.md` and Modal profile names | Left as is on purpose: removing it means recreating the Spaces, which would change the public pre-registration timestamps. |
 | F2 | Local `main` had 1 unpushed commit (`84e485f`) | Already on GitHub inside `worktree-hackathon-research`, so it reaches `main` through draft PR #1. Not pushed to `main` directly. `docs/lor-docs-full.md` stays local on purpose (login-gated docs). |
-| F3 | Work branches not merged | Draft PR [#1](https://github.com/nikhilpravinpise/NeuripsXMLIntern/pull/1) opened: `worktree-hackathon-research` into `main` (89 commits, no conflicts with `main`). `lynx-reimpl` shares no history with `main`, so GitHub cannot open a PR for it. It stays a pushed standalone branch. Merge it later with `git merge --allow-unrelated-histories` if you want it in `main`. |
+| F3 | Work branches not merged | Merged into `main` in the working repository. `lynx-reimpl` shares no history with `main`, so GitHub cannot open a PR for it. It stays a pushed standalone branch. Merge it later with `git merge --allow-unrelated-histories` if you want it in `main`. |
 | F4 | `results/` (run outputs) | Committed and pushed in `7c29fbf`: 70 files, about 70 MB. Hugging Face download caches are excluded via `.gitignore`. Scanned first for personal data and keys: none found. |
 | F5 | Modal spend | No runs are active or scheduled. |

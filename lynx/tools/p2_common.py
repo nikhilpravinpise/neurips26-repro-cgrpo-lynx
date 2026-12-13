@@ -448,8 +448,9 @@ def render_html_text(text: str, rewrite_md_links: bool = False) -> str:
     md = MarkdownIt("commonmark", {"html": True}).enable("table")
     rendered = md.render(body)
     rendered = rendered.replace("<table>", '<div class="tw"><table>').replace("</table>", "</table></div>")
-    if rewrite_md_links:
-        rendered = re.sub(r'href="([^"#:]+)\.md"', r'href="\1.html"', rendered)
+    if rewrite_md_links:  # only the two pages that have an html twin: README.md is index.html, REPORT.md is REPORT.html
+        rendered = re.sub(r'href="(?:\./)?README\.md(#[^"]*)?"', r'href="index.html\1"', rendered)
+        rendered = re.sub(r'href="(?:\./)?REPORT\.md(#[^"]*)?"', r'href="REPORT.html\1"', rendered)
     return (
         '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'

@@ -263,6 +263,12 @@ def test_html_is_self_contained_and_rewrites_md_links():
     assert 'href="REPORT.html"' in h and "<script" not in h and "http" not in h.split("<style>")[0]
 
 
+def test_md_links_rewrite_only_pages_with_an_html_twin():
+    h = C.render_html_text("# H\n\n[a](README.md) [b](REPORT.md#x) [c](logs/INDEX.md)\n", rewrite_md_links=True)
+    assert 'href="index.html"' in h and 'href="REPORT.html#x"' in h and 'href="logs/INDEX.md"' in h
+    assert "README.html" not in h and "INDEX.html" not in h
+
+
 def test_copy_of_results_is_not_mutated_by_build(data_copy):
     before = copy.deepcopy(json.loads((data_copy / "results.json").read_text(encoding="utf-8")))
     B.build_doc(data_copy, PREREG)

@@ -49,7 +49,7 @@ The canvas after a run (item 0, alpha 0.065), 1440x900. Left to right: the item 
 | 3b. What-if alpha | the alpha you set, the 32 saved eval samples and the gold answer of every saved item | recomputed qhat per k, conformal set size and decision at each k, where the rule would stop at your alpha, stop counts over all saved eval items (a what-if, see below) |
 | 4. Verifier | the three answers and the gold answer | binary reward {1 correct, 0 wrong, -1 degenerate}, the paper's reward set |
 | 5. Side by side | verdicts and budget | correct?, reward, Ave@32, rollouts for this prompt, rollout tokens, answer tokens |
-| 6. Running totals | all items up to this one | accuracy per policy, rollouts and tokens saved, measured training k-bar (steps 251-300), cost per verdict |
+| 6. Running totals | all items up to this one | accuracy per policy, rollouts and tokens saved, measured training k-bar (steps 251-300), cost per verdict (four verdict runs; base eval shown separately) |
 
 ## How to read the budget node
 
@@ -83,8 +83,8 @@ What it is not, and the card says so every time: it is a what-if over saved **ev
 | `replay.json`, `replay.jsonl` | the replay (200 items, positions 0 to 199, seed 0 outputs plus both seeds' verdict records), built by `build_replay.py` |
 | `replay.sample.json` | **smoke data, illustrative**: 50 items from the 20-step smoke runs, correctness flags only (no completion text, no G=32 eval); shown whenever `replay.json` is missing and clearly labelled on every card |
 | `build_replay.py` | turns the saved run outputs into the replay, failing closed (see below) |
-| `qa_playwright.py` | drives the running app on three items and a changed alpha at 1440x900 and 375x812, screenshots it and checks the layout and the what-if card against a recomputation (start the app with `CGRPO_REPLAY` set to the same replay you pass as `--replay`) |
-| `tests/` | `pytest` tests for the builder and the app logic |
+| `qa_playwright.py` | full repo only, not in this Space (see below); drives the running app on three items and a changed alpha at 1440x900 and 375x812, screenshots it and checks the layout and the what-if card against a recomputation (start the app with `CGRPO_REPLAY` set to the same replay you pass as `--replay`) |
+| `tests/` | `pytest` tests for the builder and the app logic; they run from the full repo, because they also import `qa_playwright.py` and `../cgrpo-repro` |
 | `requirements.txt` | exact pins for Linux, Python 3.12 (`uv pip compile --python-platform linux`) |
 
 ## App view layout
@@ -97,7 +97,7 @@ What it is not, and the card says so every time: it is a what-if over saved **ev
 
 ## Seeds
 
-`build_replay.py --seed-dir results/seed0 --seed-dir results/seed1` (or `--add-seeds replay.json --seed-dir ...` for an existing replay) records each seed's verdict, D and k-bar with their CIs, and the sum of the `ledger_usd` values of the run records in that folder (a seed without an `eval_base.json` sums one run fewer; the card says how many). The running-totals card shows one row per seed and the cost per verdict across them. Per-item outputs stay one run (seed 0), as the card says.
+`build_replay.py --seed-dir results/seed0 --seed-dir results/seed1` (or `--add-seeds replay.json --seed-dir ...` for an existing replay) records each seed's verdict, D and k-bar with their CIs, and the cost per verdict: the sum of the `ledger_usd` of the four runs the verdict is computed from (`train_cgrpo`, `train_g32`, `eval_cgrpo`, `eval_g32`), the same for every seed (seed 0 $83.27, seed 1 $68.00). The base-model eval ledger (`eval_base.json`, seed 0 only, $11.35) is not part of the verdict and is shown separately. The running-totals card shows one row per seed and the cost per verdict across them. Per-item outputs stay one run (seed 0), as the card says.
 
 ## Run it
 
@@ -105,8 +105,10 @@ What it is not, and the card says so every time: it is a what-if over saved **ev
 python -m venv .venv && . .venv/bin/activate       # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python app.py                                      # http://127.0.0.1:7860 ; GRADIO_SERVER_PORT to change
-python qa_playwright.py --replay replay.sample.json   # needs `pip install playwright pytest numpy` and `playwright install chromium`
+python qa_playwright.py --replay replay.sample.json   # full repo only, not in the Space; needs `pip install playwright pytest numpy` and `playwright install chromium`
 ```
+
+`qa_playwright.py` is not part of this Space, and `tests/` needs it and `../cgrpo-repro`: run both from a checkout of the full project repo, folder `cgrpo-workflow/`.
 
 Locally the canvas is read-only unless you open the write-access link Gradio prints at launch; do not use it casually, because the canvas saves edits to `workflow.json`. `gradio` logs a beta warning, and on a Space without `hf_oauth_scopes` a note about missing OAuth scopes; the replay uses no inference quota and needs neither.
 

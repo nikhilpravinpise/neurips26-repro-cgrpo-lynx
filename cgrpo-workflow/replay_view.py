@@ -383,14 +383,18 @@ def aggregate(rp: Replay, upto: int) -> Dict[str, Any]:
     return out
 
 
+def base_eval_note(usd: Optional[float]) -> str:
+    return f" Base-model eval, not part of the verdict: ${usd:.2f}." if usd is not None else ""
+
+
 def cost_line(cost: Dict[str, Any]) -> str:
     """One-verdict cost sentence from the run ledgers of the replay's own run."""
     if cost.get("usd_per_verdict") is not None:
-        return (f"Cost: **${cost['total_usd']:.2f}** of Modal GPU ledger for {cost['verdicts']} verdict "
-                f"= **${cost['usd_per_verdict']:.2f} per verdict**.")
-    n_led = len(cost.get("ledger_usd", {}))
-    return (f"Cost so far: ${cost.get('total_usd', 0):.2f} of Modal GPU ledger across {n_led} of 5 runs "
-            "(partial; no per-verdict figure until all five are in).")
+        return (f"Cost per verdict: **${cost['usd_per_verdict']:.2f}** of Modal GPU ledger "
+                f"(train and eval, static GRPO and C-GRPO)." + base_eval_note(cost.get("base_eval_usd")))
+    n_led = sum(1 for k in cost.get("ledger_usd", {}) if k != "eval_base")
+    return (f"Cost so far: ${cost.get('total_usd', 0):.2f} of Modal GPU ledger across {n_led} of 4 verdict runs "
+            "(partial; no per-verdict figure until all four are in).")
 
 
 def nb(text: str) -> str:
@@ -400,14 +404,14 @@ def nb(text: str) -> str:
 
 def seeds_markdown(rp: Replay, seeds: List[Dict[str, Any]]) -> List[str]:
     """Verdict and cost of every seed, from the saved verdict and ledger records (nothing typed by hand)."""
-    rows = ["| Seed | Verdict | D (pp, 95% CI) | k-bar (95% CI) | Ledger cost |",
+    rows = ["| Seed | Verdict | D (pp, 95% CI) | k-bar (95% CI) | Cost per verdict |",
             "|---|---|---|---|---|"]
     for sd in seeds:
         rows.append(
             f"| {nb(sd['label'])} | {sd['verdict']} | "
             f"{num(sd['D_pp'], 2)} ({num(sd['L_D'], 2)} to {num(sd['U_D'], 2)}) | "
             f"{num(sd['k_bar'], 2)} ({num(sd['L_k'], 2)} to {num(sd['U_k'], 2)}) | "
-            f"${sd['cost_usd']:.2f} {nb('(' + str(sd['n_ledgers']) + ' runs)')} |")
+            f"${sd['cost_usd']:.2f} |")
     verdicts = sorted({sd["verdict"] for sd in seeds})
     if len(verdicts) == 1:
         agree = f"The {len(seeds)} seeds agree: {verdicts[0]}."
@@ -420,7 +424,12 @@ def seeds_markdown(rp: Replay, seeds: List[Dict[str, Any]]) -> List[str]:
            "D = C-GRPO minus static GRPO (G=32) in Ave@32, percentage points.", "", agree, ""]
     if tot.get("usd_per_verdict") is not None:
         out.append(f"Cost: **${tot['total_usd']:.2f}** of Modal GPU ledger for {tot['verdicts']} verdicts "
-                   f"= **${tot['usd_per_verdict']:.2f} per verdict** (sum of the saved run ledgers of each seed).")
+                   f"= **${tot['usd_per_verdict']:.2f} per verdict**. Each seed counts the same four runs "
+                   "(train and eval, static GRPO and C-GRPO).")
+        extra = [f"{sd['label'].lower()} ${sd['base_eval_usd']:.2f}"
+                 for sd in seeds if sd.get("base_eval_usd") is not None]
+        if extra:
+            out.append(f"Base-model eval, not part of any verdict: {', '.join(extra)}.")
     labels = {sd["run_id"]: sd["label"] for sd in seeds}
     run = rp.meta.get("per_item_run")
     if run:

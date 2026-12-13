@@ -16,7 +16,7 @@ Everything below is checked against the published pages. Write the posts in your
 ## C-GRPO (conformal rollout budgets for GRPO)
 
 - Claim tested: Qwen2.5-7B-Instruct, GSM8K, LoRA, 300 steps; C-GRPO uses 10.4 rollouts per prompt vs 32 for static GRPO (G=32) while reaching pass@1 57.2% vs 54.8%.
-- Pre-registered before any GPU run: verdict rule, margin -3 pp on D = C-GRPO minus G=32 (Ave@32), paired bootstrap 95% CI.
+- Pre-registered before any main run (after smoke and gate runs): verdict rule, margin -3 pp on D = C-GRPO minus G=32 (Ave@32), paired bootstrap 95% CI.
 - Rollouts reproduce: k-bar 9.95 [8.15, 11.75] (seed 0) and 8.90 [7.25, 10.70] (seed 1); paper's 10.4 inside both CIs. Roughly 70% fewer rollouts than G=32.
 - Accuracy does not: D = -2.87 pp [-3.34, -2.40] (seed 0, INCONCLUSIVE) and -3.62 pp [-4.11, -3.12] (seed 1, FALSIFIED). Paper's +2.4 pp is outside both CIs.
 - Combined over seeds (pre-registered rule: seeds disagree): INCONCLUSIVE.

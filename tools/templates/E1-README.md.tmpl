@@ -134,7 +134,7 @@ Every flag above is checked against the runner's own argument parser by the test
 
 ## Code, environment, logs, artifacts
 
-- Code: the runnable code is in this Space, folder [code/]({{links.code_url}}) (the GitHub repository is private): `cgrpo-repro/` as of repo commit `{{H.protocol.repo_commit}}`, the runner and protocol tests, and `MANIFEST.sha256` with the sha256 of every file. Re-run it: see the next section. Upstream: [{{links.upstream_repo}}]({{links.upstream_url}}) at `{{links.upstream_sha}}`.
+- Code: the runnable code is in this Space, folder [code/]({{links.code_url}}) (the project's working repository is private; everything needed to re-run is in this folder): `cgrpo-repro/` as of repo commit `{{H.protocol.repo_commit}}`, the runner and protocol tests, and `MANIFEST.sha256` with the sha256 of every file. Re-run it: see the next section. Upstream: [{{links.upstream_repo}}]({{links.upstream_url}}) at `{{links.upstream_sha}}`.
 - Environment: pinned lockfile [requirements.lock](requirements.lock), sha256 `{{H.protocol.lock_sha256}}`.
 - Entry point: [run.sh](run.sh) runs the free dry-run plan (`bash run.sh`), prints the Modal commands (`bash run.sh commands`), and has a `full` mode that prints the projected cost and the whole pipeline's commands (`bash run.sh full`) and runs them only with an explicit `--yes`.
 - Machine-readable results: [results.json](results.json) (claim id, paper value, our value, tolerance, hardware, GPU time, one entry per paper-vs-ours pair), generated from the same file as every table on this page.
@@ -157,7 +157,7 @@ Every flag above is checked against the runner's own argument parser by the test
 
 ## Pre-registration (published unchanged)
 
-The block below is the pre-registration text exactly as published at commit `{{links.prereg_commit}}`, byte for byte, including its own empty authors' notes section. Its "No verdict yet" status line describes that commit and is not updated; the verdict is the badge at the top of this page. Write the takeaway and the note in the two slots above, not inside this block. It is collapsed here; click the line below to read it.
+The block below is the pre-registration text exactly as published at commit `{{links.prereg_commit}}`, byte for byte, including its own empty authors' notes section. Its "No verdict yet" status line describes that commit and is not updated; the verdict is the badge at the top of this page. The authors' own text is in the slots above, not inside this block. It is collapsed here; click the line below to read it.
 
 <details class="prereg">
 <summary>Pre-registration text, published unchanged (click to expand)</summary>

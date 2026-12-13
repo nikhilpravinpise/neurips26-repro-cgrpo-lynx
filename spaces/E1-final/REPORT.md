@@ -55,7 +55,7 @@ Secondary statistics: step 300 generated value 9.50; consumed-count k-bar over t
 |---|---|
 | Seed | 0 |
 | Steps | 300 |
-| k_max | pending |
+| k_max | 32 |
 | LoRA r / alpha / dropout | 16 / 32 / 0.05 |
 | Learning rate, beta_kl | 2e-6, 0.05 |
 | Batch size, n_train, n_cal, recalibrate_every | 4, 2,000, 200, 50 |

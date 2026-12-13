@@ -191,7 +191,7 @@ Every flag above is checked against the runner's own argument parser by the test
 
 ## Code, environment, logs, artifacts
 
-- Code: the runnable code is in this Space, folder [code/](https://huggingface.co/spaces/T0X1N/repro-2611.05591-cgrpo/tree/main/code) (the GitHub repository is private): `cgrpo-repro/` as of repo commit `4d1fc670d3803eb2430efa8cc74857807f2a5562`, the runner and protocol tests, and `MANIFEST.sha256` with the sha256 of every file. Re-run it: see the next section. Upstream: [AryaFayyazi/CGRPO](https://github.com/AryaFayyazi/CGRPO) at `dd4af76dc38a8fbbdc27ab2dc068946b9ede9f05`.
+- Code: the runnable code is in this Space, folder [code/](https://huggingface.co/spaces/T0X1N/repro-2611.05591-cgrpo/tree/main/code) (the project's working repository is private; everything needed to re-run is in this folder): `cgrpo-repro/` as of repo commit `4d1fc670d3803eb2430efa8cc74857807f2a5562`, the runner and protocol tests, and `MANIFEST.sha256` with the sha256 of every file. Re-run it: see the next section. Upstream: [AryaFayyazi/CGRPO](https://github.com/AryaFayyazi/CGRPO) at `dd4af76dc38a8fbbdc27ab2dc068946b9ede9f05`.
 - Environment: pinned lockfile [requirements.lock](requirements.lock), sha256 `4b0eb16968aeb298fc3da870df38b3b96ee25d59801fb4412973050b966bd348`.
 - Entry point: [run.sh](run.sh) runs the free dry-run plan (`bash run.sh`), prints the Modal commands (`bash run.sh commands`), and has a `full` mode that prints the projected cost and the whole pipeline's commands (`bash run.sh full`) and runs them only with an explicit `--yes`.
 - Machine-readable results: [results.json](results.json) (claim id, paper value, our value, tolerance, hardware, GPU time, one entry per paper-vs-ours pair), generated from the same file as every table on this page.
@@ -216,7 +216,7 @@ C-GRPO fits in one H100 GPU, the code is public and has only a single claim.
 
 ## Pre-registration (published unchanged)
 
-The block below is the pre-registration text exactly as published at commit `7ed29e31`, byte for byte, including its own empty authors' notes section. Its "No verdict yet" status line describes that commit and is not updated; the verdict is the badge at the top of this page. Write the takeaway and the note in the two slots above, not inside this block. It is collapsed here; click the line below to read it.
+The block below is the pre-registration text exactly as published at commit `7ed29e31`, byte for byte, including its own empty authors' notes section. Its "No verdict yet" status line describes that commit and is not updated; the verdict is the badge at the top of this page. The authors' own text is in the slots above, not inside this block. It is collapsed here; click the line below to read it.
 
 <details class="prereg">
 <summary>Pre-registration text, published unchanged (click to expand)</summary>

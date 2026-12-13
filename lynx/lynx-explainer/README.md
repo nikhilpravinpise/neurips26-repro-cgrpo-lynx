@@ -71,11 +71,11 @@ python build_data.py --run-dir <vol>/runs/<run_id> --questions questions.jsonl -
 
 `build_data.py` imports `cues.py`, `exit_rule.py` and `replay.py` from `../lynx-repro` (or `--repro-dir`), recomputes the cue words from the saved trace text, precomputes every exit decision with the repo's own replay code, and refuses to write if the replay disagrees with `per_item.json`. Calibration scores come from `calib-seed0.npz`; thresholds from `results.json`. Serve the folder over http to preview (`python -m http.server`), because browsers block `fetch()` from `file://`.
 
-Tests: `pytest` in this folder (`test_build_data.py` builds a synthetic run and checks the output).
+Tests: `pytest` in this folder (`test_build_data.py` builds a synthetic run and checks the output). `make_sample_run.py` and `test_build_data.py` are not in this Space, and `build_data.py` needs `../lynx-repro`: run all three from the full project repo.
 
 ## Authors' notes
 
-The three sections below are written by the entrant, in their own words. They are intentionally left as placeholders.
+The three sections below are written by the entrant, in their own words.
 
 ## Why I chose this concept
 

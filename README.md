@@ -2,7 +2,7 @@
 
 Pre-registered, fully logged reproductions of two LLM reasoning papers, built for the
 [NeurIPS 2026 Reproduce with ML Intern](https://huggingface.co/Neurips-2026-MLIntern-Repro) hackathon.
-Each verdict rule was written and published before any GPU run, and every run (failed ones included) is logged.
+Each verdict rule was written and published before any main run (only small smoke and gate runs came first), and every run (failed ones included) is logged.
 
 | Paper | Claim tested | Verdict | Results page |
 |---|---|---|---|

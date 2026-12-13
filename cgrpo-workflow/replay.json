@@ -41857,6 +41857,7 @@
    }
   },
   "cost": {
+   "base_eval_usd": 11.353553442402674,
    "ledger_usd": {
     "eval_base": 11.353553442402674,
     "eval_cgrpo": 11.459619121946208,
@@ -41865,14 +41866,14 @@
     "train_g32": 38.70133568327812
    },
    "missing_ledgers": [],
-   "note": "Sum of the run ledgers (Modal GPU seconds x rate) of the five runs behind one verdict (E1).",
-   "total_usd": 94.62043546314607,
-   "usd_per_verdict": 94.62043546314607,
+   "note": "Cost per verdict = sum of the run ledgers (Modal GPU seconds x rate) of the four runs the verdict is computed from: train and eval of static GRPO (G=32) and of C-GRPO. The base-model eval is listed separately and is not part of the verdict.",
+   "total_usd": 83.2668820207434,
+   "usd_per_verdict": 83.2668820207434,
    "verdicts": 1
   },
   "cost_seeds": {
-   "total_usd": 162.61892263334573,
-   "usd_per_verdict": 81.30946131667287,
+   "total_usd": 151.26536919094303,
+   "usd_per_verdict": 75.63268459547152,
    "verdicts": 2
   },
   "delta": 0.06500000000000002,
@@ -41923,7 +41924,8 @@
     "L_k": 8.15,
     "U_D": -2.4047573919636087,
     "U_k": 11.75,
-    "cost_usd": 94.62043546314607,
+    "base_eval_usd": 11.353553442402674,
+    "cost_usd": 83.2668820207434,
     "greedy_verdict": "INCONCLUSIVE",
     "k_bar": 9.95,
     "label": "Seed 0",
@@ -41936,7 +41938,7 @@
     },
     "metric": "ave",
     "n_items": 1319,
-    "n_ledgers": 5,
+    "n_ledgers": 4,
     "reason": "L_D=-3.343 pp <= -3 pp while U_D=-2.405 pp >= -3 pp (D CI includes the margin)",
     "run_id": "seed0",
     "verdict": "INCONCLUSIVE"
@@ -41947,6 +41949,7 @@
     "L_k": 7.25,
     "U_D": -3.1202615617892344,
     "U_k": 10.7,
+    "base_eval_usd": null,
     "cost_usd": 67.99848717019965,
     "greedy_verdict": "INCONCLUSIVE",
     "k_bar": 8.9,

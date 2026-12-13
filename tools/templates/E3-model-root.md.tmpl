@@ -66,7 +66,7 @@ Training and evaluation use `{{@dataset_name}}` (GSM8K, MIT) at revision `{{H.pr
 | C-GRPO | {{H.arms.cgrpo.eval.ave32_pct}} [{{H.arms.cgrpo.eval.ave32_lo}}, {{H.arms.cgrpo.eval.ave32_hi}}] | {{H.arms.cgrpo.eval.greedy_pct}} | {{H.arms.cgrpo.train.steps_done}} | {{H.arms.cgrpo.eval.trunc_sampled_pct}} |
 | Static G=32 | {{H.arms.g32.eval.ave32_pct}} [{{H.arms.g32.eval.ave32_lo}}, {{H.arms.g32.eval.ave32_hi}}] | {{H.arms.g32.eval.greedy_pct}} | {{H.arms.g32.train.steps_done}} | {{H.arms.g32.eval.trunc_sampled_pct}} |
 
-Verdict against the claim card's falsification thresholds: **{{H.verdict.value}}**. Rollouts per prompt (k-bar over the last {{reference.thresholds.window_end}} minus {{reference.thresholds.window_start}} plus one steps, C-GRPO): {{H.arms.cgrpo.train.k_bar}}. The paper reports {{reference.paper.k_bar_rollouts}}, and pass@1 {{reference.paper.pass1_cgrpo_pct}}% vs {{reference.paper.pass1_g32_pct}}%.
+Verdict against the claim card's falsification thresholds: **{{H.verdict.value}}**. Rollouts per prompt (k-bar over training steps {{reference.thresholds.window_start}} to {{reference.thresholds.window_end}}, C-GRPO): {{H.arms.cgrpo.train.k_bar}}. The paper reports {{reference.paper.k_bar_rollouts}}, and pass@1 {{reference.paper.pass1_cgrpo_pct}}% vs {{reference.paper.pass1_g32_pct}}%.
 
 ## Honest scale
 

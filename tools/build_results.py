@@ -314,8 +314,8 @@ def put_protocol(doc: Doc, base: str, rec: Optional[dict], st: str) -> None:
     """Protocol values actually used (run record)."""
     proto = (rec or {}).get("protocol") or {}
     tc = proto.get("trainconfig") or {}
-    for key, fmt in PIN_FIELDS:
-        doc.put(f"{base}.{key}", tc.get(key), fmt, missing=st)
+    for key, fmt in PIN_FIELDS:  # k_max is recorded at the protocol top level, not in trainconfig
+        doc.put(f"{base}.{key}", tc[key] if key in tc else proto.get(key), fmt, missing=st)
     for key, fmt in (("eval_temperature", "f1"), ("eval_top_p", "f1"), ("eval_ave_k", "int"),
                      ("calib_batch_size", "int"), ("epsilon", "f2"), ("baseline_n_rollouts", "int"),
                      ("seed", "int")):

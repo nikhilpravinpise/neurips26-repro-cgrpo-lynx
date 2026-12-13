@@ -52,7 +52,9 @@ def test_shape_and_provenance(built):
     assert [it["pos"] for it in r["items"]] == list(range(N))
     it = r["items"][0]
     assert set(it["arms"]) == set(BR.ARMS) and it["budget"]["sample_answers"]
-    assert r["meta"]["cost"]["usd_per_verdict"] == 100.0 and r["meta"]["cost"]["missing_ledgers"] == []
+    c = r["meta"]["cost"]  # four verdict-input stages only: 30 + 25 + 15 + 16; the 14 base eval is kept apart
+    assert c["usd_per_verdict"] == 86.0 and c["total_usd"] == 86.0 and c["missing_ledgers"] == []
+    assert c["base_eval_usd"] == 14.0 and c["ledger_usd"]["eval_base"] == 14.0
     assert r["meta"]["training"]["cgrpo"]["k_bar_window"]["n_prompts"] == 200
 
 
@@ -204,6 +206,13 @@ def test_partial_cost_is_not_a_per_verdict_figure(built):
     assert c["usd_per_verdict"] is None and set(c["missing_ledgers"]) == {"eval_g32", "eval_cgrpo"}
 
 
+def test_missing_base_eval_does_not_make_the_verdict_cost_partial(built):
+    files, _ = built
+    r = rebuild(files, evals={"g32": files["g32_eval"], "cgrpo": files["cgrpo_eval"]})
+    c = r["meta"]["cost"]
+    assert c["missing_ledgers"] == [] and c["usd_per_verdict"] == 86.0 and c["base_eval_usd"] is None
+
+
 def test_shipped_sample_is_marked_smoke_and_has_no_invented_text():
     path = Path(__file__).resolve().parents[1] / "replay.sample.json"
     d = json.loads(path.read_text(encoding="utf-8"))
@@ -227,6 +236,14 @@ def test_seed_summary_reads_verdict_and_ledgers(tmp_path):
     assert sd["run_id"] == "seed1" and sd["label"] == "Seed 1" and sd["verdict"] == "FALSIFIED"
     assert sd["D_pp"] == -3.6 and sd["k_bar"] == 8.9 and sd["n_items"] == 1319
     assert sd["n_ledgers"] == 4 and sd["cost_usd"] == pytest.approx(83.0) and "eval_base" not in sd["ledger_usd"]
+    assert sd["base_eval_usd"] is None
+
+
+def test_seed_summary_cost_excludes_the_base_eval(tmp_path):
+    d = F.write_seed_dir(tmp_path / "s0", "seed0", "INCONCLUSIVE", FIVE)
+    sd = BR.seed_summary(d)
+    assert sd["n_ledgers"] == 4 and sd["cost_usd"] == pytest.approx(83.0)  # 20 + 40 + 12 + 11, not 93
+    assert sd["base_eval_usd"] == 10.0 and sd["ledger_usd"]["eval_base"] == 10.0
 
 
 def test_seed_summary_needs_the_cgrpo_train_record(tmp_path):
@@ -241,8 +258,8 @@ def test_add_seed_summaries_totals_and_guards(tmp_path):
     replay = {"meta": {"sources": {"train_cgrpo": {"run_id": "seed0"}}}, "items": []}
     out = BR.add_seed_summaries(replay, [s0, s1])["meta"]
     assert [x["run_id"] for x in out["seeds"]] == ["seed0", "seed1"] and out["per_item_run"] == "seed0"
-    assert out["cost_seeds"] == {"verdicts": 2, "total_usd": pytest.approx(93.0 + 83.0),
-                                 "usd_per_verdict": pytest.approx(88.0)}
+    assert out["cost_seeds"] == {"verdicts": 2, "total_usd": pytest.approx(83.0 + 83.0),
+                                 "usd_per_verdict": pytest.approx(83.0)}  # same four stages for both seeds
     with pytest.raises(BR.ReplayError, match="repeat a run id"):
         BR.add_seed_summaries(replay, [s0, s0])
     with pytest.raises(BR.ReplayError, match="not among the seed folders"):
@@ -259,6 +276,7 @@ def test_cli_add_seeds_rewrites_only_meta(built, tmp_path):
     assert BR.main(["--add-seeds", str(tmp_path / "replay.json"), "--seed-dir", str(s0), "--seed-dir", str(s1)]) == 0
     after = json.loads((tmp_path / "replay.json").read_text(encoding="utf-8"))
     assert after["items"] == r["items"] and len(after["meta"]["seeds"]) == 2
+    assert after["meta"]["cost"] == BR.cost_block(after["meta"]["sources"])  # per-run cost refreshed to the same rule
     lines = (tmp_path / "replay.jsonl").read_text(encoding="utf-8").splitlines()
     assert [json.loads(x) for x in lines] == r["items"]
 
@@ -275,3 +293,7 @@ def test_shipped_replay_seeds_match_the_saved_results():
         if d.is_dir():  # the results folder is not part of the Space
             assert BR.seed_summary(d) == sd
     assert replay["meta"]["cost_seeds"]["total_usd"] == pytest.approx(sum(sd["cost_usd"] for sd in seeds))
+    for sd in seeds:  # one definition for every seed: the four verdict-input runs, base eval kept apart
+        four = sum(sd["ledger_usd"][k] for k in BR.VERDICT_STAGES)
+        assert sd["n_ledgers"] == 4 and sd["cost_usd"] == pytest.approx(four)
+    assert replay["meta"]["cost"]["usd_per_verdict"] == pytest.approx(own["cost_usd"])

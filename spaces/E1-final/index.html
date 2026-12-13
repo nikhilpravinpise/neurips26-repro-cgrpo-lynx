@@ -379,7 +379,7 @@ modal run cgrpo-repro/repro_cgrpo.py --stage eval-g32 --confirm-gpu-cost --run-i
 <p>Every flag above is checked against the runner's own argument parser by the test suite of the repository. <code>python cgrpo-repro/repro_cgrpo.py --help</code> lists all flags.</p>
 <h2>Code, environment, logs, artifacts</h2>
 <ul>
-<li>Code: the runnable code is in this Space, folder <a href="https://huggingface.co/spaces/T0X1N/repro-2611.05591-cgrpo/tree/main/code">code/</a> (the GitHub repository is private): <code>cgrpo-repro/</code> as of repo commit <code>4d1fc670d3803eb2430efa8cc74857807f2a5562</code>, the runner and protocol tests, and <code>MANIFEST.sha256</code> with the sha256 of every file. Re-run it: see the next section. Upstream: <a href="https://github.com/AryaFayyazi/CGRPO">AryaFayyazi/CGRPO</a> at <code>dd4af76dc38a8fbbdc27ab2dc068946b9ede9f05</code>.</li>
+<li>Code: the runnable code is in this Space, folder <a href="https://huggingface.co/spaces/T0X1N/repro-2611.05591-cgrpo/tree/main/code">code/</a> (the project's working repository is private; everything needed to re-run is in this folder): <code>cgrpo-repro/</code> as of repo commit <code>4d1fc670d3803eb2430efa8cc74857807f2a5562</code>, the runner and protocol tests, and <code>MANIFEST.sha256</code> with the sha256 of every file. Re-run it: see the next section. Upstream: <a href="https://github.com/AryaFayyazi/CGRPO">AryaFayyazi/CGRPO</a> at <code>dd4af76dc38a8fbbdc27ab2dc068946b9ede9f05</code>.</li>
 <li>Environment: pinned lockfile <a href="requirements.lock">requirements.lock</a>, sha256 <code>4b0eb16968aeb298fc3da870df38b3b96ee25d59801fb4412973050b966bd348</code>.</li>
 <li>Entry point: <a href="run.sh">run.sh</a> runs the free dry-run plan (<code>bash run.sh</code>), prints the Modal commands (<code>bash run.sh commands</code>), and has a <code>full</code> mode that prints the projected cost and the whole pipeline's commands (<code>bash run.sh full</code>) and runs them only with an explicit <code>--yes</code>.</li>
 <li>Machine-readable results: <a href="results.json">results.json</a> (claim id, paper value, our value, tolerance, hardware, GPU time, one entry per paper-vs-ours pair), generated from the same file as every table on this page.</li>
@@ -398,7 +398,7 @@ modal run cgrpo-repro/repro_cgrpo.py --stage eval-g32 --confirm-gpu-cost --run-i
 <p>C-GRPO fits in one H100 GPU, the code is public and has only a single claim.</p>
 <!-- /HUMAN: why -->
 <h2>Pre-registration (published unchanged)</h2>
-<p>The block below is the pre-registration text exactly as published at commit <code>7ed29e31</code>, byte for byte, including its own empty authors' notes section. Its &quot;No verdict yet&quot; status line describes that commit and is not updated; the verdict is the badge at the top of this page. Write the takeaway and the note in the two slots above, not inside this block. It is collapsed here; click the line below to read it.</p>
+<p>The block below is the pre-registration text exactly as published at commit <code>7ed29e31</code>, byte for byte, including its own empty authors' notes section. Its &quot;No verdict yet&quot; status line describes that commit and is not updated; the verdict is the badge at the top of this page. The authors' own text is in the slots above, not inside this block. It is collapsed here; click the line below to read it.</p>
 <details class="prereg">
 <summary>Pre-registration text, published unchanged (click to expand)</summary>
 <!-- PREREG:BEGIN full -->
