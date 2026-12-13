@@ -80,17 +80,17 @@ The three sections below are written by the entrant, in their own words.
 ## Why I chose this concept
 
 <!-- HUMAN: why-chose-concept -->
-LYNX stops a reasoning model from thinking too much by stopping it early and reasoning changes varies way too much from model to model.
+LYNX stops a reasoning model from thinking too much by stopping it early, and reasoning changes vary way too much from model to model.
 <!-- /HUMAN: why-chose-concept -->
 
 ## What was confusing
 
 <!-- HUMAN: what-was-confusing -->
-Differences between the code used in paper and in code.
+The differences between the method in the paper and the one in the code.
 <!-- /HUMAN: what-was-confusing -->
 
 ## How this Space explains it
 
 <!-- HUMAN: how-space-explains -->
-We pick a problem and see a cue word. We then move the c slider and watch where it stops, how many tokens it saves and whether the answer is still right or not. We also know the limits of the guarantee
+We pick a problem and see a cue word. We then move the c slider and watch where it stops, how many tokens it saves, and whether the answer is still right or not. We also know the limits of the guarantee.
 <!-- /HUMAN: how-space-explains -->

@@ -287,13 +287,13 @@ Every flag above is checked against the runner's own argument parser by the test
 ## Authors' takeaway
 
 <!-- HUMAN: takeaway -->
-I found LYNX accuracy to be more than that of DEER's but not by a significant amount. My savings were 78% but the final results were inconclusive because of different baseline reasoning. I even ran a reduced probe set 35% of the paper's size and the run cost $6.41.
+I found LYNX accuracy to be higher than DEER's, but not by a significant amount. My savings were 78%, but the final result was inconclusive because of different baseline reasoning. I even ran a reduced probe set, 35% of the paper's size, and the run cost $6.41.
 <!-- /HUMAN: takeaway -->
 
 ## Why I built this
 
 <!-- HUMAN: why -->
-My first choice, Master Key was already reproduced by 2 other teams, LYNX uses a small model and is cheap to run. Its code doesn't match the paper hence re-implementing it from the paper was itself a real test and a challenge.
+My first choice, Master Key, was already reproduced by 2 other teams. LYNX uses a small model and is cheap to run. Its code doesn't match the paper, hence re-implementing it from the paper was itself a real test and a challenge.
 <!-- /HUMAN: why -->
 
 ## Pre-registration (published unchanged)

@@ -390,12 +390,12 @@ modal run cgrpo-repro/repro_cgrpo.py --stage eval-g32 --confirm-gpu-cost --run-i
 </ul>
 <h2>Authors' takeaway</h2>
 <!-- HUMAN: takeaway -->
-<p>I found significant savings as C-GRPO used 9.95 rollouts instead of 32 which is close to the paper's 10.4, Seed 0 did not give any accuracy gain and Seed 1 alone counts as falsified. Hence my combined verdict is inconclusive.</p>
-<p>ML Intern got even a lower score but was proved to be entirely from evaluation settings. Hence we can conclude that even small evaluation details can move a reported score by 3-4 points.</p>
+<p>I found significant savings, as C-GRPO used 9.95 rollouts instead of 32, which is close to the paper's 10.4. Seed 0 did not give any accuracy gain, and Seed 1 alone counts as falsified. Hence my combined verdict is inconclusive.</p>
+<p>ML Intern got an even lower score, but this was proved to be entirely from evaluation settings, and only +1.7 points is unexplained. Hence we can conclude that even small evaluation details can move a reported score by 3-4 points.</p>
 <!-- /HUMAN: takeaway -->
 <h2>Why I built this</h2>
 <!-- HUMAN: why -->
-<p>C-GRPO fits in one H100 GPU, the code is public and has only a single claim.</p>
+<p>C-GRPO fits on one H100 GPU, the code is public, and it has only a single claim.</p>
 <!-- /HUMAN: why -->
 <h2>Pre-registration (published unchanged)</h2>
 <p>The block below is the pre-registration text exactly as published at commit <code>7ed29e31</code>, byte for byte, including its own empty authors' notes section. Its &quot;No verdict yet&quot; status line describes that commit and is not updated; the verdict is the badge at the top of this page. The authors' own text is in the slots above, not inside this block. It is collapsed here; click the line below to read it.</p>

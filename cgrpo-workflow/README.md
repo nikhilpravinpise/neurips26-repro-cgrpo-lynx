@@ -133,7 +133,7 @@ It joins the arms by item id and refuses to build unless every arm has exactly i
 - Greedy accuracy is the secondary metric of the reproduction; the pre-registered primary is Ave@32 (shown next to it). The verdict itself lives in the reproduction Space, not here.
 - Per-item outputs and the rollout replay come from seed 0 only. The running-totals card shows both seeds' own verdicts: seed 0 INCONCLUSIVE and seed 1 FALSIFIED on its own, so the seeds disagree and the combined statement under the pre-registered rule is INCONCLUSIVE. The intervals cover prompt and item sampling within a seed; two training seeds do not give a seed-level interval.
 
-## Why we built this
+## Why I built this
 
 <!-- HUMAN: why -->
 I made it because anyone can see what "adaptive rollouts" means without spending GPU money.

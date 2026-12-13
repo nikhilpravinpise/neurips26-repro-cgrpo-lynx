@@ -203,15 +203,15 @@ Every flag above is checked against the runner's own argument parser by the test
 ## Authors' takeaway
 
 <!-- HUMAN: takeaway -->
-I found significant savings as C-GRPO used 9.95 rollouts instead of 32 which is close to the paper's 10.4, Seed 0 did not give any accuracy gain and Seed 1 alone counts as falsified. Hence my combined verdict is inconclusive.
+I found significant savings, as C-GRPO used 9.95 rollouts instead of 32, which is close to the paper's 10.4. Seed 0 did not give any accuracy gain, and Seed 1 alone counts as falsified. Hence my combined verdict is inconclusive.
 
-ML Intern got even a lower score but was proved to be entirely from evaluation settings. Hence we can conclude that even small evaluation details can move a reported score by 3-4 points.
+ML Intern got an even lower score, but this was proved to be entirely from evaluation settings, and only +1.7 points is unexplained. Hence we can conclude that even small evaluation details can move a reported score by 3-4 points.
 <!-- /HUMAN: takeaway -->
 
 ## Why I built this
 
 <!-- HUMAN: why -->
-C-GRPO fits in one H100 GPU, the code is public and has only a single claim.
+C-GRPO fits on one H100 GPU, the code is public, and it has only a single claim.
 <!-- /HUMAN: why -->
 
 ## Pre-registration (published unchanged)
