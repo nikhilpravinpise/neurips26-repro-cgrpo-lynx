@@ -127,7 +127,7 @@ Further differences and discrepancies found while building this page (none is a 
 - The run's ledger has 5 stages and no gate stage. The online-versus-replay check of the pre-registered deviation list has no result in these files; the authors may add a note here.
 
 <!-- HUMAN: gate_note -->
-The first attempt failed, so we had to redesign the check, and it passed all 20 of 20 for $0.90. The main run didn't repeat it, and the logs of both attempts are on the LYNX page under logs/.
+The first attempt failed, so we had to redesign the check. The redesigned check then passed on all 20 of 20 items and cost $0.90. The main run did not repeat it. The logs of both attempts are on this page under logs/.
 <!-- /HUMAN: gate_note -->
 
 - All post-hoc analyses on the landing page were computed after the verdict from the saved run files; they are exploratory and do not enter the verdict.
