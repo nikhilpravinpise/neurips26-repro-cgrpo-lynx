@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When should a reasoning model stop thinking? LYNX explained</title>
+<meta name="description" content="Interactive explainer of LYNX (arXiv 2512.05325): a conformal early-exit probe for reasoning models, shown on GSM8K traces.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#plotRegion">Skip to the trace plot</a>
+<div class="app">
+  <header class="top">
+    <div class="title">
+      <h1>When should a reasoning model stop thinking?</h1>
+      <p class="sub">LYNX (arXiv 2512.05325) probes the model at each <em>Wait</em> / <em>Hmm</em> / <em>Alternatively</em> and exits early when the probe is confident. Pick a problem, move <strong>c</strong>, watch where it stops.</p>
+    </div>
+    <ul class="chips" aria-label="Data and method labels">
+      <li class="chip chip-illus" id="chipIllus" hidden>ILLUSTRATIVE SAMPLE - synthetic, not results</li>
+      <li class="chip" id="chipScale">loading</li>
+      <li class="chip" id="chipRule">our exit rule, not the paper's guarantee</li>
+      <li class="chip chip-quiet" id="chipRun"></li>
+    </ul>
+  </header>
+
+  <div id="loadError" class="load-error" role="alert" hidden></div>
+
+  <main class="grid" id="main">
+    <section class="panel picker" aria-labelledby="pickH">
+      <h2 id="pickH"><span class="step">1</span> Pick a GSM8K problem</h2>
+      <fieldset class="items" id="items">
+        <legend class="sr-only">GSM8K problems (use the arrow keys to move between them)</legend>
+      </fieldset>
+      <p class="note" id="pickNote">Labels show what happens at the current c.</p>
+    </section>
+
+    <section class="panel stage" aria-labelledby="stageH">
+      <h2 id="stageH"><span class="step">2</span> Choose c, then read the trace</h2>
+      <div class="cbar">
+        <div class="cwrap">
+          <label for="cslider" class="clabel">Confidence <var>c</var></label>
+          <div class="sl">
+            <input type="range" id="cslider" min="0" max="4" step="1" value="2" aria-describedby="cHint">
+            <div class="ticks" id="cticks" aria-hidden="true"></div>
+          </div>
+          <output id="cread" class="cread" for="cslider"></output>
+        </div>
+        <p class="hint" id="cHint">Higher c is more cautious: the threshold rises and LYNX exits later or never.</p>
+      </div>
+
+      <p class="question" id="question"></p>
+
+      <div class="plotwrap" id="plotRegion" role="region" aria-label="Reasoning trace with cue tokens and probe confidence" tabindex="-1">
+        <div class="plotscroll" id="plotScroll">
+          <svg id="plot" class="plot" role="group" aria-label="Probe confidence at each cue"></svg>
+        </div>
+        <ul class="legend" aria-label="Legend">
+          <li><span class="lg lg-bar"></span>probe confidence p</li>
+          <li><span class="lg lg-thr"></span>threshold at this c</li>
+          <li><span class="lg lg-ok" id="legOk"></span>right answer if stopped here</li>
+          <li><span class="lg lg-bad" id="legBad"></span>wrong answer if stopped here</li>
+        </ul>
+      </div>
+
+      <div class="results" id="results" aria-live="polite"></div>
+      <div class="cue-detail" id="cueDetail" aria-live="polite"></div>
+    </section>
+
+    <aside class="panel concept" aria-labelledby="conceptH">
+      <h2 id="conceptH"><span class="step">3</span> What the conformal guarantee says</h2>
+      <svg id="calib" class="calib" role="img" aria-label="Distribution of probe confidence on calibration cues"></svg>
+      <p class="calib-cap" id="calibCap"></p>
+      <ul class="explain" id="explain"></ul>
+      <div class="notbox" role="note" aria-labelledby="notH">
+        <h3 id="notH">What this does NOT promise</h3>
+        <ul>
+          <li><strong>Not "the answer is right with chance c".</strong> Nothing bounds per-question correctness.</li>
+          <li><strong>Not per trace.</strong> The bound is per cue; a trace has many cues, each a fresh chance to exit wrongly.</li>
+          <li><strong>Not off-distribution.</strong> Thresholds come from MATH cues; GSM8K is a shift, so the bound is only nominal.</li>
+          <li><strong>Not the paper's guarantee.</strong> This is the exit rule pinned in our pre-registration.</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="panel agg" aria-labelledby="aggH">
+      <h2 id="aggH" class="agg-h"><span id="aggTitle">All problems</span></h2>
+      <div class="agg-body">
+        <figure class="chart"><figcaption id="capAcc">Accuracy vs c</figcaption><svg id="chAcc" role="img" aria-label="Accuracy versus c"></svg></figure>
+        <figure class="chart"><figcaption id="capTok">Mean tokens vs c</figcaption><svg id="chTok" role="img" aria-label="Mean tokens versus c"></svg></figure>
+        <div class="cmp" id="cmp"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

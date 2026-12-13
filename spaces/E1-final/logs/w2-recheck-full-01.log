@@ -1,0 +1,1760 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+
+✓ Initialized. View run at 
+
+<modal-app-url>
+
+┌─ Modal Deprecation Warning (2026-11-04) ────────────────────────────────────┐
+
+│ Image im-UJMh4KkFxTff5mYgO8cGjc uses Python 3.10, which is EOL. Modal 1.7.0 │
+
+│ and later will not run or deploy apps that use Images with Python 3.10;     │
+
+│ apps already deployed with older clients keep working. Please update the    │
+
+│ Image to use Python 3.11 or later (e.g. via `python_version=` or            │
+
+│ `add_python=`).                                                             │
+
+└─────────────────────────────────────────────────────────────────────────────┘
+
+✓ Created objects.
+
+├── ✓ Uploaded 
+
+│   <repo>\cgrpo-repro\re
+
+│   check_greedy.py
+
+├── ✓ Uploaded 
+
+│   <repo>\cgrpo-repro
+
+├── ✓ Created Function prefetch_fn.
+
+├── ✓ Created Function smoke_fn.
+
+└── ✓ Created Function full_fn.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{
+
+  "run_id": "recheck-full",
+
+  "gpu": "NVIDIA H100 80GB HBM3",
+
+  "torch": "2.5.1+cu121",
+
+  "transformers": "5.1.0",
+
+  "generation_config": {
+
+    "repetition_penalty": 1.05,
+
+    "eos_token_id": [
+
+      151645,
+
+      151643
+
+    ],
+
+    "temperature": 0.7,
+
+    "top_p": 0.8,
+
+    "top_k": 20
+
+  },
+
+  "adapter_sha": "f2ff91d38a548fe8a038d3c5844b00a02182ad8a",
+
+  "limit": null,
+
+  "configs": {
+
+    "Q": {
+
+      "n_items": 1319,
+
+      "n_correct_full": 910,
+
+      "acc_full": 0.6899166034874905,
+
+      "n_correct_stop2": 911,
+
+      "acc_stop2": 0.690674753601213,
+
+      "n_correct_full_vg": 910,
+
+      "acc_full_vg": 0.6899166034874905,
+
+      "n_correct_stop2_vg": 911,
+
+      "acc_stop2_vg": 0.690674753601213,
+
+      "trunc_no_stop": 0.4783927217589083,
+
+      "trunc_missing_im_end": 1.0,
+
+      "via_endoftext": 0.5216072782410918,
+
+      "trunc_missing_im_end_stop2": 1.0,
+
+      "n_no_stop": 631,
+
+      "n_missing_im_end": 1319,
+
+      "n_via_endoftext": 688,
+
+      "config": "Q",
+
+      "spec": {
+
+        "bs": 16,
+
+        "order": "test",
+
+        "rep": null,
+
+        "pad": 151645,
+
+        "prompt": "mli",
+
+        "merged": true
+
+      },
+
+      "effective_pad_id": 151645,
+
+      "wall_s": 760.324998425,
+
+      "status": "complete"
+
+    },
+
+    "B": {
+
+      "n_items": 1319,
+
+      "n_correct_full": 980,
+
+      "acc_full": 0.7429871114480667,
+
+      "n_correct_stop2": 980,
+
+      "acc_stop2": 0.7429871114480667,
+
+      "n_correct_full_vg": 980,
+
+      "acc_full_vg": 0.7429871114480667,
+
+      "n_correct_stop2_vg": 980,
+
+      "acc_stop2_vg": 0.7429871114480667,
+
+      "trunc_no_stop": 0.36694465504169826,
+
+      "trunc_missing_im_end": 1.0,
+
+      "via_endoftext": 0.6330553449583017,
+
+      "trunc_missing_im_end_stop2": 1.0,
+
+      "n_no_stop": 484,
+
+      "n_missing_im_end": 1319,
+
+      "n_via_endoftext": 835,
+
+      "config": "B",
+
+      "spec": {
+
+        "bs": 16,
+
+        "order": "test",
+
+        "rep": null,
+
+        "pad": 151645,
+
+        "prompt": "ours",
+
+        "merged": true
+
+      },
+
+      "effective_pad_id": 151645,
+
+      "wall_s": 755.68227156,
+
+      "status": "complete"
+
+    },
+
+    "A": {
+
+      "n_items": 1319,
+
+      "n_correct_full": 1021,
+
+      "acc_full": 0.7740712661106899,
+
+      "n_correct_stop2": 1022,
+
+      "acc_stop2": 0.7748294162244125,
+
+      "n_correct_full_vg": 1021,
+
+      "acc_full_vg": 0.7740712661106899,
+
+      "n_correct_stop2_vg": 1022,
+
+      "acc_stop2_vg": 0.7748294162244125,
+
+      "trunc_no_stop": 0.3290371493555724,
+
+      "trunc_missing_im_end": 1.0,
+
+      "via_endoftext": 0.6709628506444276,
+
+      "trunc_missing_im_end_stop2": 1.0,
+
+      "n_no_stop": 434,
+
+      "n_missing_im_end": 1319,
+
+      "n_via_endoftext": 885,
+
+      "config": "A",
+
+      "spec": {
+
+        "bs": 16,
+
+        "order": "test",
+
+        "rep": 1.0,
+
+        "pad": 151645,
+
+        "prompt": "ours",
+
+        "merged": true
+
+      },
+
+      "effective_pad_id": 151645,
+
+      "wall_s": 755.3597812269998,
+
+      "status": "complete"
+
+    },
+
+    "P": {
+
+      "n_items": 1319,
+
+      "n_correct_full": 967,
+
+      "acc_full": 0.733131159969674,
+
+      "n_correct_stop2": 967,
+
+      "acc_stop2": 0.733131159969674,
+
+      "n_correct_full_vg": 967,
+
+      "acc_full_vg": 0.733131159969674,
+
+      "n_correct_stop2_vg": 967,
+
+      "acc_stop2_vg": 0.733131159969674,
+
+      "trunc_no_stop": 0.3934799090219864,
+
+      "trunc_missing_im_end": 1.0,
+
+      "via_endoftext": 0.6065200909780136,
+
+      "trunc_missing_im_end_stop2": 1.0,
+
+      "n_no_stop": 519,
+
+      "n_missing_im_end": 1319,
+
+      "n_via_endoftext": 800,
+
+      "config": "P",
+
+      "spec": {
+
+        "bs": 16,
+
+        "order": "test",
+
+        "rep": 1.0,
+
+        "pad": 151645,
+
+        "prompt": "mli",
+
+        "merged": true
+
+      },
+
+      "effective_pad_id": 151645,
+
+      "wall_s": 743.361016761,
+
+      "status": "complete"
+
+    },
+
+    "R": {
+
+      "n_items": 896,
+
+      "n_correct_full": 652,
+
+      "acc_full": 0.7276785714285714,
+
+      "n_correct_stop2": 652,
+
+      "acc_stop2": 0.7276785714285714,
+
+      "n_correct_full_vg": 652,
+
+      "acc_full_vg": 0.7276785714285714,
+
+      "n_correct_stop2_vg": 652,
+
+      "acc_stop2_vg": 0.7276785714285714,
+
+      "trunc_no_stop": 0.4107142857142857,
+
+      "trunc_missing_im_end": 1.0,
+
+      "via_endoftext": 0.5892857142857143,
+
+      "trunc_missing_im_end_stop2": 1.0,
+
+      "n_no_stop": 368,
+
+      "n_missing_im_end": 896,
+
+      "n_via_endoftext": 528,
+
+      "config": "R",
+
+      "spec": {
+
+        "bs": 16,
+
+        "order": "test",
+
+        "rep": null,
+
+        "pad": 151645,
+
+        "prompt": "mli",
+
+        "merged": false
+
+      },
+
+      "status": "partial"
+
+    }
+
+  },
+
+  "generate_n_check": null,
+
+  "status": "PARTIAL (cap)",
+
+  "status_msg": "ledger cap reached: $5.0043 >= $5.00 after step 56",
+
+  "ledger_usd": 5.005933078677886,
+
+  "cap_usd": 5.0,
+
+  "rate_usd_per_h": 4.7352,
+
+  "elapsed_s": 3805.828505304
+
+}
+
+Runner terminated.
+
+✓ App completed. View run at 
+
+<modal-app-url>
+

@@ -1,0 +1,10 @@
+#!/bin/sh
+# commit-msg hook: reject any commit message containing a Co-Authored-By
+# trailer (case-insensitive). PLAN.md s6.2 step 5 / T8.
+# Usage: git passes the path of the commit message file as $1.
+if grep -qi 'co-authored-by' "$1"; then
+  echo "commit-msg: rejected - message contains a Co-Authored-By trailer." >&2
+  echo "commit-msg: remove it and commit again." >&2
+  exit 1
+fi
+exit 0

@@ -1,0 +1,4 @@
+This directory vendors files from https://github.com/iie-ycx/DEER (MIT License, Copyright (c) 2025
+chenxuYang) at commit c9dd19fbffa27f841cfe47502d015b63811b4d1b. The MIT notice is in LICENSE-DEER.
+The patched files differ from upstream only by ../patches/grader-vendoring.patch and
+../patches/grader-published.patch. Upstream file hashes are in UPSTREAM.json.

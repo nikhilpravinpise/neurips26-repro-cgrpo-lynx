@@ -1,0 +1,12 @@
+{
+  "upstream": "https://github.com/iie-ycx/DEER",
+  "commit": "c9dd19fbffa27f841cfe47502d015b63811b4d1b",
+  "license": "MIT",
+  "note": "git blob SHA-1 of the upstream files (line-ending independent; upstream is LF)",
+  "files_git_blob_sha1": {
+    "grader.py": "688c1e49a1f91dcc119bbd58473f583c57fbd3cd",
+    "parser.py": "2a71b6fd8f56285e7fdb982a5fdc1175309e82dd",
+    "math_normalization.py": "660c8f02b9090d2ed5daa89c4875c83288988191"
+  },
+  "vllm-deer.py_git_blob_sha1": "d07ceaa8a4ba25e97f04ef03751b16022923665f"
+}

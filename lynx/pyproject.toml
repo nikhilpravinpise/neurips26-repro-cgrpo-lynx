@@ -1,0 +1,19 @@
+[project]
+name = "lynx-repro"
+version = "0.0.0"
+description = "Paper-first re-implementation of LYNX (arXiv 2512.05325) for a reproduction hackathon"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["lynx-repro"]
+testpaths = ["tests"]
+addopts = "-ra -m 'not slow'"
+markers = ["slow: CPU smoke of the stage bodies with the real tokenizer (run with -m slow)"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::SyntaxWarning"]
+
+[tool.ruff]
+line-length = 130
+extend-exclude = ["lynx-repro/grader", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

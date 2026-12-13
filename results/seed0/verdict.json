@@ -1,0 +1,78 @@
+{
+  "bootstrap": {
+    "B": 10000,
+    "generator": "numpy.random.RandomState",
+    "level": 0.95,
+    "numpy": "2.5.5",
+    "seed": 0
+  },
+  "primary": {
+    "D": {
+      "D_pp": -2.873862774829416,
+      "L_D": -3.3430273881728576,
+      "U_D": -2.4047573919636087,
+      "n_items": 1319
+    },
+    "k": {
+      "L_k": 8.15,
+      "U_k": 11.75,
+      "k_bar": 9.95,
+      "n_prompts": 200
+    },
+    "magnitude": {
+      "D_ci_contains_+2.4pp": false,
+      "k_bar_ci_contains_10.4": true,
+      "text": "k-bar CI [8.15, 11.75] contains the paper's 10.4; D CI [-3.34, -2.40] pp does not contain the paper's +2.4 pp"
+    },
+    "metric": "ave",
+    "reason": "L_D=-3.343 pp <= -3 pp while U_D=-2.405 pp >= -3 pp (D CI includes the margin)",
+    "secondary": {
+      "k_bar_consumed_251_300": 9.95,
+      "k_step_300_generated": 9.5
+    },
+    "verdict": "INCONCLUSIVE"
+  },
+  "rule": "docs/PLAN.md s3.1: VERIFIED iff k-bar<=16 and L_D>-3.0pp; FALSIFIED iff L_k>16 or U_D<-3.0pp",
+  "secondary_greedy": {
+    "D": {
+      "D_pp": -1.6679302501895374,
+      "L_D": -3.0326004548900682,
+      "U_D": -0.3032600454890068,
+      "n_items": 1319
+    },
+    "k": {
+      "L_k": 8.15,
+      "U_k": 11.75,
+      "k_bar": 9.95,
+      "n_prompts": 200
+    },
+    "label": "secondary: greedy T=0 metric, not the pre-registered primary",
+    "magnitude": {
+      "D_ci_contains_+2.4pp": false,
+      "k_bar_ci_contains_10.4": true,
+      "text": "k-bar CI [8.15, 11.75] contains the paper's 10.4; D CI [-3.03, -0.30] pp does not contain the paper's +2.4 pp"
+    },
+    "metric": "greedy",
+    "reason": "L_D=-3.033 pp <= -3 pp while U_D=-0.303 pp >= -3 pp (D CI includes the margin)",
+    "secondary": {
+      "k_bar_consumed_251_300": 9.95,
+      "k_step_300_generated": 9.5
+    },
+    "verdict": "INCONCLUSIVE"
+  },
+  "truncation": {
+    "cgrpo": {
+      "trunc_rate_greedy": 0.32752084912812734,
+      "trunc_rate_sampled": 0.43797384382107657
+    },
+    "g32": {
+      "trunc_rate_greedy": 0.2896133434420015,
+      "trunc_rate_sampled": 0.3974601971190296
+    }
+  },
+  "verdict": "INCONCLUSIVE",
+  "window": [
+    251,
+    300
+  ]
+}

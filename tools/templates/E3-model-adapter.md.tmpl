@@ -1,0 +1,28 @@
+---
+license: apache-2.0
+library_name: peft
+base_model: {{@base_model}}
+---
+
+# {{@arm_label}} adapter (folder `{{@arm_folder}}/`)
+
+LoRA adapter for `{{@base_model}}` at revision `{{@base_revision}}`, trained for the reproduction of arXiv {{claim.arxiv_id}}. See the [repository card](https://huggingface.co/{{@model_repo}}) for loading code, the training configuration, data, license and limitations.
+
+```python
+from huggingface_hub import snapshot_download
+from transformers import AutoModelForCausalLM
+from peft import PeftModel
+
+base = AutoModelForCausalLM.from_pretrained("{{@base_model}}", revision="{{@base_revision}}")
+local = snapshot_download("{{@model_repo}}", allow_patterns=["{{@arm_folder}}/*"])
+model = PeftModel.from_pretrained(base, f"{local}/{{@arm_folder}}")
+```
+
+## This adapter
+
+- Training steps: {{A.train.steps_done}} of {{reference.pinned.steps}} (status {{A.train.status}}, attempts {{A.train.attempts}}).
+- pass@1 (Ave@32, T=1): {{A.eval.ave32_pct}}% [{{A.eval.ave32_lo}}, {{A.eval.ave32_hi}}]; greedy (secondary): {{A.eval.greedy_pct}}%; truncated at {{reference.pinned.max_new_tokens}} tokens (sampled): {{A.eval.trunc_sampled_pct}}%.
+- Rollouts per prompt, mean over steps {{reference.thresholds.window_start}} to {{reference.thresholds.window_end}}: {{A.train.k_bar}}.
+- Cost to train: ${{A.train.ledger_usd}} ({{A.train.h100_h}} H100-h on the ledger).
+
+Honest scale: one training seed, reduced evaluation scale as stated on the Space; verdict on the Space is {{H.verdict.value}} against the card's falsification thresholds. License: Apache-2.0 (base model license).

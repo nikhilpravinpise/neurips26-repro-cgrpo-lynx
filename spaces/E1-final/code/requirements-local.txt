@@ -1,0 +1,6 @@
+# Local launcher and tests only (generated from the repository's requirements-dev.txt).
+# The Modal container environment is cgrpo-repro/requirements.lock.
+modal>=1.5.5,<1.7
+numpy
+pytest
+ruff==0.9.3

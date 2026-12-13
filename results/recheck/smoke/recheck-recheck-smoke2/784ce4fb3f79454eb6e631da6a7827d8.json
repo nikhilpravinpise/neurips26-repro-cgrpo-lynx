@@ -1,0 +1,11 @@
+{
+  "container": "784ce4fb3f79454eb6e631da6a7827d8",
+  "cost_usd": 0.07942966196775535,
+  "elapsed_s": 60.38747742100001,
+  "phase": "done",
+  "rate_usd_per_s": 0.0013153333333333333,
+  "run_id": "recheck-recheck-smoke2",
+  "started_unix": 1796851909.7582395,
+  "step": null,
+  "updated_unix": 1796851970.1457186
+}

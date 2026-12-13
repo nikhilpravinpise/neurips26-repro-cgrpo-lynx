@@ -1,0 +1,904 @@
+✓ Initialized. View run at 
+
+https://modal.com/apps/WS/main/ap-xQmp98CCUCrDIIyqrIfwjw
+
+┌─ Modal Deprecation Warning (2026-11-04) ────────────────────────────────────┐
+
+│ Image im-UJMh4KkFxTff5mYgO8cGjc uses Python 3.10, which is EOL. Modal 1.7.0 │
+
+│ and later will not run or deploy apps that use Images with Python 3.10;     │
+
+│ apps already deployed with older clients keep working. Please update the    │
+
+│ Image to use Python 3.11 or later (e.g. via `python_version=` or            │
+
+│ `add_python=`).                                                             │
+
+└─────────────────────────────────────────────────────────────────────────────┘
+
+✓ Created objects.
+
+├── ✓ Uploaded 
+
+│   C:\Dev\NeuripsXMLIntern\.claude\worktrees\hackathon-research\cgrpo-repro\re
+
+│   check_greedy.py
+
+├── ✓ Uploaded 
+
+│   C:\Dev\NeuripsXMLIntern\.claude\worktrees\hackathon-research\cgrpo-repro
+
+├── ✓ Created Function prefetch_fn.
+
+├── ✓ Created Function smoke_fn.
+
+└── ✓ Created Function full_fn.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+{
+
+  "run_id": "recheck-smoke2",
+
+  "gpu": "NVIDIA H100 80GB HBM3",
+
+  "torch": "2.5.1+cu121",
+
+  "transformers": "5.1.0",
+
+  "generation_config": {
+
+    "repetition_penalty": 1.05,
+
+    "eos_token_id": [
+
+      151645,
+
+      151643
+
+    ],
+
+    "temperature": 0.7,
+
+    "top_p": 0.8,
+
+    "top_k": 20
+
+  },
+
+  "adapter_sha": "f2ff91d38a548fe8a038d3c5844b00a02182ad8a",
+
+  "limit": 32,
+
+  "configs": {
+
+    "R": {
+
+      "n_items": 32,
+
+      "n_correct_full": 21,
+
+      "acc_full": 0.65625,
+
+      "n_correct_stop2": 21,
+
+      "acc_stop2": 0.65625,
+
+      "n_correct_full_vg": 21,
+
+      "acc_full_vg": 0.65625,
+
+      "n_correct_stop2_vg": 21,
+
+      "acc_stop2_vg": 0.65625,
+
+      "trunc_no_stop": 0.5,
+
+      "trunc_missing_im_end": 1.0,
+
+      "via_endoftext": 0.5,
+
+      "trunc_missing_im_end_stop2": 1.0,
+
+      "n_no_stop": 16,
+
+      "n_missing_im_end": 32,
+
+      "n_via_endoftext": 16,
+
+      "config": "R",
+
+      "spec": {
+
+        "bs": 16,
+
+        "order": "test",
+
+        "rep": null,
+
+        "pad": 151645,
+
+        "prompt": "mli",
+
+        "merged": false
+
+      },
+
+      "effective_pad_id": 151645,
+
+      "wall_s": 29.459424015,
+
+      "status": "complete"
+
+    },
+
+    "Q": {
+
+      "n_items": 32,
+
+      "n_correct_full": 21,
+
+      "acc_full": 0.65625,
+
+      "n_correct_stop2": 21,
+
+      "acc_stop2": 0.65625,
+
+      "n_correct_full_vg": 21,
+
+      "acc_full_vg": 0.65625,
+
+      "n_correct_stop2_vg": 21,
+
+      "acc_stop2_vg": 0.65625,
+
+      "trunc_no_stop": 0.5625,
+
+      "trunc_missing_im_end": 1.0,
+
+      "via_endoftext": 0.4375,
+
+      "trunc_missing_im_end_stop2": 1.0,
+
+      "n_no_stop": 18,
+
+      "n_missing_im_end": 32,
+
+      "n_via_endoftext": 14,
+
+      "config": "Q",
+
+      "spec": {
+
+        "bs": 16,
+
+        "order": "test",
+
+        "rep": null,
+
+        "pad": 151645,
+
+        "prompt": "mli",
+
+        "merged": true
+
+      },
+
+      "effective_pad_id": 151645,
+
+      "wall_s": 19.117212992999995,
+
+      "status": "complete"
+
+    }
+
+  },
+
+  "generate_n_check": null,
+
+  "status": "complete",
+
+  "status_msg": "",
+
+  "ledger_usd": 0.08053134681000466,
+
+  "cap_usd": 0.8,
+
+  "rate_usd_per_h": 4.7352,
+
+  "elapsed_s": 61.22505935900001
+
+}
+
+Stopping app - local entrypoint completed.
+
+✓ App completed. View run at 
+
+https://modal.com/apps/WS/main/ap-xQmp98CCUCrDIIyqrIfwjw
+

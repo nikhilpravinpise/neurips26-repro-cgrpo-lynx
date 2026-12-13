@@ -1,0 +1,198 @@
+---
+title: LYNX reproduction (2512.05325)
+emoji: 📊
+colorFrom: green
+colorTo: blue
+sdk: static
+pinned: false
+license: mit
+tags:
+  - arxiv:2512.05325
+  - neurips-2026
+  - reproduction
+  - reproducibility
+  - modal
+  - early-exit
+  - conformal-prediction
+  - reasoning
+  - chain-of-thought
+---
+
+# LYNX (arXiv {{claim.arxiv_id}}): reproduction results
+
+<p><span class="badge badge-{{verdict.badge_class}}">{{verdict.value}} - at reduced probe scale, against the pre-registered rule</span></p>
+
+**Cost and time:** ${{cost.total_usd}} of Modal GPU ledger and {{cost.total_gpu_h}} A100-80GB GPU-hours for the whole run (${{cost.per_verdict_usd}} and {{cost.per_verdict_gpu_h}} GPU-hours for the verdict-input stages), {{run.wall_hours}} hours wall clock from the first stage start to the last stage end ({{run.attempts}} attempt, stages one after another on one GPU). Dollars are the run ledger's GPU-seconds times the pinned price, not Modal's billing report; the stage table is under "Cost and the dry-run" below.
+
+{{@what_we_found}}
+**Rule output:** Rule {{verdict.rule}} of the pre-registered partition fired: {{verdict.reason}}.
+
+{{@table_key_numbers}}
+
+The two accuracy comparisons need a matched operating point `c*` and are not part of the verdict when none exists. This is a statement about the pre-registered rule at reduced probe scale ({{run.scale_pct}}% of the paper's probe data), not about LYNX in general.
+
+**Magnitude line (descriptive, never the verdict).** At c = {{pins.c_headline}}, the paper's operating point (no `c*` exists, so these are not the pre-registered V1 and V2), our probe-seed-{{pins.seed_decider}} LYNX has {{ours.seed0.c090.acc_pp}}% accuracy against the paper's {{paper.lynx_acc_pp}}%, and {{ours.seed0.c090.mean_tokens}} mean tokens against {{paper.lynx_tokens}}. It is {{desc.g_deer}} pp against our cap-matched DEER arm (paper: {{paper.gap_deer_pp}} pp) and {{desc.g_cot}} pp against our CoT (paper: {{paper.gap_cot_pp}} pp). Savings are {{ours.seed0.c090.savings_pp}}% against our CoT, {{desc.savings_above_band_pp}} pp above the top of the {{thresholds.band_lo_pp}} to {{thresholds.band_hi_pp}}% band, because our CoT averages {{ours.cot.mean_tokens}} tokens, {{ours.cot.tokens_ratio_to_paper}} times the paper's {{paper.cot_tokens}}.
+
+**Relation to the claim card.** The official claim card for this paper (papers Space, [data file]({{links.card_source_url}})) says the claim is falsified if, at a confidence level whose token savings are similar to DEER's (about {{thresholds.band_lo_pp}} to {{thresholds.band_hi_pp}}%), LYNX is not clearly more accurate than DEER (for example a gap under about {{thresholds.g_deer_min_pp}} points), or if LYNX's accuracy falls clearly below the full-CoT baseline at that operating point. Our pre-registered rule is that test made operational with {{thresholds.ci_level_pct}}% intervals. "Savings similar to DEER" is the matched operating point `c*`: a grid value whose savings are in the {{thresholds.band_lo_pp}} to {{thresholds.band_hi_pp}}% band (measured against our own CoT). "Not clearly more accurate" is falsifying only when the upper end of the LYNX minus DEER interval is below {{thresholds.g_deer_min_pp}} pp, so a point gap under {{thresholds.g_deer_min_pp}} pp whose interval reaches above it is not enough. "Clearly below full CoT" is a negative gap whose interval upper end is also negative. We added two checks the card does not have (savings within {{thresholds.parity_pp}} pp of DEER's, and a `too_long` rate within {{thresholds.too_long_margin_pp}} pp of the CoT's); they can only turn a result into INCONCLUSIVE. In this run no grid value has savings in the band, so there is no `c*` and the rule returns INCONCLUSIVE, not FALSIFIED and not VERIFIED. For orientation only, at c = {{pins.c_headline}} the point gap to our cap-matched DEER arm is {{desc.g_deer}} pp, under the card's {{thresholds.g_deer_min_pp}} points, but its interval ({{desc.g_deer_lo}} to {{desc.g_deer_hi}}) reaches above {{thresholds.g_deer_min_pp}} and our savings there ({{ours.seed0.c090.savings_pp}}%) are outside the card's band, so that comparison is not at the card's operating point and is not a falsification under our rule.
+
+**Another reproduction.** The Hugging Face user {{external.kt.user}} published an independent reproduction of this claim ([Space]({{links.kt_space_url}}), [results.json]({{links.kt_results_url}})). Its vanilla CoT mean on all {{run.n_items}} GSM8K test problems is {{external.kt.cot_mean_tokens}} tokens, in line with our {{ours.cot.mean_tokens}} and well above the paper's {{paper.cot_tokens}}.
+
+> Claim under test, as pre-registered: {{claim.text}}
+
+Headline run: `{{run.id}}`. Full deviation list and run record: [REPORT.md](REPORT.md). Authors' takeaway: below, pending.
+
+## Figures
+
+<p><picture><source media="(max-width: 600px)" srcset="figures/accuracy_vs_c-narrow.png"><img src="figures/accuracy_vs_c.png" alt="GSM8K accuracy against c, three probe seeds, with the paper's point and the CoT and DEER lines"></picture></p>
+
+<p><picture><source media="(max-width: 600px)" srcset="figures/tokens_vs_c-narrow.png"><img src="figures/tokens_vs_c.png" alt="Mean tokens against c, three probe seeds, with the paper's point and both CoT means"></picture></p>
+
+<p><picture><source media="(max-width: 600px)" srcset="figures/seeds_spread-narrow.png"><img src="figures/seeds_spread.png" alt="Per-seed accuracy and savings against c, with the pre-registered savings band"></picture></p>
+
+SVG versions, narrow (phone) versions and plotted-value sidecars are in `figures/`.
+
+## Paper vs ours
+
+{{@table_paper_vs_ours}}
+
+Paper values are Table 2 values as written in the pre-registration. The paper's DEER token count is not in the pre-registration and is not used here. The intervals are {{thresholds.ci_level_pct}}% paired percentile bootstrap intervals over the {{run.n_items}} GSM8K items ({{thresholds.bootstrap_b}} resamples). They do not cover probe-seed or probe-data variance. Our CoT is a different baseline from the paper's (see the post-hoc section), so a savings percentage in the "Ours" column is relative to our CoT and is not comparable with the paper's.
+
+## Probe seeds (reported only, seed {{pins.seed_decider}} decides)
+
+{{@table_seeds}}
+
+The pre-registration fixes that probe seed {{pins.seed_decider}} decides and that seeds {{pins.seed_second}} and {{pins.seed_third}} are reported only. Grid values with savings inside the band, by seed: seed {{pins.seed_decider}}: {{ours.seed0.band_cs}}; seed {{pins.seed_second}}: {{ours.seed1.band_cs}}; seed {{pins.seed_third}}: {{ours.seed2.band_cs}}. The verdict uses seed {{pins.seed_decider}} alone.
+
+## DEER arms
+
+{{@table_deer}}
+
+DEER's accuracy here is {{ours.deer_cm.acc_pp}}% (cap-matched) against the paper's {{paper.deer_acc_pp}}%. The cap-matched arm is the primary DEER arm of the verdict; the repo-setting arm is reported and never used by the verdict. Trial-answer tokens are counted in DEER's token totals.
+
+## Cost and the dry-run
+
+**$/verdict: ${{cost.per_verdict_usd}}** ({{cost.per_verdict_gpu_h}} A100-h), the verdict-input stages of the run ledger. The whole run ledger is ${{cost.total_usd}} ({{cost.total_gpu_h}} A100-h) of a ${{cost.cap_usd}} cap; the difference is the secondary DEER arm.
+
+{{@table_cost}}
+
+Dollars come from the run's GPU-seconds ledger, not from Modal's billing report. Smoke runs and gate runs are not in this ledger. The dry-run costs $0 and makes no Modal call:
+
+```
+python code/lynx-repro/repro_lynx.py --stage none
+```
+
+## Honest scale
+
+- Probe data: {{run.train_per_cat}} train and {{run.calib_per_cat}} calibration problems per category over {{run.n_categories}} MATH categories, {{run.probe_problems}} problems, {{run.scale_pct}}% of the paper's {{run.paper_probe_problems}}. No MATH-500. The extension to the rest of the paper-scale draw was cut.
+- Evaluation: all {{run.n_items}} GSM8K test items, greedy, one trace per item; thinking cap {{pins.thinking_cap}} tokens, total cap {{pins.total_cap}} tokens.
+- One run (id above), {{run.attempts}} attempt, Modal workspace label {{run.workspace}}. The first stage started {{run.start_after_prereg_s}} seconds after the pre-registration commit was uploaded.
+- Probe seeds: three, seed {{pins.seed_decider}} decides. The intervals are conditional on that probe.
+
+## Post-hoc, exploratory (not part of the verdict)
+
+Everything in this section was computed after the verdict from the saved run files, by `tools/build_p2.py`. None of it feeds the pre-registered rule, none of it changes the verdict, and none of it was pre-registered. The verdict stays {{verdict.value}}.
+
+### Why is our CoT so long?
+
+Our CoT mean is {{ours.cot.mean_tokens}} tokens against the paper's {{paper.cot_tokens}}, while our LYNX mean ({{ours.seed0.c090.mean_tokens}}) is close to the paper's ({{paper.lynx_tokens}}). The difference is concentrated in traces that hit the {{pins.thinking_cap}}-token thinking cap.
+
+{{@table_cot_diag}}
+
+Repetition check, counted as the share of {{posthoc.repeat.ngram}}-token n-grams repeated within the last {{posthoc.repeat.tail_tokens}} thinking tokens (a trace is "loop-like" at {{posthoc.repeat.loop_threshold}} or more; the threshold is ours), for the cap-hit traces and for the other traces as a control:
+
+{{@table_repeat}}
+
+This is a count, not a classification of why the model loops. At c = {{pins.c_headline}} (probe seed {{pins.seed_decider}}) LYNX exits {{posthoc.cap_hit_exit.n_cap_hit_exited}} of the {{posthoc.cap_hit_exit.n_cap_hit}} cap-hit traces ({{posthoc.cap_hit_exit.cap_hit_exited_pct}}%); on those items its accuracy is {{posthoc.cap_hit_exit.acc_cap_hit_lynx_pct}}% against {{posthoc.cap_hit_exit.acc_cap_hit_cot_pct}}% for the CoT, and its mean is {{posthoc.cap_hit_exit.mean_tokens_cap_hit_lynx}} tokens. On the other items LYNX has {{posthoc.cap_hit_exit.acc_other_lynx_pct}}% accuracy and {{posthoc.cap_hit_exit.mean_tokens_other_lynx}} mean tokens against the CoT's {{posthoc.cap_hit_exit.acc_other_cot_pct}}% and {{posthoc.cap_hit_exit.mean_tokens_other_cot}}.
+
+### Savings against each baseline variant
+
+{{@table_savings}}
+
+The paired variants drop the same items from both arms. The last column mixes our LYNX mean tokens with the paper's CoT mean ({{paper.cot_tokens}}); it is arithmetic, not a measurement of the paper's system, and it does not change the verdict. No alternative verdict is computed from any variant.
+
+### How the paper counts tokens
+
+The text of the paper, as retrieved from its arXiv HTML version (quoted):
+
+{{@table_quotes}}
+
+Our pre-registered token rule counts every generated or inserted token of the reasoning trace, including inserted cue text, forced-answer text and DEER's trial answers, with the model's tokenizer. Our transcription of the Sec. 4.2 and App. E.1 wording in `paper-only-spec.md` (published in the code bundle) says the same and notes that the paper's two passages are not consistent for DEER.
+
+### Wrong-cue rate against the nominal 1 - c
+
+The per-cue exit rate on cues whose forced answer is incorrect, `P(exit | incorrect cue)`, is the quantity the pre-registered exit rule bounds by 1 - c under exchangeability. The calibration columns are in sample (about 1 - c by construction); the GSM8K columns are after the MATH to GSM8K shift ({{posthoc.wrongcue.n_incorrect_cues}} incorrect cues out of {{posthoc.wrongcue.n_cues}}, {{posthoc.wrongcue.incorrect_share_pct}}%).
+
+{{@table_wrongcue}}
+
+The seed table above also has the item-level share of exits whose forced answer is wrong (`wrong_given_exit_pct` in `paper_vs_ours.json`).
+
+### falsify_lynx.py ablations ($0)
+
+`python code/lynx-repro/falsify_lynx.py --from-saved <run folder> --cot-dir <CoT chunks>`, probe seed {{pins.seed_decider}}. Ablations only, never the verdict.
+
+{{@table_falsify}}
+
+Grader check on the CoT arm over {{posthoc.falsify.grader.n}} items: the DEER grader gives {{posthoc.falsify.grader.acc_deer_pp}}% and string equality gives {{posthoc.falsify.grader.acc_strict_pp}}% (the two agree on {{posthoc.falsify.grader.agree_pct}}% of items). The ReLU-probe variant was {{posthoc.falsify.relu_status}} (it needs the probe-build files and torch, which are not part of this Space).
+
+## Re-run it
+
+Everything below runs from the Space root. The code is in `code/` (the files of commit `{{run.code_sha_short}}`, the one the run recorded, with `MANIFEST.sha256`; one string literal in `{{code.differs_from_run_commit}}` is replaced by a neutral one because the original text is on the project's publication denylist, and `MANIFEST.sha256` records the substituted file); the saved run data are in `data/`.
+
+**$0, no network, no Modal call.** Dry-run of the runner and the pinned plan, recomputation of the verdict from the saved per-item results, and the ablations from the saved events:
+
+```
+pip install -r code/requirements-dev.txt
+python code/lynx-repro/repro_lynx.py --stage none
+python code/lynx-repro/verdict.py data/per_item.json
+python code/lynx-repro/falsify_lynx.py --from-saved data
+cd code && python -m pytest -q && sha256sum -c MANIFEST.sha256
+```
+
+**Smoke run of the whole pipeline on Modal.** It spends GPU money, is capped at the smoke cap of the runner and is never a verdict input. It needs a Modal account (`modal setup`) and refuses to start without `--confirm-gpu-cost`.
+
+```
+python code/lynx-repro/repro_lynx.py --stage all --smoke --confirm-gpu-cost --run-id smoke1 --workspace W1
+```
+
+**The minimal run (what produced the verdict).** Cap ${{pins.cap_usd}} enforced by the run ledger. The run recorded workspace label {{run.workspace}}, probe-data seed {{pins.seed_decider}} and the minimal subset; the number of shards is not recorded.
+
+```
+python code/lynx-repro/repro_lynx.py --stage all --subset minimal --confirm-gpu-cost --run-id lynx-minimal-seed0 --workspace W2 --seed 0
+```
+
+Every flag above is checked against the runner's own argument parser by the test suite of this repository. `python code/lynx-repro/repro_lynx.py --help` lists all flags. The pinned container environments are `code/lynx-repro/requirements/` (lynx lock sha256 `{{run.lock_lynx_sha256}}`, deer lock sha256 `{{run.lock_deer_sha256}}`).
+
+## Code, data, provenance
+
+- Code: [code/]({{links.code_url}}) as of commit `{{run.code_sha}}`; every file is checked against that commit at build time.
+- Entry point: [run.sh](run.sh) runs the free dry-run plan (`bash run.sh`), recomputes the verdict from the saved data (`bash run.sh verdict`) and prints the Modal commands (`bash run.sh commands`).
+- Machine-readable results: [results.json](results.json) (claim id, paper value, our value, tolerance band, hardware, run time, one entry per paper-vs-ours pair), generated from the same file as every table on this page.
+- Environment: [uv.lock](uv.lock) (with [pyproject.toml](pyproject.toml)) is the exact, hashed environment of the image that runs every LYNX stage; [deer-env/uv.lock](deer-env/uv.lock) is the one of the DEER baseline image. Both list exactly the packages and versions of the pinned lockfiles in `code/lynx-repro/requirements/`, which are what the Modal images install; the build and the checker compare them.
+- Logs: the full output of every Modal run, including the failed gate runs, is in [logs/](logs/INDEX.md); the index lists each log with its run, stage and outcome. Only Modal app URLs, local paths and workspace names were replaced by neutral tokens.
+- Agent trace: the raw Claude Code sessions behind this reproduction (the LYNX re-implementation is session `b0a0ba13`, branch `lynx-reimpl`), with keys and personal details removed and nothing else changed: [T0X1N/neurips26-claude-code-traces](https://huggingface.co/datasets/T0X1N/neurips26-claude-code-traces) (format: agent-traces).
+- Data: `data/` holds the run's `results.json`, `per_item.json`, `cot_events.npz`, the three calibration files, the ledger, a per-item CoT summary (`cot_diag.json`) and the `falsify_lynx.py` output. The large CoT chunks and the probes are not here; they go to the open artifact (E7).
+- Pre-registration: [`{{links.prereg_commit_short}}`]({{links.prereg_commit_url}}), uploaded {{links.prereg_commit_time_utc}} UTC, reproduced below. The paper: [arXiv {{claim.arxiv_id}}]({{links.arxiv_url}}).
+- Provenance is stated in the pre-registration below: paper-first after prior code exposure, not clean-room. DEER is used under its MIT licence. Runner code, tests and this page's pipeline were written with Claude Code; the takeaway and any "why" text are written by the authors.
+
+## Authors' takeaway
+
+<!-- HUMAN: takeaway -->
+[Authors' takeaway pending]
+<!-- /HUMAN: takeaway -->
+
+## Why I built this
+
+<!-- HUMAN: why -->
+[Authors' note pending]
+<!-- /HUMAN: why -->
+
+## Pre-registration (published unchanged)
+
+The block below is the pre-registration text exactly as published at commit `{{links.prereg_commit_short}}`, including its own empty authors' notes section. It was compared on {{prereg_hub.retrieved}} with the file the Hub serves at that commit: equal after normalising line endings ({{prereg_hub.equal_after_lf}}; the Hub file uses CRLF on {{prereg_hub.crlf_lines}} lines, this page uses LF). Its "No verdict yet" status line describes that commit and is not updated; the verdict is the badge at the top of this page. Write the takeaway and the note in the two slots above, not inside this block. It is collapsed here; click the line below to read it.
+
+<details class="prereg">
+<summary>Pre-registration text, published unchanged (click to expand)</summary>
+
+{{@prereg_full}}
+
+</details>

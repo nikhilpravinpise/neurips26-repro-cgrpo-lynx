@@ -1,0 +1,12 @@
+diff --git a/grader/parser.py b/grader/parser.py
+index 2a71b6f..7c6910e 100644
+--- a/grader/parser.py
++++ b/grader/parser.py
+@@ -5,7 +5,6 @@ import sympy
+ from latex2sympy2 import latex2sympy
+ from typing import TypeVar, Iterable, List, Union, Any, Dict
+ from word2number import w2n
+-from utils import *
+ 
+ 
+ def _fix_fracs(string):

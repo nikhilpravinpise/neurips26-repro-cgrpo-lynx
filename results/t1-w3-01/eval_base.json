@@ -1,0 +1,456 @@
+{
+  "arm": "base",
+  "ave32_mean": 0.571875,
+  "eval_rung": "a",
+  "greedy_acc": 0.66,
+  "items": [
+    {
+      "ave": 0.1875,
+      "greedy": 0,
+      "item_id": "0000-99c65390",
+      "pos": 0,
+      "test_index": 145
+    },
+    {
+      "ave": 0.0,
+      "greedy": 0,
+      "item_id": "0001-45edbf2a",
+      "pos": 1,
+      "test_index": 687
+    },
+    {
+      "ave": 0.84375,
+      "greedy": 1,
+      "item_id": "0002-bc8861ee",
+      "pos": 2,
+      "test_index": 980
+    },
+    {
+      "ave": 0.875,
+      "greedy": 1,
+      "item_id": "0003-390e8bd1",
+      "pos": 3,
+      "test_index": 235
+    },
+    {
+      "ave": 0.84375,
+      "greedy": 1,
+      "item_id": "0004-ea94c7e3",
+      "pos": 4,
+      "test_index": 704
+    },
+    {
+      "ave": 0.5,
+      "greedy": 1,
+      "item_id": "0005-f1815b1f",
+      "pos": 5,
+      "test_index": 1131
+    },
+    {
+      "ave": 0.8125,
+      "greedy": 1,
+      "item_id": "0006-4c02bab5",
+      "pos": 6,
+      "test_index": 1109
+    },
+    {
+      "ave": 0.9375,
+      "greedy": 1,
+      "item_id": "0007-55b8e42f",
+      "pos": 7,
+      "test_index": 200
+    },
+    {
+      "ave": 0.0,
+      "greedy": 0,
+      "item_id": "0008-55a8374e",
+      "pos": 8,
+      "test_index": 796
+    },
+    {
+      "ave": 0.46875,
+      "greedy": 1,
+      "item_id": "0009-71fb433a",
+      "pos": 9,
+      "test_index": 65
+    },
+    {
+      "ave": 0.96875,
+      "greedy": 1,
+      "item_id": "0010-6728a135",
+      "pos": 10,
+      "test_index": 248
+    },
+    {
+      "ave": 1.0,
+      "greedy": 1,
+      "item_id": "0011-4e646103",
+      "pos": 11,
+      "test_index": 904
+    },
+    {
+      "ave": 1.0,
+      "greedy": 1,
+      "item_id": "0012-96443940",
+      "pos": 12,
+      "test_index": 679
+    },
+    {
+      "ave": 0.09375,
+      "greedy": 0,
+      "item_id": "0013-68d393d3",
+      "pos": 13,
+      "test_index": 122
+    },
+    {
+      "ave": 0.71875,
+      "greedy": 1,
+      "item_id": "0014-6e9022a5",
+      "pos": 14,
+      "test_index": 939
+    },
+    {
+      "ave": 0.9375,
+      "greedy": 1,
+      "item_id": "0015-649f8d7e",
+      "pos": 15,
+      "test_index": 126
+    },
+    {
+      "ave": 0.0,
+      "greedy": 0,
+      "item_id": "0016-cac066e6",
+      "pos": 16,
+      "test_index": 754
+    },
+    {
+      "ave": 0.15625,
+      "greedy": 1,
+      "item_id": "0017-96e1fea3",
+      "pos": 17,
+      "test_index": 479
+    },
+    {
+      "ave": 0.875,
+      "greedy": 1,
+      "item_id": "0018-6882531a",
+      "pos": 18,
+      "test_index": 519
+    },
+    {
+      "ave": 0.875,
+      "greedy": 1,
+      "item_id": "0019-8db27998",
+      "pos": 19,
+      "test_index": 447
+    },
+    {
+      "ave": 0.46875,
+      "greedy": 1,
+      "item_id": "0020-6999ec57",
+      "pos": 20,
+      "test_index": 316
+    },
+    {
+      "ave": 0.40625,
+      "greedy": 1,
+      "item_id": "0021-2d77f841",
+      "pos": 21,
+      "test_index": 1061
+    },
+    {
+      "ave": 0.3125,
+      "greedy": 0,
+      "item_id": "0022-4baf1869",
+      "pos": 22,
+      "test_index": 165
+    },
+    {
+      "ave": 0.125,
+      "greedy": 0,
+      "item_id": "0023-425c52d9",
+      "pos": 23,
+      "test_index": 416
+    },
+    {
+      "ave": 0.1875,
+      "greedy": 0,
+      "item_id": "0024-928e71b7",
+      "pos": 24,
+      "test_index": 362
+    },
+    {
+      "ave": 0.71875,
+      "greedy": 1,
+      "item_id": "0025-b1fb6ad4",
+      "pos": 25,
+      "test_index": 91
+    },
+    {
+      "ave": 0.8125,
+      "greedy": 1,
+      "item_id": "0026-2732fcda",
+      "pos": 26,
+      "test_index": 887
+    },
+    {
+      "ave": 0.25,
+      "greedy": 0,
+      "item_id": "0027-4d550745",
+      "pos": 27,
+      "test_index": 442
+    },
+    {
+      "ave": 0.21875,
+      "greedy": 0,
+      "item_id": "0028-f484b114",
+      "pos": 28,
+      "test_index": 1141
+    },
+    {
+      "ave": 0.34375,
+      "greedy": 1,
+      "item_id": "0029-d0b6d688",
+      "pos": 29,
+      "test_index": 171
+    },
+    {
+      "ave": 0.53125,
+      "greedy": 1,
+      "item_id": "0030-60b7955c",
+      "pos": 30,
+      "test_index": 1179
+    },
+    {
+      "ave": 0.84375,
+      "greedy": 1,
+      "item_id": "0031-b4918c0c",
+      "pos": 31,
+      "test_index": 1247
+    },
+    {
+      "ave": 0.71875,
+      "greedy": 1,
+      "item_id": "0032-ea983207",
+      "pos": 32,
+      "test_index": 760
+    },
+    {
+      "ave": 0.28125,
+      "greedy": 1,
+      "item_id": "0033-3bf8d404",
+      "pos": 33,
+      "test_index": 468
+    },
+    {
+      "ave": 0.09375,
+      "greedy": 0,
+      "item_id": "0034-4115f6ff",
+      "pos": 34,
+      "test_index": 144
+    },
+    {
+      "ave": 0.5625,
+      "greedy": 0,
+      "item_id": "0035-4dec2554",
+      "pos": 35,
+      "test_index": 44
+    },
+    {
+      "ave": 1.0,
+      "greedy": 1,
+      "item_id": "0036-4961d814",
+      "pos": 36,
+      "test_index": 1318
+    },
+    {
+      "ave": 0.65625,
+      "greedy": 1,
+      "item_id": "0037-6862a229",
+      "pos": 37,
+      "test_index": 1135
+    },
+    {
+      "ave": 0.09375,
+      "greedy": 0,
+      "item_id": "0038-ed916693",
+      "pos": 38,
+      "test_index": 1021
+    },
+    {
+      "ave": 0.9375,
+      "greedy": 1,
+      "item_id": "0039-a8691945",
+      "pos": 39,
+      "test_index": 733
+    },
+    {
+      "ave": 0.3125,
+      "greedy": 0,
+      "item_id": "0040-d99279b7",
+      "pos": 40,
+      "test_index": 861
+    },
+    {
+      "ave": 0.625,
+      "greedy": 0,
+      "item_id": "0041-4c4d5eeb",
+      "pos": 41,
+      "test_index": 643
+    },
+    {
+      "ave": 0.15625,
+      "greedy": 0,
+      "item_id": "0042-5aee5ee1",
+      "pos": 42,
+      "test_index": 837
+    },
+    {
+      "ave": 1.0,
+      "greedy": 1,
+      "item_id": "0043-5f22444f",
+      "pos": 43,
+      "test_index": 56
+    },
+    {
+      "ave": 0.53125,
+      "greedy": 0,
+      "item_id": "0044-b7f54eb6",
+      "pos": 44,
+      "test_index": 1039
+    },
+    {
+      "ave": 0.96875,
+      "greedy": 1,
+      "item_id": "0045-0210a00c",
+      "pos": 45,
+      "test_index": 365
+    },
+    {
+      "ave": 0.5625,
+      "greedy": 1,
+      "item_id": "0046-69fccd51",
+      "pos": 46,
+      "test_index": 77
+    },
+    {
+      "ave": 0.84375,
+      "greedy": 1,
+      "item_id": "0047-f4fc027c",
+      "pos": 47,
+      "test_index": 933
+    },
+    {
+      "ave": 0.96875,
+      "greedy": 1,
+      "item_id": "0048-7b2d10dc",
+      "pos": 48,
+      "test_index": 312
+    },
+    {
+      "ave": 0.96875,
+      "greedy": 1,
+      "item_id": "0049-2e8e0e94",
+      "pos": 49,
+      "test_index": 914
+    }
+  ],
+  "ledger_usd": 0.4402918095520127,
+  "lock_sha256": "4b0eb16968aeb298fc3da870df38b3b96ee25d59801fb4412973050b966bd348",
+  "n_ave_expected": 50,
+  "n_ave_items": 50,
+  "n_items": 50,
+  "n_items_expected": 50,
+  "patches_sha256": {
+    "01-binary-reward.patch": "3e05380a5eb117b268a2c59bad9aceff92a29ffeb5ae2e51de7a8bed65e2de95",
+    "02-eval-sampling-t1.patch": "c5757a854043dcb05bc6ece8c0df5234bec3e61d0f824a714d975cba7c492219"
+  },
+  "protocol": {
+    "baseline_n_rollouts": 32,
+    "ckpt_every": 5,
+    "cpu_cores": 4,
+    "dataset": "openai/gsm8k:main",
+    "dataset_revision": "740312add88f781978c0658806c59bc2815b9866",
+    "delta_max": 0.95,
+    "delta_min": 0.05,
+    "delta_mode": "auto",
+    "epsilon": 0.05,
+    "eval_ave_k": 32,
+    "eval_max_new_tokens": 256,
+    "eval_rung": "a",
+    "eval_temperature": 1.0,
+    "eval_top_p": 1.0,
+    "final_recalibration": false,
+    "gpu": "H100!",
+    "in_loop_eval": false,
+    "k_max": 32,
+    "memory_gib": 32,
+    "model_key": "QWEN2.5-7b",
+    "model_repo": "Qwen/Qwen2.5-7B-Instruct",
+    "model_snapshot_sha": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "resume_enabled": false,
+    "reward_set": [
+      1.0,
+      0.0,
+      -1.0
+    ],
+    "scale_deviation": false,
+    "seed": 0,
+    "smoke": true,
+    "train_temperature": 0.7,
+    "train_top_p": 0.9,
+    "trainconfig": {
+      "auto_delta": true,
+      "batch_size": 4,
+      "beta_kl": 0.05,
+      "dataset_config": "main",
+      "dataset_name": "openai/gsm8k",
+      "full_finetune": false,
+      "grad_clip": 0.5,
+      "k_values": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "logprob_microbatch": 1,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "lora_r": 16,
+      "lr": 2e-06,
+      "max_new_tokens": 256,
+      "max_seq_len": 512,
+      "model_key": "QWEN2.5-7b",
+      "n_cal": 40,
+      "n_train": 2000,
+      "recalibrate_every": 50,
+      "seed": 0,
+      "split_delta_calibration": false,
+      "steps": 20,
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "use_bf16": true,
+      "weight_decay": 0.01
+    },
+    "upstream_repo": "AryaFayyazi/CGRPO",
+    "upstream_sha": "dd4af76dc38a8fbbdc27ab2dc068946b9ede9f05",
+    "workspace": "W3"
+  },
+  "repo_commit": "59055487e5a9491166c380a5dacfef885ee6bdb1",
+  "repo_dirty": false,
+  "run_id": "t1-w3-01",
+  "run_key": "t1-w3-01-eval-base",
+  "shard_results": [
+    {
+      "message": "",
+      "n_mine": 50,
+      "shard": 0,
+      "status": "complete"
+    }
+  ],
+  "smoke": true,
+  "status": "complete",
+  "upstream_sha": "dd4af76dc38a8fbbdc27ab2dc068946b9ede9f05",
+  "workspace": "W3"
+}

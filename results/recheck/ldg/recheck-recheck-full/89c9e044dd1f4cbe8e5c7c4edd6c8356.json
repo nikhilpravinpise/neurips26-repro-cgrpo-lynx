@@ -1,0 +1,11 @@
+{
+  "container": "89c9e044dd1f4cbe8e5c7c4edd6c8356",
+  "cost_usd": 2.0850709518491106,
+  "elapsed_s": 1585.2034606050001,
+  "phase": "cfg-A",
+  "rate_usd_per_s": 0.0013153333333333333,
+  "run_id": "recheck-recheck-full",
+  "started_unix": 1796852054.430393,
+  "step": 6,
+  "updated_unix": 1796853639.6338742
+}

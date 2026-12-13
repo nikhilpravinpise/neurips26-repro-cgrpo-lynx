@@ -1,0 +1,9 @@
+target-version = "py312"
+line-length = 120
+extend-exclude = [".venv", "shots"]
+
+[lint]
+select = ["E", "F", "W", "I"]
+
+[lint.isort]
+known-first-party = ["build_replay", "replay_view", "fixture_data", "whatif"]

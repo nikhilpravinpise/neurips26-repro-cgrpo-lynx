@@ -1,0 +1,6 @@
+# Lint config for the pre-registration folder (ruff 0.9.3).
+target-version = "py310"
+line-length = 120
+
+[lint]
+select = ["E", "F", "W"]

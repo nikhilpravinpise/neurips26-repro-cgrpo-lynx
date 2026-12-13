@@ -1,0 +1,39 @@
+---
+license: mit
+pretty_name: C-GRPO reproduction outputs (arXiv {{claim.arxiv_id}})
+tags:
+- reproduction
+- gsm8k
+- grpo
+- arxiv:2611.05591
+- neurips-2026
+{{@data_configs}}
+---
+
+# Outputs of the C-GRPO reproduction (arXiv {{claim.arxiv_id}})
+
+Per-item evaluation records, training step logs and calibration thresholds behind the Space [{{@space_repo}}]({{links.space_url}}) and the adapters in [{{@model_repo}}]({{links.e3_model_url}}). Headline run `{{H.run_id}}`; verdict against the card's falsification thresholds: **{{H.verdict.value}}**.
+
+## Files
+
+- `eval/<arm>/outputs.jsonl`: one record per GSM8K test item for `cgrpo`, `g32` and `base` (the untrained model). Fields: `pos` (fixed seed-zero position), `item_id`, `test_index` (index into the `openai/gsm8k` test split, config `main`), `gold`, `greedy` (binary correctness flag), `greedy_text`, `ave` (fraction correct over {{reference.pinned.ave_k}} samples at T={{reference.pinned.eval_temperature}}), `ave_correct`, `samples`, `greedy_trunc`, `n_trunc_sampled`, `n_sampled`.
+- `eval/<arm>/results_eval.json`: aggregates and run record per arm.
+- `train/<arm>/metrics.jsonl`: one line per training step (generated and consumed rollouts per prompt, reward, loss, KL, seconds, thresholds, ledger dollars). `train/<arm>/results_train.json`: run record.
+- `calibration/cgrpo/qhats.json`: the conformal thresholds in force over training, derived from the step logs.
+- `ledger/`: GPU-seconds ledger files per stage, when present.
+- `paper_vs_ours.json`: every number on the Space page, with display strings and statuses.
+
+## Scale
+
+Training steps run: {{H.arms.cgrpo.train.steps_done}} (C-GRPO) and {{H.arms.g32.train.steps_done}} (G=32), of {{reference.pinned.steps}}. Evaluation items: {{H.arms.cgrpo.eval.n_items}} (C-GRPO) and {{H.arms.g32.eval.n_items}} (G=32) of {{H.scale.eval_items_expected}}; one training seed per arm. Generation is capped at {{reference.pinned.max_new_tokens}} new tokens; a completion counts as truncated when its re-tokenised text reaches the cap (a proxy, because the generation helper returns text only).
+
+## What is not saved
+
+- Training rollout texts: the training logs hold counts, rewards and losses only.
+- Conformal calibration scores and sets: only the resulting thresholds are kept.
+- Question text: records carry `test_index` into `openai/gsm8k`, not the question itself.
+- Eval records written before the truncation fields existed have no truncation values.
+
+## License
+
+MIT for the data files; model outputs come from Qwen2.5-7B-Instruct (Apache-2.0) and its adapters; GSM8K is MIT.

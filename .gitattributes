@@ -1,0 +1,3 @@
+# Vendored upstream sources keep their original bytes (no EOL conversion)
+cgrpo-repro/upstream/** -text
+cgrpo-repro/patches/*.patch -text

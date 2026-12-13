@@ -1,0 +1,86 @@
+{
+  "claim": "at a matched operating point `c*`, LYNX is at least 3.0 percentage points (pp) more accurate than DEER, and not worse than vanilla CoT, at comparable token savings.",
+  "claim_id": "2512.05325/table-2",
+  "entrypoint": "run.sh",
+  "gpu_minutes_verdict_stages": 115.0,
+  "hardware": "1x A100-80GB (Modal)",
+  "measured": 78.274,
+  "metrics": [
+    {
+      "measured": 78.274,
+      "name": "lynx_savings_vs_cot",
+      "reported": 54.8,
+      "unit": "percent"
+    },
+    {
+      "measured": 77.9378,
+      "name": "lynx_accuracy",
+      "reported": 78.7,
+      "unit": "percent"
+    },
+    {
+      "measured": 817.9462,
+      "name": "lynx_mean_tokens",
+      "reported": 792.24,
+      "unit": "tokens"
+    },
+    {
+      "measured": 75.8908,
+      "name": "cot_accuracy",
+      "reported": 75.97,
+      "unit": "percent"
+    },
+    {
+      "measured": 3764.8226,
+      "name": "cot_mean_tokens",
+      "reported": 1751.23,
+      "unit": "tokens"
+    },
+    {
+      "measured": 76.8006,
+      "name": "deer_accuracy_cap_matched",
+      "reported": 69.14,
+      "unit": "percent"
+    },
+    {
+      "measured": 1.1372,
+      "measured_ci95": [
+        -1.213,
+        3.4117
+      ],
+      "name": "lynx_minus_deer_accuracy",
+      "reported": 9.56,
+      "unit": "percentage points"
+    },
+    {
+      "measured": 2.047,
+      "measured_ci95": [
+        0.1516,
+        3.9424
+      ],
+      "name": "lynx_minus_cot_accuracy",
+      "reported": 2.73,
+      "unit": "percentage points"
+    }
+  ],
+  "operating_point": {
+    "c": 0.9,
+    "probe_seed": 0,
+    "subset": "minimal"
+  },
+  "paper_reference": "arXiv 2512.05325, Table 2 (page 13)",
+  "primary_metric": "lynx_savings_vs_cot",
+  "reported": 54.8,
+  "runtime_basis": "wall-clock minutes from the first stage start to the last stage end in the run ledger (stages ran one after another on one GPU at a time)",
+  "runtime_min": 127.0,
+  "tolerance": {
+    "hi_pp": 60.0,
+    "kind": "pre-registered band for the savings",
+    "lo_pp": 50.0,
+    "note": "the rule needs a grid value c whose savings against our own CoT fall in the band; verdict.py holds the rule"
+  },
+  "unit": "percent",
+  "verdict": "inconclusive",
+  "verdict_rule": "1",
+  "verdict_rule_output": "no c with savings in 50-60%"
+}

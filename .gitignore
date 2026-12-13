@@ -1,0 +1,20 @@
+# Local-only files with account names, denylists and other personal details (PLAN.md s2.1, s6.2 step 4)
+.local-*
+# Login-gated Lor docs capture: local reference only, never committed
+docs/lor-docs-full.md
+
+# Local virtualenvs
+.venv*/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Trace export/scrub staging (tools/traces): holds unscrubbed or pre-upload data, never commit
+staging/
+
+# Local Trackio store (tools/log_trackio.py), never committed
+.trackio*/
+cgrpo-workflow/qa-shots/
+
+# Hugging Face download caches inside fetched result folders
+results/**/.cache/

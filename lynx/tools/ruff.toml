@@ -1,0 +1,4 @@
+# Lint config for the page pipeline in tools/: the root pyproject rules, with a longer line for the prose-heavy table
+# builders and the inline CSS.
+extend = "../pyproject.toml"
+line-length = 170

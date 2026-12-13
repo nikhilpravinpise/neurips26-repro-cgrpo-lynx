@@ -1,0 +1,4 @@
+repo: https://github.com/AryaFayyazi/CGRPO
+commit: dd4af76dc38a8fbbdc27ab2dc068946b9ede9f05
+license: MIT (see LICENSE in this directory)
+patches: ../patches/01-binary-reward.patch, ../patches/02-eval-sampling-t1.patch (already applied in this tree)

@@ -1,0 +1,24 @@
+{
+  "acc_full": 0.75,
+  "acc_stop2": 0.75,
+  "config": "C",
+  "effective_pad_id": 151643,
+  "n_correct_full": 24,
+  "n_correct_stop2": 24,
+  "n_items": 32,
+  "n_missing_im_end": 32,
+  "n_no_stop": 10,
+  "n_via_endoftext": 22,
+  "spec": {
+    "bs": 4,
+    "order": "ours",
+    "pad": 151643,
+    "rep": null
+  },
+  "status": "complete",
+  "trunc_missing_im_end": 1.0,
+  "trunc_missing_im_end_stop2": 1.0,
+  "trunc_no_stop": 0.3125,
+  "via_endoftext": 0.6875,
+  "wall_s": 46.33380906399999
+}

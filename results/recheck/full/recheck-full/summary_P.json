@@ -1,0 +1,30 @@
+{
+  "acc_full": 0.733131159969674,
+  "acc_full_vg": 0.733131159969674,
+  "acc_stop2": 0.733131159969674,
+  "acc_stop2_vg": 0.733131159969674,
+  "config": "P",
+  "effective_pad_id": 151645,
+  "n_correct_full": 967,
+  "n_correct_full_vg": 967,
+  "n_correct_stop2": 967,
+  "n_correct_stop2_vg": 967,
+  "n_items": 1319,
+  "n_missing_im_end": 1319,
+  "n_no_stop": 519,
+  "n_via_endoftext": 800,
+  "spec": {
+    "bs": 16,
+    "merged": true,
+    "order": "test",
+    "pad": 151645,
+    "prompt": "mli",
+    "rep": 1.0
+  },
+  "status": "complete",
+  "trunc_missing_im_end": 1.0,
+  "trunc_missing_im_end_stop2": 1.0,
+  "trunc_no_stop": 0.3934799090219864,
+  "via_endoftext": 0.6065200909780136,
+  "wall_s": 743.361016761
+}

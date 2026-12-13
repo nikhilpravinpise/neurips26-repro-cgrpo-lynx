@@ -1,0 +1,80 @@
+diff --git a/vllm-deer.py b/vllm-deer.py
+index d07ceaa..0b73fb5 100644
+--- a/vllm-deer.py
++++ b/vllm-deer.py
+@@ -276,11 +276,15 @@ def main():
+ 
+     for i, question_data in enumerate(questions_json):
+         
++        # LYNX repro patch: prompt `zst` = user-only message (question, one space, instruction)
+         messages = [
+-            {"role": "system", "content": sys_prompt},
+-            {"role": "user", "content": question_data['problem']}
++            {"role": "user", "content": question_data['problem'] + " " + sys_prompt}
+         ]
+         formatted_prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
++        # LYNX repro patch: the template already emits BOS and vLLM 0.6.1 re-adds it when tokenising text
++        # (transformers 4.45.2 LlamaTokenizerFast), which gives a double BOS; strip the textual one
++        if tokenizer.bos_token and formatted_prompt.startswith(tokenizer.bos_token):
++            formatted_prompt = formatted_prompt[len(tokenizer.bos_token):]
+         if args.no_thinking == 1:
+             questions_state[i] = {
+             'question_data': question_data,
+@@ -290,6 +294,7 @@ def main():
+             'generated_thinking_history': "", 
+             'generated_thinking_last_trun': "nsss, ssssa, wrtt, yyy, sss", 
+             'generated_answer_history': "", 
++            'trial_answers': [],
+             'pred_prob': 0.0, 
+             'too_long': 0,
+             'rep_end': 0,
+@@ -309,6 +314,7 @@ def main():
+             'generated_thinking_history': "", 
+             'generated_thinking_last_trun': "nsss, ssssa, wrtt, yyy, sss", 
+             'generated_answer_history': "", 
++            'trial_answers': [],
+             'pred_prob': 0.0, 
+             'too_long': 0,
+             'rep_end': 0,
+@@ -431,7 +437,7 @@ def main():
+                     prompt_for_batch = prompt_for_prob_check
+                     sampling_params_for_batch = SamplingParams(
+                         max_tokens=args.prob_check_max_tokens,
+-                        #temperature=args.temperature, # Greedy decoding
++                        temperature=args.temperature, # LYNX repro patch: uncommented (greedy trial answers)
+                         stop=pred_prob_stop_tokens, # Only predict content inside \boxed{}
+                         logprobs=1,
+                     )
+@@ -622,6 +628,8 @@ def main():
+ 
+                 elif step_type == 'prob_check_gen':
+                     # Get logprobs for probability calculation.
++                    # LYNX repro patch: log every trial answer (DEER does not save them)
++                    state['trial_answers'].append({'text': completion_output.text, 'n_tokens': len(generated_ids)})
+                     if completion_output.logprobs:
+                          state['pred_prob'] = calculate_average_max_prob_from_logprobs(completion_output.logprobs, args.policy)
+                          
+@@ -684,12 +692,21 @@ def main():
+ 
+     
+     pbar.close()
+-    final_results = [state['output_dict'] for state in questions_state.values() if state['state'] in ['finished', 'error']]
++    final_results = []
++    for state in questions_state.values():
++        if state['state'] in ['finished', 'error']:
++            od = state['output_dict']
++            # LYNX repro patch: id-aligned output, trial answers, final state
++            od['id'] = state['question_data'].get('id')
++            od['question_index'] = state['question_index']
++            od['trial_answers'] = state['trial_answers']
++            od['final_state'] = state['state']
++            final_results.append(od)
+     
+     # Create a mapping from problem text to original index for sorting
+     problem_to_index = {item['problem']: i for i, item in enumerate(questions_json)}
+     # Use get method to handle cases where problem text might not be found (though it shouldn't happen)
+-    final_results.sort(key=lambda x: problem_to_index.get(x['question'], len(questions_json)))
++    final_results.sort(key=lambda x: x['question_index'])  # LYNX repro patch: sort by index, not problem text
+ 
+     print("\nAll questions processed, saving results...")
+     try:

@@ -1,0 +1,7 @@
+# Lint config for the C-GRPO runner. Vendored upstream code is excluded and never edited here.
+target-version = "py310"
+line-length = 120
+extend-exclude = ["upstream"]
+
+[lint]
+select = ["E", "F", "W"]

@@ -1,0 +1,85 @@
+---
+license: apache-2.0
+library_name: peft
+base_model: {{@base_model}}
+datasets:
+- openai/gsm8k
+pipeline_tag: text-generation
+tags:
+- lora
+- grpo
+- conformal-prediction
+- reproduction
+- gsm8k
+- arxiv:2611.05591
+- neurips-2026
+---
+
+# LoRA adapters for the C-GRPO reproduction (arXiv {{claim.arxiv_id}})
+
+Two LoRA adapters trained for the reproduction of C-GRPO on GSM8K, one folder each: {{@adapters_present}}.
+
+- `cgrpo/`: C-GRPO, the conformal rollout-budget method.
+- `grpo-g32/`: the static GRPO baseline with {{reference.pinned.baseline_n_rollouts}} rollouts per prompt.
+
+Results page and verdict: [Space]({{links.space_url}}). Outputs and logs: [dataset]({{links.e3_dataset_url}}). These adapters are research artifacts of a reproduction, not a general-purpose model.
+
+## Use
+
+```python
+from huggingface_hub import snapshot_download
+from transformers import AutoModelForCausalLM
+from peft import PeftModel
+
+base = AutoModelForCausalLM.from_pretrained("{{@base_model}}", revision="{{@base_revision}}")
+local = snapshot_download("{{@model_repo}}", allow_patterns=["cgrpo/*"])  # or ["grpo-g32/*"]
+model = PeftModel.from_pretrained(base, f"{local}/cgrpo")  # or f"{local}/grpo-g32"
+```
+
+Base model: `{{@base_model}}` at revision `{{@base_revision}}`. The adapter configs name the base model by its Hub id and put this revision in their `revision` field (the training container loaded the base model from a local snapshot path; that path was replaced in the staged `adapter_config.json`, nothing else was changed). The evaluation used the upstream GSM8K prompt with no chat template.
+
+## Training configuration (from the run record)
+
+| Item | Value |
+|---|---|
+| Steps | {{H.protocol.steps}} |
+| LoRA r / alpha / dropout | {{H.protocol.lora_r}} / {{H.protocol.lora_alpha}} / {{H.protocol.lora_dropout}} |
+| Learning rate, beta_kl, batch size | {{H.protocol.lr}}, {{H.protocol.beta_kl}}, {{H.protocol.batch_size}} |
+| Training prompts, calibration prompts | {{H.protocol.n_train}}, {{H.protocol.n_cal}} |
+| Sampling during training | T={{H.protocol.temperature}}, top_p={{H.protocol.top_p}}, up to {{H.protocol.max_new_tokens}} new tokens |
+| Conformal settings (C-GRPO) | epsilon {{H.protocol.epsilon}}, delta {{H.protocol.delta_mode}}, k_max {{H.protocol.k_max}} |
+| Reward set | {{H.protocol.reward_set}} |
+| Seed | {{H.protocol.seed}} |
+| Repo commit | `{{H.protocol.repo_commit}}` |
+
+Upstream code: [{{links.upstream_repo}}]({{links.upstream_url}}) at `{{links.upstream_sha}}` (MIT), with a binary-reward patch and an evaluation-sampling patch (both published on the Space).
+
+## Data
+
+Training and evaluation use `{{@dataset_name}}` (GSM8K, MIT) at revision `{{H.protocol.dataset_revision}}`: {{H.protocol.n_train}} training prompts, {{H.protocol.n_cal}} calibration prompts (C-GRPO only), and the test split for evaluation.
+
+## Evaluation (GSM8K test, from the Space's paper_vs_ours.json)
+
+| Arm | pass@1 Ave@32, T=1 (%) [{{reference.thresholds.ci_level_pct}}% CI] | Greedy T=0 (%, secondary) | Train steps | Truncated at {{reference.pinned.max_new_tokens}} tokens, sampled (%) |
+|---|---|---|---|---|
+| Base model | {{H.arms.base.eval.ave32_pct}} [{{H.arms.base.eval.ave32_lo}}, {{H.arms.base.eval.ave32_hi}}] | {{H.arms.base.eval.greedy_pct}} | none | {{H.arms.base.eval.trunc_sampled_pct}} |
+| C-GRPO | {{H.arms.cgrpo.eval.ave32_pct}} [{{H.arms.cgrpo.eval.ave32_lo}}, {{H.arms.cgrpo.eval.ave32_hi}}] | {{H.arms.cgrpo.eval.greedy_pct}} | {{H.arms.cgrpo.train.steps_done}} | {{H.arms.cgrpo.eval.trunc_sampled_pct}} |
+| Static G=32 | {{H.arms.g32.eval.ave32_pct}} [{{H.arms.g32.eval.ave32_lo}}, {{H.arms.g32.eval.ave32_hi}}] | {{H.arms.g32.eval.greedy_pct}} | {{H.arms.g32.train.steps_done}} | {{H.arms.g32.eval.trunc_sampled_pct}} |
+
+Verdict against the claim card's falsification thresholds: **{{H.verdict.value}}**. Rollouts per prompt (k-bar over the last {{reference.thresholds.window_end}} minus {{reference.thresholds.window_start}} plus one steps, C-GRPO): {{H.arms.cgrpo.train.k_bar}}. The paper reports {{reference.paper.k_bar_rollouts}}, and pass@1 {{reference.paper.pass1_cgrpo_pct}}% vs {{reference.paper.pass1_g32_pct}}%.
+
+## Honest scale
+
+- Trained for {{H.arms.cgrpo.train.steps_done}} (C-GRPO) and {{H.arms.g32.train.steps_done}} (G=32) steps, against {{reference.pinned.steps}} in the paper, one training seed per arm.
+- Evaluated on {{H.arms.cgrpo.eval.n_items}} test items (the paper evaluates fewer). Generation is capped at {{reference.pinned.max_new_tokens}} new tokens, so some answers are cut short; the truncation rate is reported above.
+- Confidence intervals cover items, not training-seed variance.
+
+## License
+
+The adapters are derivative works of Qwen2.5-7B-Instruct (Apache-2.0) and are released under Apache-2.0. Upstream training code is MIT; GSM8K is MIT.
+
+## Limitations
+
+- Trained only on GSM8K-style grade-school arithmetic word problems; no claim outside that setting.
+- Not safety-tuned or evaluated for anything other than GSM8K accuracy.
+- The adapters reproduce one setting of one paper at reduced scale; do not read them as the paper's own checkpoints.

@@ -1,0 +1,43 @@
+✓ Initialized. View run at 
+https://modal.com/apps/W2/main/ap-yOL2YLZw62AZcFKa5xAmnv
+✓ Created objects.
+├── 🔨 Created mount 
+│   C:\Dev\NeuripsXMLIntern\.claude\worktrees\lynx-reimpl\lynx-repro\modal_app.
+│   py
+├── 🔨 Created mount 
+│   C:\Dev\NeuripsXMLIntern\.claude\worktrees\lynx-reimpl\lynx-repro
+├── 🔨 Created mount 
+│   C:\Dev\NeuripsXMLIntern\.claude\worktrees\lynx-reimpl\lynx-repro\patches\de
+│   er-trial-log.patch
+├── 🔨 Created function ledger_start.
+├── 🔨 Created function ledger_finish.
+├── 🔨 Created function ledger_status.
+├── 🔨 Created function prefetch.
+├── 🔨 Created function cot_eval.
+├── 🔨 Created function build_math.
+├── 🔨 Created function train_calib_eval.
+├── 🔨 Created function verify_replay.
+└── 🔨 Created function deer_eval.
+== stage verify-replay
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+
+[1ALoading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+[1ALoading weights:   5%|▍         | 16/339 [00:00<00:02, 148.74it/s]
+[1ALoading weights:  14%|█▍        | 48/339 [00:00<00:01, 235.42it/s]
+[1ALoading weights:  24%|██▎       | 80/339 [00:00<00:01, 247.29it/s]
+[1ALoading weights:  38%|███▊      | 130/339 [00:00<00:00, 323.99it/s]
+[1ALoading weights:  48%|████▊     | 163/339 [00:00<00:00, 296.98it/s]
+[1ALoading weights:  57%|█████▋    | 193/339 [00:00<00:00, 254.44it/s]
+[1ALoading weights:  67%|██████▋   | 227/339 [00:00<00:00, 246.27it/s]
+[1ALoading weights:  75%|███████▍  | 254/339 [00:01<00:00, 237.56it/s]
+[1ALoading weights:  86%|████████▌ | 290/339 [00:01<00:00, 265.62it/s]
+[1ALoading weights:  96%|█████████▌| 324/339 [00:01<00:00, 284.39it/s]
+[1ALoading weights: 100%|██████████| 339/339 [00:01<00:00, 278.44it/s]
+{'status': 'ok', 'checked': 14, 'agree': 6, 'seconds': 632.1291589736938, 'usd': 0.5503709782835007}
+{'spent_usd': 0.5503709782835007, 'remaining_usd': 0.4496290217164993, 'gpu_seconds': 632.1291589736938}
+Stopping app - local entrypoint completed.
+Runner terminated.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/W2/main/ap-yOL2YLZw62AZcFKa5xAmnv
+exit 0

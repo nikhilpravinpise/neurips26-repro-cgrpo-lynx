@@ -1,0 +1,80 @@
+# LYNX (arXiv {{claim.arxiv_id}}) reproduction: report
+
+**Verdict: {{verdict.value}}, at reduced probe scale, against the pre-registered rule.** Rule {{verdict.rule}}: {{verdict.reason}}.
+
+Headline run `{{run.id}}`. The takeaway is written by the authors on the Space page, not here. Pre-registration: [`{{links.prereg_commit_short}}`]({{links.prereg_commit_url}}), uploaded {{links.prereg_commit_time_utc}} UTC. The landing page with figures and the post-hoc section is [README.md](README.md).
+
+## Claim and rule
+
+> Claim under test, as pre-registered: {{claim.text}}
+
+The verdict comes from `verdict.py` only. It was recomputed from the saved per-item results and equals the one in the run's `results.json` (match: {{checks.verdict_recomputed_matches}}); the `verdict.py`, `exit_rule.py` and `protocol.py` used here are byte-identical to the pre-registration Space copies (identical: {{checks.prereg_code_identical}}). The run's protocol record equals the pinned values (match: {{checks.pins_match}}). Savings against our CoT by c, probe seed {{pins.seed_decider}}: {{pins.c097}}: {{verdict.savings_c097}}%, {{pins.c095}}: {{verdict.savings_c095}}%, {{pins.c090}}: {{verdict.savings_c090}}%, {{pins.c080}}: {{verdict.savings_c080}}%, {{pins.c070}}: {{verdict.savings_c070}}% (band {{thresholds.band_lo_pp}} to {{thresholds.band_hi_pp}}%); savings nonincreasing in c: {{verdict.savings_nonincreasing}}; `c*`: {{verdict.c_star}}.
+
+## Results
+
+{{@table_paper_vs_ours}}
+
+Descriptive checks at c = {{pins.c_headline}}, which are not the pre-registered checks because no `c*` exists: the savings gap between LYNX and the cap-matched DEER arm is {{desc.parity_gap_pp}} pp (the pre-registered parity limit is {{thresholds.parity_pp}} pp; over the limit: {{desc.parity_over_limit}}), and the DEER `too_long` rate minus the CoT's is {{desc.too_long_gap_pp}} pp (limit {{thresholds.too_long_margin_pp}} pp).
+
+{{@table_seeds}}
+
+{{@table_deer}}
+
+## Cost
+
+{{@table_cost}}
+
+## Run record (protocol values actually used)
+
+{{@table_run_record}}
+
+The full protocol record, every pin, is in `data/results.json` (`protocol`).
+
+## Deviations
+
+Everything below is disclosed, with the pre-registered list reproduced unchanged first.
+
+<details class="prereg" open>
+<summary>Pre-registered deviation list, published unchanged</summary>
+
+{{@prereg_section9}}
+
+</details>
+
+As run, in the same order:
+
+{{@table_deviations}}
+
+Further differences and discrepancies found while building this page (none is a change to the pre-registered protocol):
+
+- The CoT baseline is not the paper's: {{ours.cot.mean_tokens}} mean tokens against {{paper.cot_tokens}} ({{ours.cot.tokens_ratio_to_paper}} times), with {{ours.cot.too_long_pct}}% of traces without a `\boxed{}` answer by the total cap and {{posthoc.cot.cap_hit_pct}}% hitting the thinking cap. This is why our savings percentages are not comparable with the paper's; see the post-hoc section of the landing page.
+- `code/` holds the files of commit {{run.code_sha_short}} except one string literal in `{{code.differs_from_run_commit}}`, which the build replaces with a neutral literal because the original text is on the project's publication denylist. `tools/p2_bundle.py` byte-checks every other file against that commit and declares the one substitution. It changes no behaviour of the runner, the verdict or the tests.
+- Our DEER arms score {{ours.deer_cm.acc_pp}}% (cap-matched) and {{ours.deer_repo.acc_pp}}% (repo setting) against the paper's {{paper.deer_acc_pp}}%.
+- The pre-registration said the runner would report the GSM8K exit rate on incorrect cues. It did not. The landing page computes it afterwards from the saved events (post-hoc section).
+- The run's ledger has {{cost.n_stages}} stages and no gate stage. The online-versus-replay check of the pre-registered deviation list has no result in these files; the authors may add a note here.
+
+<!-- HUMAN: gate_note -->
+[Gate note pending]
+<!-- /HUMAN: gate_note -->
+
+- All post-hoc analyses on the landing page were computed after the verdict from the saved run files; they are exploratory and do not enter the verdict.
+- Preemptions and restarts: {{run.attempts}} attempt. Workspace label {{run.workspace}}. A rerun is a valid new run, not a bit-identical replay; no determinism claim is made.
+- Provenance: paper-first after prior code exposure, not clean-room (stated in the pre-registration). Runner code, tests and this page's pipeline were written with Claude Code; the takeaway and any "why" text are written by the authors.
+
+## What this does not promise
+
+- It tests one model, one benchmark (GSM8K), one probe per seed, at reduced probe scale. It is not a statement about LYNX in general.
+- {{verdict.value}} means the pre-registered partition did not reach a verified or falsified outcome. It does not mean the paper's numbers were or were not reproduced; the paper-vs-ours table says how close the accuracies and token counts are.
+- The exit rule is ours; its guarantee is a per-cue rate under exchangeability, nominal after the MATH to GSM8K shift, and not the paper's guarantee.
+- The bootstrap intervals cover item sampling on GSM8K only.
+
+## Reproduce
+
+```
+python code/lynx-repro/repro_lynx.py --stage none
+python code/lynx-repro/verdict.py data/per_item.json
+python tools/build_p2.py --out spaces/P2-final
+python tools/check_p2.py --dir spaces/P2-final --denylist <path to the local denylist>
+```
+
+The last two commands are in the project repository (`tools/`), not in the `code/` bundle. Dry-run cost: $0. Run ledger: ${{cost.total_usd}}.

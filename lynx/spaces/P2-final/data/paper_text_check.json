@@ -1,0 +1,48 @@
+{
+  "hub_prereg": {
+    "commit": "43ad5eba85f212f8d2ff902a211d5d14c43bbbb6",
+    "commit_date_utc": "2026-12-09T00:10:13.000Z",
+    "commit_title": "Pre-registration (LYNX-2512.05325)",
+    "equal_after_lf": true,
+    "hub_bytes": 15520,
+    "hub_crlf_lines": 144,
+    "hub_sha256_lf": "6bb2ae15212293d180de6d3c097b9af7bc6af2320a14d6a6d84448d4d577eb4b",
+    "url": "https://huggingface.co/spaces/T0X1N/repro-2512.05325-lynx/raw/43ad5eba85f212f8d2ff902a211d5d14c43bbbb6/README.md"
+  },
+  "paper": {
+    "quotes": [
+      {
+        "found_exact": true,
+        "text": "For all methods we count total generated tokens by the base model, including any speculative branches or trial answers that do not appear in the final output.",
+        "where": "Sec. 4.2"
+      },
+      {
+        "found_exact": true,
+        "text": "For LYNX and DEER this coincides with visible tokens, as our policy never induces extra generations.",
+        "where": "Sec. 4.2"
+      },
+      {
+        "found_exact": true,
+        "text": "Baseline: Total tokens in CoT + final answer.",
+        "where": "App. E.1"
+      },
+      {
+        "found_exact": true,
+        "text": "DEER: Total tokens in CoT + final answer, using authors' implementation.",
+        "where": "App. E.1"
+      },
+      {
+        "found_exact": true,
+        "text": "LYNX: Total tokens including pre-exit CoT + short answer-only rollout at the exit cue.",
+        "where": "App. E.1"
+      },
+      {
+        "found_exact": true,
+        "text": "Baseline enters circular reasoning loops, exceeding the 16k token context window without an answer.",
+        "where": "Qualitative example"
+      }
+    ],
+    "url": "https://arxiv.org/html/2512.05325"
+  },
+  "retrieved": "2026-12-09"
+}

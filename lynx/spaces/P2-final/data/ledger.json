@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "finished": "2026-12-09T02:18:23.409722+00:00",
+      "started": "2026-12-09T00:11:22.791347+00:00",
+      "status": "ok"
+    }
+  ],
+  "cap_usd": 40.0,
+  "entries": [],
+  "remaining_usd": 33.5905458332629,
+  "run_id": "lynx-minimal-seed0",
+  "spent_usd": 6.409454166737099
+}

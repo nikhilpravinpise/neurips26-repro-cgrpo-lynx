@@ -1,0 +1,14 @@
+# LYNX image (Python 3.11). Compile: see lynx.lock.txt header.
+vllm==0.34.0
+transformers>=5.16.1,<5.23
+huggingface_hub
+datasets
+numpy
+# grader (DEER utils/grader.py needs these; antlr pin is the published-diff precondition)
+latex2sympy2==1.9.1
+antlr4-python3-runtime==4.7.2
+sympy
+regex
+word2number
+Pebble
+timeout-decorator

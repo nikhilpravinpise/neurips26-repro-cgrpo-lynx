@@ -1,0 +1,15 @@
+{
+  "protocol": "greedy, max_new_tokens=256, batch=16, left padding, pad=eos, no chat template",
+  "base": "Qwen/Qwen2.5-7B-Instruct@a09a35458c702b33eeacc393d103063234e8bc28",
+  "adapter": "T0X1N/repro-2611.05591-cgrpo-qwen2.5-7b-lora:cgrpo",
+  "dataset": "openai/gsm8k:main:test@740312add88f781978c0658806c59bc2815b9866",
+  "verifier": "https://raw.githubusercontent.com/AryaFayyazi/CGRPO/dd4af76dc38a8fbbdc27ab2dc068946b9ede9f05/verifier.py",
+  "n_items": 1319,
+  "n_correct": 970,
+  "greedy_accuracy": 0.7354056103108415,
+  "greedy_accuracy_pct": 73.54,
+  "truncation_share": 0.4177407126611069,
+  "truncation_share_pct": 41.77,
+  "wall_clock_seconds": 1253.1,
+  "limit_smoke": false
+}

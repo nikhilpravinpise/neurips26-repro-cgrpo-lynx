@@ -1,0 +1,32 @@
+diff --git a/eval_pareto.py b/eval_pareto.py
+index d316c3a..c02895e 100644
+--- a/eval_pareto.py
++++ b/eval_pareto.py
+@@ -42,6 +42,9 @@ if torch.cuda.is_available():
+ else:
+     DEVICE = "cpu"
+ BATCH_SIZE = 4                       # prompts per generation batch
++# Ave@K evaluation sampling (paper Sec. 5.1: single rollout at T=1). Upstream used cfg.temperature / cfg.top_p.
++EVAL_TEMPERATURE = 1.0
++EVAL_TOP_P = 1.0
+ # ────────────────────────────────────────────────────────────────────────
+ 
+ 
+@@ -233,7 +236,7 @@ def main():
+         sampled_groups = generate_n(
+             model, tok, prompts, K_MAX,
+             cfg.max_new_tokens,
+-            temperature=cfg.temperature, top_p=cfg.top_p,
++            temperature=EVAL_TEMPERATURE, top_p=EVAL_TOP_P,
+             device=DEVICE,
+         )
+ 
+@@ -483,7 +486,7 @@ def main():
+                     per_sample_total += 1
+         if per_sample_total:
+             results["ave@k"] = {
+-                "k": K_MAX, "method": f"Ave@{K_MAX} (mean single-rollout, T={cfg.temperature})",
++                "k": K_MAX, "method": f"Ave@{K_MAX} (mean single-rollout, T={EVAL_TEMPERATURE})",
+                 "accuracy": per_sample_hits / per_sample_total,
+                 "avg_k": 1.0,
+                 "correct": per_sample_hits, "total": per_sample_total,

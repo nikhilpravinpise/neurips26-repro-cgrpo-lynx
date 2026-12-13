@@ -1,0 +1,24 @@
+{
+  "acc_full": 0.71875,
+  "acc_stop2": 0.71875,
+  "config": "B",
+  "effective_pad_id": 151645,
+  "n_correct_full": 23,
+  "n_correct_stop2": 23,
+  "n_items": 32,
+  "n_missing_im_end": 32,
+  "n_no_stop": 16,
+  "n_via_endoftext": 16,
+  "spec": {
+    "bs": 16,
+    "order": "test",
+    "pad": 151645,
+    "rep": null
+  },
+  "status": "complete",
+  "trunc_missing_im_end": 1.0,
+  "trunc_missing_im_end_stop2": 1.0,
+  "trunc_no_stop": 0.5,
+  "via_endoftext": 0.5,
+  "wall_s": 12.312606638999998
+}

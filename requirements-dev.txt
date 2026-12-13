@@ -1,0 +1,10 @@
+# Local dev and QA deps (PLAN s4.3, s6.2 step 6). Runner images pin their own deps in each requirements.lock.
+modal>=1.5.5,<1.7
+numpy
+pytest
+ruff==0.9.3
+trackio==0.46.0
+gradio==6.33.0
+playwright
+matplotlib
+markdown-it-py

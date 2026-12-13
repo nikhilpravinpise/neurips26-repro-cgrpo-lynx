@@ -1,0 +1,28 @@
+✓ Initialized. View run at 
+https://modal.com/apps/W3/main/ap-sepGY6Fw6WcRStp247qgC3
+✓ Created objects.
+├── 🔨 Created mount 
+│   C:\Dev\NeuripsXMLIntern\.claude\worktrees\hackathon-research\cgrpo-repro\re
+│   pro_cgrpo.py
+├── 🔨 Created mount 
+│   C:\Dev\NeuripsXMLIntern\.claude\worktrees\hackathon-research\cgrpo-repro
+├── 🔨 Created function prefetch_fn.
+├── 🔨 Created function train_fn.
+├── 🔨 Created function eval_shard_fn.
+├── 🔨 Created function merge_eval_fn.
+└── 🔨 Created function fetch_fn.
+C-GRPO reproduction runner - dry-run plan (no Modal calls were made)
+  stage=fetch-g32 smoke=False run_id=seed0 seed=0 workspace=W3
+  upstream AryaFayyazi/CGRPO@dd4af76dc38a + patches 01 (binary reward) and 02 (eval T=1.0, top_p=1.0)
+  model Qwen/Qwen2.5-7B-Instruct@a09a35458c70  data openai/gsm8k:main@740312add88f
+  pins: lora_r=16, lora_alpha=32, lora_dropout=0.05, lr=2e-06, beta_kl=0.05, batch_size=4, steps=300, n_train=2000, n_cal=200, recalibrate_every=50, k_values=(2, 4, 8, 16, 32), max_new_tokens=256, temperature=0.7, top_p=0.9
+        k_max=32 delta=auto epsilon=0.05 baseline_n_rollouts=32 reward_set={1,0,-1} eval T=1.0 top_p=1.0 Ave@32
+  calibration generation batch: 16 prompts per call (training batch_size 4); est. peak 24 GiB of 80
+  hardware: gpu=H100! cpu=4 memory=32 GiB; ledger rate $4.7352/h (H100 $4.29/h + cpu + memory)
+  - fetch-g32: CPU: copy this workspace's G=32 result JSONs from the Volume to --out-dir
+  this stage spends Modal money and was confirmed with --confirm-gpu-cost
+fetch-g32: no train result on this Volume for run id seed0
+fetch-g32: no eval result on this Volume for run id seed0
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/W3/main/ap-sepGY6Fw6WcRStp247qgC3

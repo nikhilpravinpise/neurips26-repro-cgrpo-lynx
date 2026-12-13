@@ -1,0 +1,117 @@
+G0 PREFLIGHT LOG (local, read-only parts)
+Date: 2026-12-08. Collected by an agent; nothing here spent money or touched an outward-facing service.
+Workspace labels: W1 = the $100 account, W2, W3 in `modal profile list` order after W1. Real names: .local-workspaces.txt (gitignored).
+Overall G0: NOT PASSED. Items marked PENDING-USER need the dashboard, a paid action, or user approval.
+
+----------------------------------------------------------------------
+(a) MODAL                                              Status: PENDING-USER (CLI part PASS)
+----------------------------------------------------------------------
+$ modal --version
+modal client version: 1.5.5
+$ modal profile list        -> 3 profiles (W1, W2, W3). A 4th profile (W4) does not exist yet: PENDING-USER.
+Per profile (MODAL_PROFILE=<p>), read-only commands (docs: `modal billing --help`: report | summary | rates):
+  $ modal profile current          W1, W2, W3 each returned its own profile name (3/3 resolve correctly).
+  $ modal billing summary          W1: Metered 0.00, Billed $0.00 | W2: Metered 0.00, Billed $0.00 | W3: Metered 0.00, Billed $0.00
+  $ modal billing report --for "this month"   W1, W2, W3: empty table (no billed objects), exit 0
+Notes:
+  - `modal billing` shows spend, NOT credit balance, tier or spend limit; those are dashboard-only.
+  - Image builder 2025.06 per .local-workspaces.txt (W3 changed from 2026.10 on 2026-12-07). Not verifiable via CLI; not re-checked today.
+PENDING-USER: dashboard workspace budgets ($100 W1, $130 W2-W4), spend limits ($0 or what Modal allows), credit balances and tier,
+  image builder version re-check on every workspace/Environment, 4th Modal profile (W4), $0.01 L4 canary, planned S_C/S_L times, re-based table.
+
+----------------------------------------------------------------------
+(b) BALANCES / HF                                      Status: PARTIAL (whoami PASS; rest PENDING-USER)
+----------------------------------------------------------------------
+$ hf auth whoami
+user=T0X1N orgs=MCP-1st-Birthday          -> matches expected HF user T0X1N: PASS
+NOT DONE (forbidden here): write-token scratch private upload. PENDING-USER / orchestrator approval.
+PENDING-USER: HF, Maritime and Lor balances; Lor tier and expiry.
+
+----------------------------------------------------------------------
+(c) MARITIME BOX TEST                                  Status: PENDING-USER
+----------------------------------------------------------------------
+Not run (outward-facing, may spend). Pass/fail rule stays as in PLAN.md 6.2(c).
+
+----------------------------------------------------------------------
+(d) LOR (WEB APP)                                      Status: PENDING-USER
+----------------------------------------------------------------------
+Settings > Computers, Billing ($100, redemption date, spending limit), auto-approve compute off, S0 node prices. All need the user.
+
+----------------------------------------------------------------------
+(e) ML INTERN                                          Status: PENDING-USER
+----------------------------------------------------------------------
+Budget ($5 E-ML, $1 per session), a100-large guard lift, cpu-basic smoke: user actions.
+
+----------------------------------------------------------------------
+(f) TOOLING                                            Status: PASS
+----------------------------------------------------------------------
+trackio (scratch project, LOCAL only: TRACKIO_DIR under the jobs tmp dir, no Space, no HF sync, no space_id given):
+  $ trackio --version                          trackio 0.46.0   (also inside .venv-qa: 0.46.0)
+  python: trackio.init(project="g0-scratch", name="run1"); trackio.log({"loss": v}, step=s) for v in 0.5, 0.25, 0.125; trackio.finish()
+  $ trackio get metric --project g0-scratch --run run1 --metric loss --json
+  -> {"run":"run1","metric":"loss","values":[{"step":0,"value":0.5},{"step":1,"value":0.25},{"step":2,"value":0.125}]} (timestamps omitted), exit 0
+  Syntax confirmed from `trackio get metric --help` (--project, --run, --metric required; --json optional).
+  Note: run with PYTHONUTF8=1; the combined command (including the playwright chromium download) exceeded 2 min, then completed exit 0.
+harbor:
+  $ harbor --version                           0.28.0
+  $ harbor run --help                          exit 0 ("Start a job. Alias for `harbor job start`.")
+
+----------------------------------------------------------------------
+(g) APPROVAL (PLAN.md s2.2 rule 5; pre-reg, swarm)     Status: PENDING-USER
+----------------------------------------------------------------------
+Pre-registration confirmation and swarm approval need the user.
+
+----------------------------------------------------------------------
+(h) HYGIENE                                            Status: PASS for local checks; global trailer install and denylist PENDING
+----------------------------------------------------------------------
+gitleaks:
+  $ gitleaks version                           8.30.1 (matches the plan's v8.30.1; release checksum not re-verified here)
+  $ gitleaks git --redact=100 .                59 commits scanned, 1 finding, exit 1
+  $ gitleaks dir --redact=100 -c <config extending defaults, allowlisting .venv*/ and .git/> .   2.9 MB scanned, 1 finding (same one)
+  The single finding: rule generic-api-key, docs/sources/claimlist-llm-candidates.jsonl line 352 (commit introduced 2026-12-05).
+  Triage: FALSE POSITIVE. The flagged token is a long model/checkpoint name string inside a paper claim text (no credential). Secret values not printed.
+  Action for the orchestrator: add a .gitleaksignore fingerprint line (or path allowlist) so T8 reports 0 unjustified hits:
+    9933b88de0d757cc00ba8bc242746f8a5b8c3fb1:docs/sources/claimlist-llm-candidates.jsonl:generic-api-key:352
+  Without a config, `gitleaks dir .` also flags files inside .venv-qa (third-party code, 12 hits, all non-repo); .venv*/ is gitignored.
+Trailer hook (SCRATCH repo only; hook script saved at tools/hooks/commit-msg):
+  scratch repo under the jobs tmp dir, hook copied to its .git/hooks/commit-msg
+  $ git commit -m "bad commit" -m "CO-authored-BY: <name> <addr>"   -> "commit-msg: rejected - message contains a Co-Authored-By trailer.", exit 1, no commit created (mixed case matched)
+  $ git commit -m "good commit"                                      -> exit 0, commit 0360679 created
+  Global git config NOT touched: `git config --global core.hooksPath` is unset.
+  NOT DONE (out of scope, user settings): installing a global hook (core.hooksPath) and setting `attribution.commit`
+  (no `attribution` key found in the user-level Claude settings.json when grepped). PENDING-USER / orchestrator.
+Em dash (U+2014) scan:
+  Scope: all files in the worktree excluding .git, .venv*/, docs/sources/ (82 files scanned, including untracked/ignored).
+  Result: 0 files contain U+2014. (Positive control on a temp file with U+2014: detected.)
+  Excluded dir docs/sources contains 1 file with U+2014 (source captures; excluded by the spec, left unchanged).
+Denylist: .local-denylist.txt does NOT exist yet (PLAN.md 6.2 step 4). PENDING-USER: create it.
+Venv .qa (PLAN.md 6.2 step 6, this item's tooling):
+  $ uv venv --python 3.12 .venv-qa           Python 3.12.13
+  $ uv pip install trackio==0.46.0 gradio==6.33.0 playwright pytest ruff==0.9.3
+  verified: trackio 0.46.0, gradio 6.33.0, pytest 9.2.0, ruff 0.9.3, playwright installed
+  $ .venv-qa/Scripts/python -m playwright install chromium   exit 0 (Chrome Headless Shell 159.0.8154.6, in the per-user ms-playwright cache)
+  .gitignore now contains `.venv*/` (appended). .venv-harbor not created (not requested).
+Ruff/pytest on repo: not run (no code in repo yet).
+
+----------------------------------------------------------------------
+(i) TRACE VIEWER                                       Status: PENDING-USER
+----------------------------------------------------------------------
+Needs a scrubbed 20-line JSONL uploaded to a private HF test dataset (an upload; not done). If it fails, T8 converts.
+
+==== UPDATE 2026-12-09 00:55 IST (user's browser session via Claude in web; values as reported) ====
+(a) MODAL: PASS for spend safety.
+  W1: usage limit $130 (credits $130 = $100 grant + $30 monthly; grant expiry 2027-11-30); no card on file -> $0 beyond credits; Starter; GPU concurrency 10; image builder 2025.06.
+  W2: usage limit $130 (Modal had $155); spend limit $0; card on file; credits $130; grant expiry 2027-11-30; Starter; concurrency 10; image builder 2025.06.
+  W3: usage limit $130 (Modal had $155); spend limit $0; card on file; credits $130; grant expiry 2027-12-31; Starter; concurrency 10; image builder 2025.06.
+  Note: W1 budget raised from $100 to $130 by the user (plan v34.1). W1/W2 final values seen at save time, not re-read in the final pass.
+  Still to do: $0.01 canaries (folded into T1/T1-W per workspace).
+(b) BALANCES: HF $20.00 credits (expire 2026-12-30), $0 used. Lor $100.00 (expiry 2027-01-01; redemption date not shown). HF write-token private upload test: PENDING (before G1-C).
+(d) LOR: PASS. "Lor Computer" exists (paused while idle); auto-approve OFF; auto top-up OFF; no spending-limit control in UI; VM limits 0/5000 vCPU, 0/8 reserved GPUs; no GPU prices shown (S0 reads them).
+(e) ML INTERN: PASS with change. ML Intern now lives in HuggingChat; budget is per chat ("$0.00 left" field), so set $1 per session at run time; no account-wide $5 cap exists. a100-large guard: no toggle; the chat described a server-side rule (sandbox + smoke before first GPU job) - UNVERIFIED (model's own claim).
+(g) APPROVAL: PASS. User approved the swarm and the pre-registration values ("yea go ahead", 2026-12-09 00:16).
+G0 STATUS: PASSED for Modal spend (a, b-Modal, d, e, g, h). Open, logged as a deviation because none touches Modal spend: (c) Maritime box test, (i) trace viewer, HF write-token test, .local-denylist.txt.
+Backstop added before the first paid run: every train/eval call gets a per-attempt Modal timeout derived from its cap (cgrpo_ledger.timeout_for_cap: cap time at the all-in rate + 10 min), so a ledger failure overshoots by at most ~$0.79 per attempt.
+
+==== UPDATE 2026-12-09 02:20 IST ====
+(b) HF write token: PASS. Private dataset created, file uploaded (private=True confirmed), repo deleted (RepositoryNotFoundError after delete).
+(a) W1: Modal refuses all GPU functions without a payment method (H100!, H100, A100-80GB, L4 probed); waiting on the user to add a card. Gates moved to W3.

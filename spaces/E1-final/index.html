@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C-GRPO reproduction (2611.05591)</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1b1f24;--muted:#57606a;--line:#d0d7de;--accent:#2457c5;--code:#f3f5f7;--box:#f6f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1318;--fg:#e6e9ee;--muted:#9aa4b0;--line:#2d343c;--accent:#7aa2f7;--code:#1a2028;--box:#151b22}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px;overflow-wrap:break-word}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 .6em}
+h2{font-size:1.3rem;margin:1.8em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.4em 0 .4em}
+p,ul,ol,blockquote,.tw{margin:.7em 0}
+li{margin:.25em 0}
+a{color:var(--accent)}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:12px;border-radius:6px;overflow-x:auto;max-width:100%}
+pre code{background:none;padding:0}
+blockquote{border-left:4px solid var(--accent);background:var(--box);padding:.5em 1em;margin-left:0;margin-right:0}
+blockquote p{margin:.3em 0}
+.tw{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--box)}
+td:first-child,th:first-child{min-width:7em}
+img{max-width:100%;height:auto}
+.badge{display:inline-block;padding:.2em .8em;border-radius:999px;font-weight:700;letter-spacing:.02em;border:2px solid var(--line);background:var(--box)}
+.badge-verified{border-color:#1a7f37;color:#1a7f37}
+.badge-falsified{border-color:#cf222e;color:#cf222e}
+.badge-inconclusive{border-color:#9a6700;color:#9a6700}
+.badge-pending{border-color:var(--muted);color:var(--muted)}
+.smoke-banner{border:2px solid #cf222e;background:var(--box);padding:.6em 1em;border-radius:6px;margin:1em 0}
+.found{border-left:4px solid var(--accent);background:var(--box);padding:.2em 1em;border-radius:0 6px 6px 0;margin:1em 0}
+.found p{margin:.5em 0}
+details.prereg{border:1px solid var(--line);background:var(--box);border-radius:8px;padding:.2em 1em;margin:1em 0}
+details.prereg>summary{cursor:pointer;font-weight:700;padding:.5em 0;color:var(--accent)}
+details.prereg[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6em}
+picture{display:block}
+@media (max-width:600px){main{padding:16px 12px 48px}h1{font-size:1.4rem}table{font-size:.88rem}th,td{padding:5px 6px}}
+</style>
+</head>
+<body>
+<main>
+<h1>C-GRPO (arXiv 2611.05591): reproduction results</h1>
+<p><span class="badge badge-inconclusive">INCONCLUSIVE</span> <strong>against the card's falsification thresholds</strong></p>
+<p><strong>Cost and time per verdict: $83.27</strong> of Modal GPU ledger (17.58 H100-h, both arms, training plus evaluation, H100). <strong>Wall clock:</strong> the two training arms ran concurrently on separate Modal workspaces; their recorded training time (logged step seconds plus calibration) was 3.2 h for C-GRPO and 8.0 h for G=32, so 8.0 h for the slower arm. Evaluation, model-loading and queueing time were not recorded, so there is no measured end-to-end wall clock. <strong>Re-run:</strong> <code>bash run.sh full</code> prints the projected cost and the exact Modal commands, and <code>bash run.sh full --yes</code> runs them.</p>
+<div class="found">
+<p><strong>What we found.</strong> Rollouts per prompt match the paper: C-GRPO generated 9.95 [8.15, 11.75] per prompt over steps 251 to 300, against the paper's 10.4 and the static G=32 arm's 32.00; our interval contains the paper's value, and the card's falsification threshold is 16. Accuracy: pass@1 is 69.5 [67.8, 71.1] for C-GRPO and 72.4 [70.8, 74.0] for static G=32 (paper: 57.2 and 54.8). The difference D is -2.87 [-3.34, -2.40] pp against the paper's +2.4 pp; our interval does not contain the paper's value, and the pre-registered margin of -3.0 pp lies inside our interval, so the pre-registered rule outputs INCONCLUSIVE. Seeds with a complete verdict: 2 of 8 planned (the headline run <code>seed0</code>; <code>seed1</code> is complete (D -3.62 pp, FALSIFIED)). Intervals cover prompts or items, not training-seed variance.</p>
+</div>
+<p><strong>Rule output:</strong> L_D=-3.343 pp &lt;= -3 pp while U_D=-2.405 pp &gt;= -3 pp (D CI includes the margin)</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Key numbers</th>
+<th>Paper (claim card)</th>
+<th>Ours (run <code>seed0</code>, 95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rollouts per prompt, C-GRPO (k-bar)</td>
+<td>10.4</td>
+<td>9.95 [8.15, 11.75]</td>
+</tr>
+<tr>
+<td>Rollouts per prompt, static G=32</td>
+<td>32</td>
+<td>32.00 [32.00, 32.00]</td>
+</tr>
+<tr>
+<td>pass@1 C-GRPO (%)</td>
+<td>57.2</td>
+<td>69.5 [67.8, 71.1]</td>
+</tr>
+<tr>
+<td>pass@1 G=32 (%)</td>
+<td>54.8</td>
+<td>72.4 [70.8, 74.0]</td>
+</tr>
+<tr>
+<td>D = C-GRPO minus G=32 (pp)</td>
+<td>+2.4</td>
+<td>-2.87 [-3.34, -2.40]</td>
+</tr>
+<tr>
+<td>Pre-registered margin for D (pp)</td>
+<td>n/a</td>
+<td>-3.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The magnitude comparison with the paper is descriptive and never changes the verdict. The verdict is about the claim card's two falsification thresholds (rollouts above 16, or pass@1 more than 3.0 pp below G=32). It is not a statement that the paper is right or wrong in general. <strong>Relation to the claim card.</strong> The official claim card's falsification clause (papers Space, <a href="https://huggingface.co/spaces/Neurips-2026-MLIntern-Repro/papers/blob/7f8d16cd29c94c37103bc2b27519541e60d62792/data/p/2611.05591.json">data file of this paper</a>) is the same two-part test: mean training rollouts per prompt not well below the static G=32 arm (its example: above 16), or pass@1 more than about 3.0 pp below static GRPO with G=32. Our pre-registered rule makes each part operational with a 95% interval: the rollout part falsifies when the lower end of the k-bar interval is above 16, the accuracy part when the upper end of the D interval is below the margin, and a D interval that straddles the margin is INCONCLUSIVE rather than falsified. Headline run: <code>seed0</code>. Full deviation list and run record: <a href="REPORT.html">REPORT.md</a>.</p>
+<blockquote>
+<p>On GSM8K with Qwen2.5-7B-Instruct (LoRA, 300 steps), C-GRPO uses 10.4 training rollouts per prompt vs 32 for static GRPO (G=32), a 68% reduction, reaching pass@1 57.2% vs 54.8%.</p>
+</blockquote>
+<h2>Figures</h2>
+<p><picture><source media="(max-width: 600px)" srcset="figures/kbar_steps-narrow.png"><img src="figures/kbar_steps.png" alt="Generated rollouts per prompt over training steps, with the paper's k-bar and the threshold"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="figures/accuracy-narrow.png"><img src="figures/accuracy.png" alt="GSM8K accuracy: base, static G=32 and C-GRPO, primary and greedy"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="figures/cost-narrow.png"><img src="figures/cost.png" alt="Ledger dollars per arm and per verdict"></picture></p>
+<p>SVG versions, narrow (phone) versions and plotted-value sidecars are in <code>figures/</code>.</p>
+<h2>Paper vs ours</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Paper (claim card)</th>
+<th>Ours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rollouts per prompt, C-GRPO (k-bar, steps 251 to 300)</td>
+<td>10.4</td>
+<td>9.95 [8.15, 11.75]</td>
+</tr>
+<tr>
+<td>Rollouts per prompt, static G=32 arm</td>
+<td>32</td>
+<td>32.00 [32.00, 32.00]</td>
+</tr>
+<tr>
+<td>Rollout reduction vs G=32 (%)</td>
+<td>68</td>
+<td>68.9 [63.3, 74.5]</td>
+</tr>
+<tr>
+<td>pass@1 C-GRPO (Ave@32, T=1, %)</td>
+<td>57.2</td>
+<td>69.5 [67.8, 71.1]</td>
+</tr>
+<tr>
+<td>pass@1 G=32 (Ave@32, T=1, %)</td>
+<td>54.8</td>
+<td>72.4 [70.8, 74.0]</td>
+</tr>
+<tr>
+<td>D = C-GRPO minus G=32 (pp)</td>
+<td>+2.4</td>
+<td>-2.87 [-3.34, -2.40]</td>
+</tr>
+<tr>
+<td>Base model pass@1 (Ave@32, %)</td>
+<td>not in claim card</td>
+<td>51.0 [49.2, 52.7]</td>
+</tr>
+<tr>
+<td>Greedy T=0, C-GRPO (secondary, %)</td>
+<td>not in claim card</td>
+<td>77.0 [74.8, 79.2]</td>
+</tr>
+<tr>
+<td>Greedy T=0, G=32 (secondary, %)</td>
+<td>not in claim card</td>
+<td>78.7 [76.5, 80.9]</td>
+</tr>
+<tr>
+<td>Greedy T=0, base model (secondary, %)</td>
+<td>not in claim card</td>
+<td>52.5 [49.9, 55.2]</td>
+</tr>
+<tr>
+<td>Truncated at 256 tokens, sampled, C-GRPO / G=32 / base (%)</td>
+<td>not in claim card</td>
+<td>43.8 / 39.7 / 69.1</td>
+</tr>
+<tr>
+<td>Truncated at 256 tokens, greedy, C-GRPO / G=32 / base (%)</td>
+<td>not in claim card</td>
+<td>32.8 / 29.0 / 66.9</td>
+</tr>
+<tr>
+<td>Training H100-h, C-GRPO arm</td>
+<td>3.8</td>
+<td>4.21</td>
+</tr>
+<tr>
+<td>Training H100-h, G=32 arm</td>
+<td>11.7</td>
+<td>8.17</td>
+</tr>
+</tbody>
+</table></div>
+<p>Intervals are 95% percentile bootstrap intervals (B = 10,000): over prompts for k-bar, over items for accuracy and D. They are conditional on one training seed per arm. &quot;pending&quot; means the stage has not finished or its file is not here yet; &quot;not recorded&quot; means the stage ran but did not save that field; &quot;smoke-refused&quot; means only a smoke run exists (never a result).</p>
+<h2>Cost and the dry-run</h2>
+<p><strong>$/verdict: $83.27</strong> (17.58 H100-h), both arms, training plus evaluation.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>Train ($)</th>
+<th>Eval ($)</th>
+<th>Total ($)</th>
+<th>H100-h (train + eval)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-GRPO arm</td>
+<td>19.92</td>
+<td>11.46</td>
+<td>31.38</td>
+<td>6.63</td>
+</tr>
+<tr>
+<td>Static G=32 arm</td>
+<td>38.70</td>
+<td>13.18</td>
+<td>51.88</td>
+<td>10.96</td>
+</tr>
+<tr>
+<td><strong>Per verdict (both arms)</strong></td>
+<td></td>
+<td></td>
+<td><strong>83.27</strong></td>
+<td><strong>17.58</strong></td>
+</tr>
+<tr>
+<td>Base-model eval (extra, not in the verdict)</td>
+<td></td>
+<td>11.35</td>
+<td>11.35</td>
+<td>2.40</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dollars come from the run's GPU-seconds ledger at the plan's cap rates (H100 $4.29/h, $4.74/h with the pinned CPU and memory), not from Modal's billing report. Arm caps: C-GRPO $45.00, G=32 $40.00, each evaluation $18.00. The per-verdict figure counts only the four verdict-input stages (two training arms, two evaluations); it excludes the base-model evaluation, every gate and smoke run, failed runs and prefetch, which are listed with their own costs in <a href="logs/INDEX.html">logs/INDEX.md</a>.</p>
+<p>The dry-run costs <strong>$0</strong> and makes no Modal call:</p>
+<pre><code>python cgrpo-repro/repro_cgrpo.py --stage none
+</code></pre>
+<h2>Honest scale</h2>
+<ul>
+<li>Training steps run: C-GRPO 300, G=32 300, against 300 in the paper (status: complete / complete).</li>
+<li>Evaluation: 1,319 of 1,319 GSM8K test items, rung a, Ave@32 samples per item at T=1.0. The paper evaluates fewer items.</li>
+<li>Seeds on this page: 2 out of 8 planned (seeds 0 to 7); a planned seed missing from the table below was not run.</li>
+<li>Generation is capped at 256 new tokens; truncation rates are in the table above.</li>
+<li>Training attempts: C-GRPO 1, G=32 2 (more than one means a preemption restart).</li>
+<li>The arms ran in separate Modal workspaces: C-GRPO on W2, G=32 on W3.</li>
+</ul>
+<h2>Seeds</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Train steps C-GRPO / G=32</th>
+<th>k-bar C-GRPO</th>
+<th>pass@1 C-GRPO (%)</th>
+<th>D (pp) [95% CI]</th>
+<th>Verdict</th>
+<th>Greedy D vs headline G=32 (pp, secondary)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seed0</code></td>
+<td>300 / 300</td>
+<td>9.95</td>
+<td>69.5</td>
+<td>-2.87 [-3.34, -2.40]</td>
+<td>INCONCLUSIVE</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td><code>seed1</code></td>
+<td>300 / 300</td>
+<td>8.90</td>
+<td>69.1</td>
+<td>-3.62 [-4.11, -3.12]</td>
+<td>FALSIFIED</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table></div>
+<p>Combined statement over paired seeds: <strong>INCONCLUSIVE</strong> (paired seeds disagree). k-bar across runs: mean 9.43, min 8.90, max 9.95 over 2 runs. If paired seeds disagree the combined statement is INCONCLUSIVE.</p>
+<h2>Supplementary: independent greedy re-check</h2>
+<p><em>Supplementary. This section is not a verdict input and cannot change the verdict above; the verdict rests on the pre-registered Ave@32 rule only. Greedy accuracy is a secondary metric.</em></p>
+<p>Our seed-0 C-GRPO adapter scored 77.03% greedy (T=0) on 1,319 GSM8K test items in our evaluation. An independent ML Intern re-check of the same adapter scored 73.54%, a gap of 3.49 pp. We re-ran the adapter greedily on one H100 with the settings below, all with batch size 16 in test order and generation capped at 256 new tokens. Setting R ran out of budget after 896 items.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Prompt</th>
+<th>Repetition penalty</th>
+<th>LoRA</th>
+<th>Items</th>
+<th>Greedy accuracy (%) [95% CI]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>ours (newline after <code>Answer:</code>)</td>
+<td>1.00</td>
+<td>merged</td>
+<td>1,319</td>
+<td>77.4 [75.1, 79.7]</td>
+</tr>
+<tr>
+<td>B</td>
+<td>ours (newline after <code>Answer:</code>)</td>
+<td>1.05</td>
+<td>merged</td>
+<td>1,319</td>
+<td>74.3 [71.9, 76.6]</td>
+</tr>
+<tr>
+<td>P</td>
+<td>re-check (no newline)</td>
+<td>1.00</td>
+<td>merged</td>
+<td>1,319</td>
+<td>73.3 [71.0, 75.7]</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>re-check (no newline)</td>
+<td>1.05</td>
+<td>merged</td>
+<td>1,319</td>
+<td>69.0 [66.5, 71.4]</td>
+</tr>
+<tr>
+<td>R</td>
+<td>re-check (no newline)</td>
+<td>1.05</td>
+<td>unmerged</td>
+<td>896</td>
+<td>72.8 [69.9, 75.7]</td>
+</tr>
+</tbody>
+</table></div>
+<p>Paired differences below are on the same items, with 95% bootstrap intervals over items (B = 10,000) and exact McNemar tests.</p>
+<ul>
+<li><strong>Our number reproduces.</strong> Setting A scores 77.4% against our 77.03%: +0.4 pp [-0.8, +1.5] (26 items correct only before, 31 only after; McNemar p 0.597); the interval includes zero. A differs from our evaluation in batch size, padding id and item order together; their separate effects were not tested.</li>
+<li><strong>Prompt.</strong> Dropping the newline after <code>Answer:</code> changes accuracy by -4.1 pp [-6.2, -2.0] (130 items correct only before, 76 only after; McNemar p &lt;0.001) at repetition penalty 1.00.</li>
+<li><strong>Repetition penalty.</strong> The base model's shipped generation config sets 1.05; our evaluation overrides it to 1.00. Applying 1.05 changes accuracy by -3.1 pp [-5.1, -1.1] (111 items correct only before, 70 only after; McNemar p 0.003) with our prompt and -4.3 pp [-6.5, -2.0] (144 items correct only before, 87 only after; McNemar p &lt;0.001) with the re-check prompt. The prompt and penalty effects interact, so any split of the gap is path dependent.</li>
+<li><strong>LoRA merged or not.</strong> On the 896 items R finished, leaving the LoRA unmerged changes accuracy by +3.1 pp [+0.9, +5.4] (39 items correct only before, 67 only after; McNemar p 0.008) against merged, measured only with the re-check prompt and penalty 1.05. Whether it carries over to our settings was not tested.</li>
+<li><strong>What the re-check ran.</strong> Its script (in its session trace, linked under Agent traces below) loads the adapter with <code>PeftModel.from_pretrained</code> and never merges it, and calls <code>generate</code> with no repetition penalty and no stop-id argument, so the base generation config applies (penalty 1.05, stops on either id): setting R. Its completions are identical to R's on 256 of 896 items, against 117 for Q and 0 for P, consistent with that. R against the re-check still differs by +1.7 pp [+0.0, +3.5] (23 items correct only before, 38 only after; McNemar p 0.072); that remainder is unexplained (its job asked for an A100, ours ran on an H100; hardware and kernel differences are plausible but untested).</li>
+<li><strong>Stop token.</strong> The adapter ends answers with <code>&lt;|endoftext|&gt;</code> (151643), never with <code>&lt;|im_end|&gt;</code> (151645): 0 of 6,172 generations contain 151645 in these re-runs. Our evaluation stops only on 151645, so a generation continues past the answer to the 256-token cap (all 6,172 of 6,172 re-run generations did). Cutting each generation at the first of the two ids instead changes the correctness of at most 1 item per setting. Our greedy truncation flag (432 items) matches the strict count of A (434 items with neither id), with 95.5% item-level agreement. Sampled (Ave@32) answers were not re-generated, so their effect is untested.</li>
+<li><strong>Not established.</strong> Batch size and padding id separately (settings C and D never ran: the $5.00 cap was reached); the cause of the remaining difference between R and the re-check. One adapter (seed 0), one GPU type.</li>
+</ul>
+<p>Cost: $5.27 of ledger dollars in total, the capped full run ($5.01 of a $5.00 cap, 63 minutes) plus two smoke runs ($0.26). The re-check's own per-item outputs are in the public dataset <a href="https://huggingface.co/datasets/T0X1N/repro-2611.05591-cgrpo-mlintern-check">T0X1N/repro-2611.05591-cgrpo-mlintern-check</a>. Our re-run's per-item files with the raw generated ids are not yet published. The analysis code is <code>cgrpo-repro/recheck_analyze.py</code> and its output <code>cgrpo-repro/recheck_summary.json</code> in <code>code/</code>.</p>
+<h2>Re-run it</h2>
+<p>Everything below runs from the <code>code/</code> folder of this Space (download it, then <code>cd code</code>). The vendored upstream is copied byte for byte with its MIT <code>LICENSE</code>; the pinned container environment is <code>cgrpo-repro/requirements.lock</code>, and the local launcher needs only <code>requirements-local.txt</code>.</p>
+<p><strong>Dry-run, $0, no network, no Modal call.</strong> It validates every pinned setting and prints the plan and the projected cost; the tests run on CPU only.</p>
+<pre><code>pip install -r requirements-local.txt
+python cgrpo-repro/repro_cgrpo.py --stage none
+python -m pytest tests -q
+sha256sum -c MANIFEST.sha256
+</code></pre>
+<p><strong>The whole pipeline with one command (<code>bash run.sh full</code>).</strong> One attached <code>modal run</code> of <code>--stage all</code> on a single workspace: prefetch, both training arms (concurrently), both verdict-input evaluations and the verdict, then the base-model evaluation. <code>bash run.sh full</code> only prints the dry-run's projected cost and these commands; <code>bash run.sh full --yes</code> runs them (it spends Modal money, bounded by the caps above). If the client dies mid-run, run the same command again: <code>--resume-enabled</code> continues from the last checkpoint.</p>
+<pre><code>modal run cgrpo-repro/repro_cgrpo.py --stage all --confirm-gpu-cost --run-id full1 --workspace W1 --seed 0 --resume-enabled --eval-rung a
+modal run cgrpo-repro/repro_cgrpo.py --stage eval-base --confirm-gpu-cost --run-id full1 --workspace W1 --seed 0 --eval-rung a
+</code></pre>
+<p><strong>Smoke run of the whole pipeline on Modal.</strong> It spends GPU money, capped at $1.99 in total, and is never a verdict input. It needs a Modal account (<code>modal setup</code>, or <code>MODAL_PROFILE</code> for a named profile) and refuses to start without <code>--confirm-gpu-cost</code> and a <code>--run-id</code>.</p>
+<pre><code>modal run cgrpo-repro/repro_cgrpo.py --stage all --smoke --confirm-gpu-cost --run-id smoke1
+</code></pre>
+<p><strong>The full seeds.</strong> Per-arm caps: C-GRPO $45.00, static G=32 $40.00, each evaluation $18.00. The training arms run detached and need <code>--resume-enabled</code> so a preempted container resumes from its last checkpoint. Evaluations must use the run id of their training stage. Results land in <code>results/&lt;run-id&gt;/</code>; <code>fetch-*</code> copies the files of a detached run from the Modal Volume (run it under the profile of the workspace that holds that arm); the verdict is computed locally from them. The first seed:</p>
+<pre><code>modal run cgrpo-repro/repro_cgrpo.py --stage prefetch --confirm-gpu-cost --run-id seed0
+modal run --detach cgrpo-repro/repro_cgrpo.py --stage train-cgrpo --confirm-gpu-cost --run-id seed0 --seed 0 --resume-enabled
+modal run --detach cgrpo-repro/repro_cgrpo.py --stage train-g32 --confirm-gpu-cost --run-id seed0 --seed 0 --resume-enabled
+modal run cgrpo-repro/repro_cgrpo.py --stage eval-cgrpo --confirm-gpu-cost --run-id seed0 --seed 0 --eval-rung a
+modal run cgrpo-repro/repro_cgrpo.py --stage eval-g32 --confirm-gpu-cost --run-id seed0 --seed 0 --eval-rung a
+modal run cgrpo-repro/repro_cgrpo.py --stage eval-base --confirm-gpu-cost --run-id seed0 --seed 0 --eval-rung a
+modal run cgrpo-repro/repro_cgrpo.py --stage fetch-cgrpo --confirm-gpu-cost --run-id seed0
+modal run cgrpo-repro/repro_cgrpo.py --stage fetch-g32 --confirm-gpu-cost --run-id seed0
+python cgrpo-repro/repro_cgrpo.py --stage verdict --run-id seed0
+</code></pre>
+<p>A further seed repeats the sequence with its own run id and <code>--seed</code> value (the prefetch is done once per Modal workspace), for example:</p>
+<pre><code>modal run --detach cgrpo-repro/repro_cgrpo.py --stage train-cgrpo --confirm-gpu-cost --run-id seed1 --seed 1 --resume-enabled
+modal run --detach cgrpo-repro/repro_cgrpo.py --stage train-g32 --confirm-gpu-cost --run-id seed1 --seed 1 --resume-enabled
+modal run cgrpo-repro/repro_cgrpo.py --stage eval-cgrpo --confirm-gpu-cost --run-id seed1 --seed 1 --eval-rung a
+modal run cgrpo-repro/repro_cgrpo.py --stage eval-g32 --confirm-gpu-cost --run-id seed1 --seed 1 --eval-rung a
+</code></pre>
+<p>Every flag above is checked against the runner's own argument parser by the test suite of the repository. <code>python cgrpo-repro/repro_cgrpo.py --help</code> lists all flags.</p>
+<h2>Code, environment, logs, artifacts</h2>
+<ul>
+<li>Code: the runnable code is in this Space, folder <a href="https://huggingface.co/spaces/T0X1N/repro-2611.05591-cgrpo/tree/main/code">code/</a> (the GitHub repository is private): <code>cgrpo-repro/</code> as of repo commit <code>4d1fc670d3803eb2430efa8cc74857807f2a5562</code>, the runner and protocol tests, and <code>MANIFEST.sha256</code> with the sha256 of every file. Re-run it: see the next section. Upstream: <a href="https://github.com/AryaFayyazi/CGRPO">AryaFayyazi/CGRPO</a> at <code>dd4af76dc38a8fbbdc27ab2dc068946b9ede9f05</code>.</li>
+<li>Environment: pinned lockfile <a href="requirements.lock">requirements.lock</a>, sha256 <code>4b0eb16968aeb298fc3da870df38b3b96ee25d59801fb4412973050b966bd348</code>.</li>
+<li>Entry point: <a href="run.sh">run.sh</a> runs the free dry-run plan (<code>bash run.sh</code>), prints the Modal commands (<code>bash run.sh commands</code>), and has a <code>full</code> mode that prints the projected cost and the whole pipeline's commands (<code>bash run.sh full</code>) and runs them only with an explicit <code>--yes</code>.</li>
+<li>Machine-readable results: <a href="results.json">results.json</a> (claim id, paper value, our value, tolerance, hardware, GPU time, one entry per paper-vs-ours pair), generated from the same file as every table on this page.</li>
+<li>Logs: the full output of every run, including the failed, capped and resumed ones, is in <a href="logs/INDEX.html">logs/</a>; the index lists each log with its run, stage and outcome. Only workspace names, local paths and Modal app URLs were replaced by neutral tokens.</li>
+<li>Agent traces: Claude Code sessions (raw export, public): <a href="https://huggingface.co/datasets/T0X1N/neurips26-claude-code-traces">neurips26-claude-code-traces</a>; ML Intern greedy re-check session (raw export, public): <a href="https://huggingface.co/datasets/T0X1N/hf-chat-traces">hf-chat-traces</a>.</li>
+<li>Open artifact (E3): <a href="https://huggingface.co/T0X1N/repro-2611.05591-cgrpo-qwen2.5-7b-lora">adapters</a> and <a href="https://huggingface.co/datasets/T0X1N/repro-2611.05591-cgrpo-outputs">outputs dataset</a>.</li>
+<li>Pre-registration commits on this Space: <a href="https://huggingface.co/spaces/T0X1N/repro-2611.05591-cgrpo/commit/7ed29e31"><code>7ed29e31</code></a> (text and verdict rule) and <a href="https://huggingface.co/spaces/T0X1N/repro-2611.05591-cgrpo/commit/0f5f3d5d"><code>0f5f3d5d</code></a> (cleanup). The paper: <a href="https://arxiv.org/abs/2611.05591">arXiv 2611.05591</a>.</li>
+</ul>
+<h2>Authors' takeaway</h2>
+<!-- HUMAN: takeaway -->
+<p>I found significant savings as C-GRPO used 9.95 rollouts instead of 32 which is close to the paper's 10.4, Seed 0 did not give any accuracy gain and Seed 1 alone counts as falsified. Hence my combined verdict is inconclusive.</p>
+<p>ML Intern got even a lower score but was proved to be entirely from evaluation settings. Hence we can conclude that even small evaluation details can move a reported score by 3-4 points.</p>
+<!-- /HUMAN: takeaway -->
+<h2>Why I built this</h2>
+<!-- HUMAN: why -->
+<p>C-GRPO fits in one H100 GPU, the code is public and has only a single claim.</p>
+<!-- /HUMAN: why -->
+<h2>Pre-registration (published unchanged)</h2>
+<p>The block below is the pre-registration text exactly as published at commit <code>7ed29e31</code>, byte for byte, including its own empty authors' notes section. Its &quot;No verdict yet&quot; status line describes that commit and is not updated; the verdict is the badge at the top of this page. Write the takeaway and the note in the two slots above, not inside this block. It is collapsed here; click the line below to read it.</p>
+<details class="prereg">
+<summary>Pre-registration text, published unchanged (click to expand)</summary>
+<!-- PREREG:BEGIN full -->
+<h1>C-GRPO (arXiv 2611.05591) - pre-registration</h1>
+<p><strong>Status: PRE-REGISTERED. No verdict yet.</strong> This page fixes the claim, the thresholds, the verdict rule and the known deviations <em>before</em> the main training runs. At the time of writing only small smoke and gate runs exist (listed in the run index); no main-run number has been seen.</p>
+<p>The verdict will be stated &quot;against the card's falsification thresholds&quot; below. It is not a statement that the paper is right or wrong in general.</p>
+<p>Files in this Space: <code>verdict.py</code> (the verdict rule, exactly as it will be run), <code>test_cgrpo_verdict.py</code> (its tests). Run them with <code>pip install numpy pytest</code> then <code>pytest</code> inside this folder.</p>
+<h2>1. Claim card (verbatim)</h2>
+<blockquote>
+<p>On GSM8K with Qwen2.5-7B-Instruct (LoRA, 300 steps), C-GRPO uses 10.4 training rollouts per prompt vs 32 for static GRPO (G=32), a 68% reduction, reaching pass@1 57.2% vs 54.8%.</p>
+</blockquote>
+<p><strong>Falsification thresholds (from the claim card's falsification line):</strong> rollouts at step 300 &quot;above 16&quot;, or pass@1 &quot;more than about 3 pp&quot; below G=32.</p>
+<p>We operationalise these two thresholds as <code>16</code> rollouts and <code>M = -3.0</code> percentage points (pp). Both numbers are fixed here.</p>
+<h2>2. What is run</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Upstream code</td>
+<td><code>AryaFayyazi/CGRPO</code>, commit <code>dd4af76dc38a8fbbdc27ab2dc068946b9ede9f05</code> (MIT, licence kept)</td>
+</tr>
+<tr>
+<td>Base model</td>
+<td><code>Qwen/Qwen2.5-7B-Instruct</code>, revision <code>a09a35458c702b33eeacc393d103063234e8bc28</code></td>
+</tr>
+<tr>
+<td>Data</td>
+<td><code>openai/gsm8k</code> config <code>main</code>, revision <code>740312add88f781978c0658806c59bc2815b9866</code></td>
+</tr>
+<tr>
+<td>LoRA</td>
+<td><code>r=16</code>, <code>alpha=32</code>, <code>dropout=0.05</code></td>
+</tr>
+<tr>
+<td>Optimiser and loss</td>
+<td><code>lr=2e-6</code>, <code>beta_kl=0.05</code>, <code>batch_size=4</code>, <code>steps=300</code></td>
+</tr>
+<tr>
+<td>Data sizes</td>
+<td><code>n_train=2000</code>, <code>n_cal=200</code>, <code>recalibrate_every=50</code></td>
+</tr>
+<tr>
+<td>Rollout grid</td>
+<td><code>k_values=2,4,8,16,32</code>, <code>--k-max 32</code></td>
+</tr>
+<tr>
+<td>Training sampling</td>
+<td><code>T=0.7</code>, <code>top_p=0.9</code> (upstream code values, disclosed)</td>
+</tr>
+<tr>
+<td>Generation length</td>
+<td><code>max_new_tokens=256</code></td>
+</tr>
+<tr>
+<td>Conformal settings</td>
+<td><code>--delta auto</code>, <code>epsilon=0.05</code></td>
+</tr>
+<tr>
+<td>Arms</td>
+<td>C-GRPO, and static GRPO baseline with <code>--n-rollouts 32</code> (upstream's <code>REPRODUCTION.md</code> uses 16; we pin 32 to match the claim card)</td>
+</tr>
+<tr>
+<td>Training caps (both arms)</td>
+<td>C-GRPO arm $45.00; static G=32 arm $40.00 (ledger-enforced, per seed)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Upstream <code>config.py</code> defaults that differ from these pins are blocked by startup <code>assert</code>s, and the values actually used are recorded in every results JSON.</p>
+<h2>3. Reward</h2>
+<p>The paper's binary reward: <code>1</code> correct, <code>0</code> wrong, <code>-1</code> degenerate. Upstream additionally gives <code>0.1</code> partial credit to a wrong answer that contains <code>####</code>; a published patch (<code>patches/01-binary-reward.patch</code> in this Space, shown below) removes it. An <code>assert</code> in the training loop and the run-time protocol check enforce that the reward set is exactly <code>{1, 0, -1}</code>.</p>
+<p>Patch <code>01-binary-reward.patch</code> (applies to upstream <code>train.py</code>; upstream is MIT, its licence is in <code>patches/UPSTREAM-LICENSE</code>):</p>
+<pre><code class="language-diff">diff --git a/train.py b/train.py
+index ed7d0fc..78a6be4 100644
+--- a/train.py
++++ b/train.py
+@@ -869,11 +869,9 @@ def train(cfg: TrainConfig):
+                         # Verify if answer is correct (use completion, not full text)
+                         from verifier import verify_answer
+                         r = float(verify_answer(completion, gold[i], cfg.dataset_name))
+-
+-                        # Small format-shaping reward: encourage outputs with ####
+-                        # (mostly relevant for math problems)
+-                        if r == 0.0 and '####' in completion:
+-                            r = 0.1  # Partial credit for correct format
++                        # Binary reward (paper Sec. 4.4.2): the 0.1 partial credit for wrong
++                        # answers containing '####' is removed; reward set is exactly {1, 0, -1}.
++                        assert r in (0.0, 1.0), f&quot;non-binary reward {r!r}&quot;
+                 
+                 rewards_list.append(r)
+                 all_full_texts.append(o)
+</code></pre>
+<p>The degenerate rule (mirrors upstream, paper Sec. 4.4.2): fewer than 5 non-space characters, or more than 20 characters with fewer than 8 distinct non-space characters.</p>
+<h2>4. Evaluation protocol</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Items</td>
+<td>GSM8K test, <code>n = 1,319</code>, one fixed seed-0 order shared by every arm</td>
+</tr>
+<tr>
+<td>Primary metric</td>
+<td><code>Ave@32</code>: per-item fraction correct over 32 samples at <code>T = 1.0</code>, <code>top_p = 1.0</code> (&quot;pass@1&quot; in the verdict is this per-item value)</td>
+</tr>
+<tr>
+<td>Secondary metric</td>
+<td>greedy, <code>T = 0</code> (labelled secondary wherever shown)</td>
+</tr>
+<tr>
+<td>Generation length</td>
+<td><code>max_new_tokens = 256</code></td>
+</tr>
+<tr>
+<td><code>--k-max</code></td>
+<td>32 (upstream default is 64)</td>
+</tr>
+<tr>
+<td>Upstream change</td>
+<td>upstream samples at its training temperature (default 0.7); a published patch (<code>patches/02-eval-sampling-t1.patch</code> in this Space) sets eval to <code>T=1.0</code>, <code>top_p=1.0</code>. Training sampling is unchanged.</td>
+</tr>
+<tr>
+<td>Per-arm eval cap</td>
+<td>$18.00 per arm (ledger-enforced)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Eval ladder</h3>
+<p>The rung is fixed before the main runs start, from the measured smoke-eval batch time, and stays fixed. <strong>Rung in force: a (n=1,319, <code>Ave@32</code> + greedy).</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rung</th>
+<th>Content</th>
+<th>Effect on the verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a</td>
+<td><code>Ave@32</code> and greedy on all 1,319 items</td>
+<td>full rule applies</td>
+</tr>
+<tr>
+<td>b</td>
+<td><code>Ave@32</code> on 400 items and greedy on all 1,319</td>
+<td>rule applies; D is paired on the 400 common items</td>
+</tr>
+<tr>
+<td>c</td>
+<td>greedy only</td>
+<td>primary verdict is <code>INCONCLUSIVE</code>; a greedy-labelled verdict is shown as secondary only</td>
+</tr>
+<tr>
+<td>d</td>
+<td>halt (eval incomplete)</td>
+<td><code>INCONCLUSIVE</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>5. Verdict rule (exactly as implemented in <code>verdict.py</code>)</h2>
+<p><strong>k-bar (a labelled deviation from the paper's step-300 consumed count).</strong> The mean number of <em>generated</em> rollouts per prompt over training steps <strong>251 to 300 inclusive</strong>. That is 50 steps of 4 prompts, so 200 per-prompt values (each is <code>2</code>, or <code>k_max</code> for a prompt that needed the full budget). Interval: percentile bootstrap over prompts, <code>B = 10,000</code>, 95% (2.5 and 97.5 percentiles), <code>numpy.random.RandomState</code> seed 0, giving <code>[L_k, U_k]</code>. Secondary, always reported: the literal step-300 generated value, and the consumed-count k-bar over the same window.</p>
+<p><strong>D.</strong> <code>D = 100 x mean(Ave@32 of C-GRPO - Ave@32 of G=32)</code> in pp, over the same items, with a paired item-level percentile bootstrap, <code>B = 10,000</code>, 95%, <code>RandomState</code> seed 1, giving <code>[L_D, U_D]</code>. The two eval files must cover the same item ids, otherwise the tool refuses.</p>
+<p><strong>Conditions (strict comparisons exactly as written):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FALSIFIED</strong></td>
+<td><code>L_k &gt; 16</code> <strong>or</strong> <code>U_D &lt; -3.0 pp</code></td>
+</tr>
+<tr>
+<td><strong>VERIFIED</strong></td>
+<td><code>k-bar &lt;= 16</code> <strong>and</strong> <code>L_D &gt; -3.0 pp</code></td>
+</tr>
+<tr>
+<td><strong>INCONCLUSIVE</strong></td>
+<td>otherwise; the reason is written (for example &quot;cost CI straddles the threshold&quot;, &quot;D CI includes the margin&quot;)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Boundary behaviour, all pinned by tests: <code>k-bar = 16</code> passes the cost clause; <code>L_D = -3.0</code> does <strong>not</strong> pass (needs <code>&gt; -3.0</code>); <code>L_k = 16</code> does <strong>not</strong> falsify (needs <code>&gt; 16</code>); <code>U_D = -3.0</code> does <strong>not</strong> falsify (needs <code>&lt; -3.0</code>). <code>FALSIFIED</code> is checked first, so an interval that excluded its own point estimate could never be reported as <code>VERIFIED</code>.</p>
+<p>Fail-closed cases (all <code>INCONCLUSIVE</code>, with the reason written): the k-bar window is incomplete (not exactly 50 logged steps in 251-300, for example an arm that hit its cap early); either eval did not finish; <code>Ave@32</code> was not evaluated (rung c). Results from smoke runs are refused outright (exit code 2) and are never a verdict input.</p>
+<p><strong>Magnitude line (always reported next to the verdict).</strong> Whether the k-bar interval contains the paper's <code>10.4</code>, and whether the D interval contains the paper's <code>+2.4 pp</code>. This is descriptive and never changes the verdict.</p>
+<p><strong>Reporting.</strong> The headline says &quot;VERIFIED / FALSIFIED / INCONCLUSIVE against the card's falsification thresholds&quot;, plus the magnitude line. The greedy-metric result is always labelled &quot;secondary&quot;.</p>
+<h3>Power (assumptions, not measurements)</h3>
+<p>Normal approximation with <code>p = 0.57</code>, paired standard error about 1.5 pp at <code>n = 1,319</code>, and a paired correlation of about 0.4 (assumed, not measured):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>True D</th>
+<th>P(<code>L_D &gt; -3.0</code>), n = 1,319</th>
+<th>n = 400</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 pp</td>
+<td>about 52%</td>
+<td>about 20%</td>
+</tr>
+<tr>
+<td>+2.4 pp</td>
+<td>about 95%</td>
+<td>about 51%</td>
+</tr>
+</tbody>
+</table></div>
+<p>So <code>INCONCLUSIVE</code> at true D = 0 is a normal outcome, not a failure of the setup.</p>
+<h2>6. Seeds</h2>
+<ul>
+<li><strong>Seed 0</strong> is primary and decides the verdict.</li>
+<li><strong>Seed 1</strong> (paired C-GRPO and G=32) is planned under the same rule; if seeds 0 and 1 disagree the combined statement is <code>INCONCLUSIVE</code>. This comparison is done on the two verdict outputs; <code>verdict.py</code> itself reads one seed.</li>
+<li><strong>Seeds 2-7</strong> (C-GRPO only) are planned to report k-bar across seeds 0-7 plus an unpaired, greedy-labelled D.</li>
+<li>Any seed that is not run is reported as not run. The confidence intervals above are conditional on one training seed.</li>
+</ul>
+<p>If C-GRPO is <code>FALSIFIED</code>, <code>$0</code> CPU probes on the saved outputs (which clause failed, the k-bar trajectory, greedy vs <code>Ave@32</code>) will be reported.</p>
+<h2>7. Disclosed deviations (known now)</h2>
+<ol>
+<li><strong>Calibration generation batch.</strong> Calibration generation uses 16 prompts per <code>generate</code> call (<code>--calib-batch-size</code>, allowed 4 to 32), only inside the calibration step. Training stays at batch size 4. It uses the same prompts, temperature, top-p and scoring as batch 4 and is statistically equivalent, but it makes different random draws and has slightly different bf16 padding numerics. Reason: calibration dominated the GPU bill. Recorded as <code>calib_batch_size</code>.</li>
+<li><strong>No in-loop evaluation.</strong> Upstream evaluates every 50 steps; we do not. The final eval stage is the measurement. Recorded as <code>in_loop_eval: false</code>.</li>
+<li><strong>No conformal calibration for the G=32 arm.</strong> Upstream's baseline calibrates only for its own evaluation; our G=32 arm trains with fixed 32 rollouts and does not calibrate.</li>
+<li><strong>Final recalibration skipped.</strong> Upstream recalibrates after every 50 steps including step 300. Nothing consumes the step-300 thresholds (no further training, and eval does not use them), so it is skipped to save budget. Recalibrations at steps 50 to 250 are unchanged. Recorded as <code>final_recalibration: false</code>.</li>
+<li><strong>Shared reward for the G=32 arm.</strong> Both arms use the same reward function including the <code>-1</code> degenerate rule; upstream's own baseline reward has no <code>-1</code> rule.</li>
+<li><strong>Determinism claim dropped.</strong> In a GPU A/B test with identical settings, step 1 was bit-identical across runs but the runs diverged from step 2 (GPU nondeterminism after the first update). We therefore make no bit-for-bit reproducibility claim for any arm.</li>
+<li><strong>Resume enabled after the kill test passed on GPU.</strong> A SIGKILL at step 6 was restarted by the platform on the same input, restored the step-5 checkpoint, and the spend ledger continued across the restart. Resume is therefore enabled: a preempted arm continues from its last 5-step checkpoint. Because of item 6, a resumed arm is a valid continuation, not a bit-identical replay of an uninterrupted run.</li>
+<li><strong>Own train and eval loops.</strong> Training and evaluation run through our loops that mirror upstream's <code>train()</code> and <code>eval_pareto.py</code> line by line and call upstream functions. Reasons: upstream has no per-step ledger, commit or resume hooks, and its eval script saves no per-item results (needed for the paired bootstrap). Upstream's tie-breaking draw inside its <code>sample_every</code> block is omitted, so the conformal random stream (and the trajectories) differ from upstream at the same seed.</li>
+<li><strong>k-bar definition.</strong> The primary statistic is the mean of generated rollouts over steps 251-300 (section 5), not the paper's step-300 consumed count. Reported as secondary: the step-300 generated value and the consumed-count mean over steps 251-300. The paper's literal quantity (the step-300 consumed value) is not reported as a separate number.</li>
+<li><strong>Evaluation sampling and size.</strong> <code>Ave@32</code> at <code>T=1.0</code> (a patch to upstream's eval) and <code>n = 1,319</code> items, versus the 200-400 items the paper evaluates.</li>
+<li><strong>Spend caps end arms early.</strong> Each arm stops at its spend cap (overshoot at most one step). An arm that stops before step 300 leaves the k-bar window incomplete, and the verdict is then <code>INCONCLUSIVE</code>.</li>
+<li><strong>256-token generation cap.</strong> In a 50-item smoke eval the untrained base model scored 66% greedy, which looks low for this model on GSM8K. A 256-token cap may truncate some answers. We keep the pinned 256 and report greedy as secondary. The truncation rate (share of completions that reach 256 tokens without finishing) was not recorded in the smoke runs; the main evals record it per item and per arm (an approximate count: a completion counts as truncated if its re-tokenised text reaches 256 tokens, because the generation helper returns text, not token ids), and we report it next to every accuracy number. It does not enter the verdict.</li>
+</ol>
+<h2>8. What this does not promise</h2>
+<ul>
+<li>It does not test the paper beyond one setting: GSM8K, Qwen2.5-7B-Instruct, LoRA, 300 steps.</li>
+<li>A <code>VERIFIED</code> verdict means the card's two falsification thresholds were not crossed. It does not mean the paper's <code>10.4</code> rollouts or <code>57.2 vs 54.8</code> were reproduced; the magnitude line says how close.</li>
+<li>The bootstrap intervals cover sampling of prompts and items. They do not cover variance across training seeds.</li>
+<li><code>INCONCLUSIVE</code> is a likely outcome if the true accuracy difference is near zero (see Power).</li>
+<li>Reruns will not be bit-identical (deviation 6).</li>
+<li>The thresholds here were fixed after smoke and gate runs but before any main run. Any later change will be published as a dated amendment with its own commit; the original text stays in the history.</li>
+<li>Greedy and <code>Ave@32</code> can disagree; only <code>Ave@32</code> is the pre-registered primary.</li>
+</ul>
+<h2>9. Authors' notes</h2>
+<!-- HUMAN: why -->
+<p>Authors' notes are added after the verdict; nothing here is written in advance of the results.</p>
+<!-- HUMAN: takeaway -->
+<!-- PREREG:END full -->
+</details>
+</main>
+</body>
+</html>

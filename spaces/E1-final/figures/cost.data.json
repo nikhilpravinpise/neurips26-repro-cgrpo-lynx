@@ -1,0 +1,10 @@
+{
+  "figure": "cost",
+  "values": {
+    "runs.seed0.arms.cgrpo.eval.ledger_usd": 11.459619121946208,
+    "runs.seed0.arms.cgrpo.train.ledger_usd": 19.9244951286334,
+    "runs.seed0.arms.g32.eval.ledger_usd": 13.181432086885664,
+    "runs.seed0.arms.g32.train.ledger_usd": 38.70133568327812,
+    "runs.seed0.cost.per_verdict_usd": 83.2668820207434
+  }
+}

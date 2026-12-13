@@ -1,0 +1,110 @@
+{
+  "claim": "On GSM8K with Qwen2.5-7B-Instruct (LoRA, 300 steps), C-GRPO uses 10.4 training rollouts per prompt vs 32 for static GRPO (G=32), a 68% reduction, reaching pass@1 57.2% vs 54.8%.",
+  "claim_id": "2611.05591/table-7",
+  "entrypoint": "run.sh",
+  "hardware": "1x H100 (Modal)",
+  "headline_run": "seed0",
+  "measured": -2.8739,
+  "measured_ci95": [
+    -3.343,
+    -2.4048
+  ],
+  "metrics": [
+    {
+      "measured": 9.95,
+      "measured_ci95": [
+        8.15,
+        11.75
+      ],
+      "name": "k_bar_cgrpo_rollouts_per_prompt",
+      "reported": 10.4,
+      "threshold_max": 16.0,
+      "unit": "rollouts"
+    },
+    {
+      "measured": 32.0,
+      "measured_ci95": [
+        32.0,
+        32.0
+      ],
+      "name": "rollouts_static_g32",
+      "reported": 32,
+      "unit": "rollouts"
+    },
+    {
+      "measured": 68.9062,
+      "measured_ci95": [
+        63.2812,
+        74.5312
+      ],
+      "name": "rollout_reduction_vs_g32",
+      "reported": 68,
+      "unit": "percent"
+    },
+    {
+      "measured": 69.5271,
+      "measured_ci95": [
+        67.8378,
+        71.1453
+      ],
+      "name": "pass_at_1_cgrpo_ave32",
+      "reported": 57.2,
+      "unit": "percent"
+    },
+    {
+      "measured": 72.401,
+      "measured_ci95": [
+        70.7733,
+        73.9718
+      ],
+      "name": "pass_at_1_g32_ave32",
+      "reported": 54.8,
+      "unit": "percent"
+    },
+    {
+      "measured": -2.8739,
+      "measured_ci95": [
+        -3.343,
+        -2.4048
+      ],
+      "name": "d_cgrpo_minus_g32",
+      "reported": 2.4,
+      "threshold_min": -3.0,
+      "unit": "percentage points"
+    }
+  ],
+  "paper_reference": "arXiv 2611.05591, Table 7 (page 19)",
+  "primary_metric": "d_cgrpo_minus_g32",
+  "reported": 2.4,
+  "runs": [
+    {
+      "d_ci95": [
+        -3.343,
+        -2.4048
+      ],
+      "d_pp": -2.8739,
+      "k_bar_cgrpo": 9.95,
+      "run_id": "seed0",
+      "verdict": "inconclusive"
+    },
+    {
+      "d_ci95": [
+        -4.1059,
+        -3.1203
+      ],
+      "d_pp": -3.6154,
+      "k_bar_cgrpo": 8.9,
+      "run_id": "seed1",
+      "verdict": "falsified"
+    }
+  ],
+  "runtime_basis": "GPU minutes of the four verdict-input stages of the headline run (two training arms, two evaluations), ledger dollars divided by the all-in ledger rate; the arms ran on different workspaces, so this is not wall-clock",
+  "runtime_min": 1055.1,
+  "tolerance": 3.0,
+  "tolerance_note": "pre-registered margin in percentage points: C-GRPO more than this far below static G=32 on Ave@32 falsifies the claim; the rule and its second threshold are in verdict.py",
+  "training_wall_clock_min": 480.6,
+  "unit": "percentage points",
+  "verdict": "inconclusive",
+  "verdict_rule_output": "L_D=-3.343 pp <= -3 pp while U_D=-2.405 pp >= -3 pp (D CI includes the margin)",
+  "wall_clock_basis": "recorded training time of the slower arm (logged per-step seconds plus calibration seconds; the two training arms ran concurrently); evaluation, model loading and queueing time were not recorded, so there is no end-to-end wall clock"
+}

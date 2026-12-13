@@ -1,0 +1,78 @@
+{
+  "bootstrap": {
+    "B": 10000,
+    "generator": "numpy.random.RandomState",
+    "level": 0.95,
+    "numpy": "2.5.5",
+    "seed": 0
+  },
+  "primary": {
+    "D": {
+      "D_pp": -3.615428354814253,
+      "L_D": -4.10591594010614,
+      "U_D": -3.1202615617892344,
+      "n_items": 1319
+    },
+    "k": {
+      "L_k": 7.25,
+      "U_k": 10.7,
+      "k_bar": 8.9,
+      "n_prompts": 200
+    },
+    "magnitude": {
+      "D_ci_contains_+2.4pp": false,
+      "k_bar_ci_contains_10.4": true,
+      "text": "k-bar CI [7.25, 10.70] contains the paper's 10.4; D CI [-4.11, -3.12] pp does not contain the paper's +2.4 pp"
+    },
+    "metric": "ave",
+    "reason": "U_D=-3.120 pp < -3 pp (accuracy clause fails)",
+    "secondary": {
+      "k_bar_consumed_251_300": 8.9,
+      "k_step_300_generated": 9.5
+    },
+    "verdict": "FALSIFIED"
+  },
+  "rule": "docs/PLAN.md s3.1: VERIFIED iff k-bar<=16 and L_D>-3.0pp; FALSIFIED iff L_k>16 or U_D<-3.0pp",
+  "secondary_greedy": {
+    "D": {
+      "D_pp": -2.122820318423048,
+      "L_D": -3.639120545868082,
+      "U_D": -0.6823351023502654,
+      "n_items": 1319
+    },
+    "k": {
+      "L_k": 7.25,
+      "U_k": 10.7,
+      "k_bar": 8.9,
+      "n_prompts": 200
+    },
+    "label": "secondary: greedy T=0 metric, not the pre-registered primary",
+    "magnitude": {
+      "D_ci_contains_+2.4pp": false,
+      "k_bar_ci_contains_10.4": true,
+      "text": "k-bar CI [7.25, 10.70] contains the paper's 10.4; D CI [-3.64, -0.68] pp does not contain the paper's +2.4 pp"
+    },
+    "metric": "greedy",
+    "reason": "L_D=-3.639 pp <= -3 pp while U_D=-0.682 pp >= -3 pp (D CI includes the margin)",
+    "secondary": {
+      "k_bar_consumed_251_300": 8.9,
+      "k_step_300_generated": 9.5
+    },
+    "verdict": "INCONCLUSIVE"
+  },
+  "truncation": {
+    "cgrpo": {
+      "trunc_rate_greedy": 0.33131159969673996,
+      "trunc_rate_sampled": 0.4475691811978772
+    },
+    "g32": {
+      "trunc_rate_greedy": 0.3237300985595148,
+      "trunc_rate_sampled": 0.417314253222138
+    }
+  },
+  "verdict": "FALSIFIED",
+  "window": [
+    251,
+    300
+  ]
+}

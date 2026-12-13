@@ -1,0 +1,18 @@
+# DEER image (Python 3.11): only the patched DEER inference script runs here.
+# DEER's own requirements.txt does not resolve (antlr 4.11.1 conflicts with latex2sympy2 1.9.1); the lock overrides
+# antlr4-python3-runtime==4.7.2 (deer.override.txt). flash_attn is dropped (never imported by vllm-deer.py);
+# nltk is added (imported by vllm-deer.py, missing from DEER's requirements.txt).
+vllm==0.6.1
+transformers==4.45.2
+nltk
+tqdm
+datasets
+python_dateutil
+numpy<2
+# T2 (2026-12-09): pyarrow 26 needs NumPy 2 at import; vllm 0.6.1 pins NumPy 1.x, so cap pyarrow.
+pyarrow<19
+sympy==1.12
+word2number
+Pebble
+timeout-decorator
+latex2sympy2==1.9.1

@@ -1,0 +1,6 @@
+# Lint config for the code bundle (ruff 0.9.3). Without it ruff would pick up the results page's ruff.toml in the
+# parent folder, which is meant for verdict.py and holds the tests to a line length they were never written for.
+# The tests get ruff's defaults, as in the repository; cgrpo-repro/ has its own ruff.toml and excludes the vendored
+# upstream, which is third-party code and never linted or edited here.
+target-version = "py310"
+extend-exclude = ["cgrpo-repro/upstream"]

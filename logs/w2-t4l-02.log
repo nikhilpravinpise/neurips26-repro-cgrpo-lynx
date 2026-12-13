@@ -1,0 +1,36 @@
+✓ Initialized. View run at 
+https://modal.com/apps/W2/main/ap-GVZfZV7Bg0ZrbuS1pi9Ua8
+✓ Created objects.
+├── 🔨 Created mount 
+│   C:\Dev\NeuripsXMLIntern\.claude\worktrees\lynx-reimpl\lynx-repro\modal_app.
+│   py
+├── 🔨 Created mount 
+│   C:\Dev\NeuripsXMLIntern\.claude\worktrees\lynx-reimpl\lynx-repro
+├── 🔨 Created mount 
+│   C:\Dev\NeuripsXMLIntern\.claude\worktrees\lynx-reimpl\lynx-repro\patches\de
+│   er-trial-log.patch
+├── 🔨 Created function ledger_start.
+├── 🔨 Created function ledger_finish.
+├── 🔨 Created function ledger_status.
+├── 🔨 Created function prefetch.
+├── 🔨 Created function build_math.
+├── 🔨 Created function cot_eval.
+├── 🔨 Created function train_calib_eval.
+├── 🔨 Created function verify_replay.
+└── 🔨 Created function deer_eval.
+== stage verify-replay
+[transformers] `tokenizer_class` is `LlamaTokenizerFast` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+
+[1ALoading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+[1ALoading weights:  10%|▉         | 33/339 [00:00<00:00, 325.63it/s]
+[1ALoading weights:  33%|███▎      | 111/339 [00:00<00:00, 525.89it/s]
+[1ALoading weights:  48%|████▊     | 163/339 [00:00<00:00, 380.39it/s]
+[1ALoading weights:  63%|██████▎   | 214/339 [00:00<00:00, 364.36it/s]
+[1ALoading weights:  86%|████████▌ | 292/339 [00:00<00:00, 449.45it/s]
+[1ALoading weights: 100%|██████████| 339/339 [00:00<00:00, 474.84it/s]
+{'status': 'ok', 'checked': 20, 'agree': 20, 'gate_passed': True, 'free_decode_checked': 4, 'free_decode_agree': 2, 'seconds': 1039.1412122249603, 'usd': 0.9047409970384778}
+{'spent_usd': 0.9047409970384778, 'remaining_usd': 0.09525900296152223, 'gpu_seconds': 1039.1412122249603}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/W2/main/ap-GVZfZV7Bg0ZrbuS1pi9Ua8
+exit 0

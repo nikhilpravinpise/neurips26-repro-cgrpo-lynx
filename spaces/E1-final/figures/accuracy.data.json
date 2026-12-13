@@ -1,0 +1,25 @@
+{
+  "figure": "accuracy",
+  "values": {
+    "reference.paper.pass1_cgrpo_pct": 57.2,
+    "reference.paper.pass1_g32_pct": 54.8,
+    "runs.seed0.arms.base.eval.ave32_hi": 52.743614954510996,
+    "runs.seed0.arms.base.eval.ave32_lo": 49.18972706595906,
+    "runs.seed0.arms.base.eval.ave32_pct": 50.97374905231236,
+    "runs.seed0.arms.base.eval.greedy_hi": 55.195223654283524,
+    "runs.seed0.arms.base.eval.greedy_lo": 49.88438210765733,
+    "runs.seed0.arms.base.eval.greedy_pct": 52.539802880970434,
+    "runs.seed0.arms.cgrpo.eval.ave32_hi": 71.14528051554207,
+    "runs.seed0.arms.cgrpo.eval.ave32_lo": 67.83779141394997,
+    "runs.seed0.arms.cgrpo.eval.ave32_pct": 69.52710386656558,
+    "runs.seed0.arms.cgrpo.eval.greedy_hi": 79.22858225928731,
+    "runs.seed0.arms.cgrpo.eval.greedy_lo": 74.75360121304018,
+    "runs.seed0.arms.cgrpo.eval.greedy_pct": 77.02805155420774,
+    "runs.seed0.arms.g32.eval.ave32_hi": 73.97181813874147,
+    "runs.seed0.arms.g32.eval.ave32_lo": 70.77325388551934,
+    "runs.seed0.arms.g32.eval.ave32_pct": 72.40096664139499,
+    "runs.seed0.arms.g32.eval.greedy_hi": 80.89461713419257,
+    "runs.seed0.arms.g32.eval.greedy_lo": 76.49734647460197,
+    "runs.seed0.arms.g32.eval.greedy_pct": 78.69598180439728
+  }
+}

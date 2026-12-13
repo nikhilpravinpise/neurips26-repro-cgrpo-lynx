@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LYNX pre-registration (2512.05325)</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1b1f24;--muted:#57606a;--line:#d0d7de;--accent:#2457c5;--code:#f3f5f7;--box:#f6f8fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1318;--fg:#e6e9ee;--muted:#9aa4b0;--line:#2d343c;--accent:#7aa2f7;--code:#1a2028;--box:#151b22}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px;overflow-wrap:break-word}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 .6em}
+h2{font-size:1.3rem;margin:1.8em 0 .5em;padding-bottom:.25em;border-bottom:1px solid var(--line)}
+h3{font-size:1.1rem;margin:1.4em 0 .4em}
+p,ul,ol,blockquote,.tw{margin:.7em 0}
+li{margin:.25em 0}
+a{color:var(--accent)}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:12px;border-radius:6px;overflow-x:auto;max-width:100%}
+pre code{background:none;padding:0}
+blockquote{border-left:4px solid var(--accent);background:var(--box);padding:.5em 1em;margin-left:0;margin-right:0}
+blockquote p{margin:.3em 0}
+.tw{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--box)}
+td:first-child,th:first-child{min-width:7em}
+@media (max-width:600px){main{padding:16px 12px 48px}h1{font-size:1.4rem}table{font-size:.88rem}th,td{padding:5px 6px}}
+</style>
+</head>
+<body>
+<main>
+<h1>LYNX (arXiv 2512.05325) - pre-registration</h1>
+<p><strong>Status: PRE-REGISTERED. No verdict yet.</strong> This page fixes the claim, the verdict rule, the exit rule and the protocol pins <em>before</em> the main build and evaluation. At the time of writing only small smoke and gate runs exist (listed in the run index); no main-run number has been seen.</p>
+<p>The verdict will be stated &quot;at reduced probe scale&quot; (section 7) and as a partition over the rules below. It is not a statement about LYNX in general.</p>
+<p>Files in this Space: <code>verdict.py</code> (the verdict rule), <code>exit_rule.py</code> (our conformal exit rule), <code>protocol.py</code> (the pins, imported by the verdict), <code>replay.py</code> (used by one test), and the tests <code>test_verdict.py</code> and <code>test_exit_rule.py</code>. Run them with <code>pip install numpy pytest</code> then <code>pytest</code> inside this folder.</p>
+<h2>1. Claim (paper Table 2, GSM8K, <code>c = 0.90</code>)</h2>
+<p>DeepSeek-R1-Distill-Qwen-1.5B, GSM8K test (<code>n = 1,319</code>), <code>T = 0.0</code>. Paper values at <code>c = 0.90</code>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Accuracy</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LYNX</td>
+<td>78.70%</td>
+<td>792.24 mean tokens, -54.8% vs the baseline's 1751.23</td>
+</tr>
+<tr>
+<td>DEER</td>
+<td>69.14%</td>
+<td>paper gap to LYNX +9.56 pp (the paper's number, not ours)</td>
+</tr>
+<tr>
+<td>CoT</td>
+<td>75.97%</td>
+<td>paper gap to LYNX +2.73 pp (the paper's number, not ours)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Claim under test (our pre-registered reading of Table 2):</strong> at a matched operating point <code>c*</code>, LYNX is at least 3.0 percentage points (pp) more accurate than DEER, and not worse than vanilla CoT, at comparable token savings.</p>
+<h2>2. Matched <code>c*</code> rule</h2>
+<p><code>c = 0.90</code> if its token savings versus CoT lie in <code>[50, 60]</code>%. Otherwise, the <code>c</code> in the paper's grid <code>{0.97, 0.95, 0.90, 0.80, 0.70}</code> whose savings lie in <code>[50, 60]</code>% and are closest to <code>54.8</code>% (ties: the larger <code>c</code>). Otherwise there is no <code>c*</code> and the verdict is <code>INCONCLUSIVE</code>. The band is inclusive at both ends. Savings are <code>100 x (1 - mean tokens of method / mean tokens of CoT)</code> and use no accuracy labels.</p>
+<h2>3. Comparisons at <code>c*</code> (V1, V2) and savings parity</h2>
+<p>All gaps are <code>acc(LYNX) - acc(other)</code> in pp, with a paired percentile bootstrap 95% interval over the <code>1,319</code> items (<code>B = 10,000</code> resamples, <code>numpy.random.default_rng(0)</code>; <code>B</code> and the seed are ours).</p>
+<ul>
+<li><strong>V1:</strong> <code>g_deer</code>, with interval <code>[L_deer, U_deer]</code>, against the <strong>primary DEER arm</strong> (the arm whose cap matches CoT and LYNX, section 6).</li>
+<li><strong>V2:</strong> <code>g_cot</code>, with interval <code>[L_cot, U_cot]</code>, against vanilla CoT.</li>
+<li><strong>Savings parity (our addition):</strong> <code>|savings(LYNX) - savings(DEER)| &lt;= 10 pp</code>. Exactly 10 passes.</li>
+</ul>
+<p>Comparisons are made on values rounded to 9 decimals, so float noise (for example <code>3.0000000000000004</code>) cannot move a boundary case.</p>
+<h2>4. Verdict partition (ordered; the first matching rule wins)</h2>
+<ol>
+<li><strong>INCONCLUSIVE</strong> if any of: no <code>c*</code>; the DEER or CoT arm failed; savings parity fails (checked when <code>c*</code> exists and DEER ran); savings are not nonincreasing as <code>c</code> increases over the grid (ties allowed); the primary DEER arm's <code>too_long</code> rate exceeds CoT's by more than 5 pp (exactly 5 passes); the cap-matched DEER arm was not run. The runner also forces <code>INCONCLUSIVE</code> if the full <code>c</code> grid was not evaluated (that check lives in the runner, not in <code>verdict.py</code>).</li>
+<li><strong>FALSIFIED</strong> if <code>U_deer &lt; 3.0 pp</code>, <strong>or</strong> (<code>g_cot &lt; 0</code> <strong>and</strong> <code>U_cot &lt; 0</code>).</li>
+<li><strong>VERIFIED</strong> iff <code>g_deer &gt;= 3.0 pp</code> <strong>and</strong> <code>L_deer &gt; 0</code> <strong>and not</strong> (<code>g_cot &lt; 0</code> and <code>U_cot &lt; 0</code>).</li>
+<li><strong>INCONCLUSIVE</strong> otherwise.</li>
+</ol>
+<p>Boundary behaviour, pinned by tests: <code>U_deer = 3.0</code> does not falsify (it falls to rule 4); <code>g_deer = 3.0</code> with <code>L_deer &gt; 0</code> verifies; <code>L_deer = 0</code> does not verify; <code>g_cot = 0</code> is not &quot;worse than CoT&quot;; a CoT-hurts case with <code>g_cot &lt; 0</code> but <code>U_cot &gt;= 0</code> is not falsifying. Rule 1 beats rule 2: a missing arm can never become <code>FALSIFIED</code>.</p>
+<p>Definition used by rule 1: <code>too_long</code> means no <code>\boxed{}</code> answer by the 13,000-token total cap, computed from saved text for all three systems (DEER rows flagged as errors count as wrong). Separately, the results file records a diagnostic that the two DEER arms are distinct files and that identical rows are legitimate only if the smaller cap never bound; this diagnostic is not a verdict input.</p>
+<h2>5. Exit rule (ours, not the paper's guarantee)</h2>
+<p>The paper's Eq. 10-12 calibrate on correct cues and exit when <code>1 - p &lt;= q</code>; read literally the rule exits <em>more</em> as <code>c</code> rises, which contradicts the paper's own &quot;higher <code>c</code> is more conservative&quot;. We therefore pin this reading:</p>
+<ul>
+<li>Let <code>m0</code> be the number of calibration cue events whose forced-exit label is <strong>incorrect</strong>, with probe logits (before the sigmoid) sorted ascending.</li>
+<li><code>k = ceil((m0 + 1) * c)</code>, computed in exact rational arithmetic (<code>c</code> is read as its decimal string).</li>
+<li>Threshold = the <code>k</code>-th smallest incorrect-cue logit; <code>+inf</code> if <code>k &gt; m0</code> (including <code>m0 = 0</code>), so no exit.</li>
+<li>Exit at a cue <strong>iff</strong> its probe logit is strictly greater than the threshold. At <code>T = 0</code> the policy exits at the first event (in cue order) that exceeds it, otherwise it never exits.</li>
+</ul>
+<p><strong>Exchangeability statement.</strong> If a new incorrect cue is exchangeable with the calibration incorrect cues, then <code>P(exit | incorrect cue) &lt;= 1 - c</code> per cue (not per trace). The thresholds are computed once on MATH calibration cues and applied unchanged to GSM8K, so after that distribution shift the bound is only nominal. <strong>This is not the paper's guarantee</strong> <code>Pr[y = 1 | exit] &gt;= 1 - delta</code>. Part of its form follows the upstream code's set rule (disclosed in section 9).</p>
+<p>The paper's &quot;predictive set collapses to {1}&quot; wording (Sec. 5.2) needs a class-0 threshold that Eq. 11-12 do not define. The code-side variants (class-conditional thresholds, the literal Eq. 12, a ReLU probe) and the <code>strict</code> / <code>deer</code> graders are <code>$0</code> ablations on saved features and are never the verdict.</p>
+<h2>6. Protocol pins</h2>
+<p><strong>Models, data, code revisions (checked from the results JSON by a test):</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model</td>
+<td><code>deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B</code> (MIT), revision <code>ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562</code>, 28 layers, hidden size 1536</td>
+</tr>
+<tr>
+<td>GSM8K (eval)</td>
+<td><code>openai/gsm8k</code> <code>main</code>, split <code>test</code>, revision <code>740312add88f781978c0658806c59bc2815b9866</code></td>
+</tr>
+<tr>
+<td>MATH (probe and calibration data)</td>
+<td><code>EleutherAI/hendrycks_math</code> (MIT mirror; the canonical Hub repo is disabled), <code>train</code> split, revision <code>21a5633873b6a120296cce3e2df9d5550074f4a3</code></td>
+</tr>
+<tr>
+<td>MATH-500</td>
+<td><code>HuggingFaceH4/MATH-500</code>, revision <code>6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be</code> (pinned; not used at the reduced scale)</td>
+</tr>
+<tr>
+<td>DEER</td>
+<td><code>iie-ycx/DEER</code>, commit <code>c9dd19fbffa27f841cfe47502d015b63811b4d1b</code> (MIT)</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>1 x A100-80GB; bf16</td>
+</tr>
+<tr>
+<td>Compute cap (minimal build and eval)</td>
+<td>$40.00 (ledger-enforced)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prompt and decoding:</strong></p>
+<ul>
+<li>Prompt <code>zst</code>: a single user message <code>&lt;question&gt; Please reason step by step, and put your final answer within \boxed{}.</code> (one space between question and instruction), rendered with the chat template and <code>add_generation_prompt=True</code> (template suffix kept), no system message. Identical for LYNX, DEER and CoT.</li>
+<li>Probe-data rollouts: <code>T = 0.6</code>, <code>top_p = 1.0</code> (top-p ours), one rollout per problem. GSM8K evaluation: greedy, <code>T = 0.0</code>.</li>
+<li><strong>Caps:</strong> thinking capped at <strong>12,740</strong> tokens; <strong>13,000</strong> total (thinking plus answer). At a natural <code>&lt;/think&gt;</code> (a stop string, not kept) or at the cap, the text <code>\n&lt;/think&gt;\n\n</code> is appended and the answer is decoded freely to EOS inside the 13,000 total (no answer prompt; DEER itself switches up to 50 tokens early). Same for all three systems.</li>
+</ul>
+<p><strong>Cues and probe:</strong></p>
+<ul>
+<li><strong>Cue set:</strong> <code>hmm</code>, <code>wait</code>, <code>alternatively</code>. A cue is every case-insensitive whole-word match in the decoded thinking text (the paper's Fig. 4 cues are &quot;Hmm&quot; and &quot;Wait&quot;). The first <strong>25</strong> cues per rollout are used for builds and for the GSM8K replay (not in the paper; ours).</li>
+<li><strong>Feature:</strong> the hidden state at the cue's first sub-token, concatenated over output-hidden-state layers <code>(9, 16, 28)</code> (0-based; 28 is the final layer), from a bf16 forward pass of the saved token ids, cast to fp32 (ours), z-scored with training-part statistics (ours). Dimension 4,608.</li>
+<li><strong>Forced-exit labels:</strong> the prefix ends <em>before</em> the cue's first sub-token; append <code>&lt;/think&gt; Final Answer: \boxed{</code> (one space after <code>&lt;/think&gt;</code>), decode greedily for at most 32 answer tokens (budget and stop ours), and stop at the brace that closes <code>\boxed{</code>. An unclosed answer is label 0.</li>
+<li><strong>Probe:</strong> MLP <code>[256, 64]</code> with GELU (the paper's Eq. 7 says ReLU; Appendix B says GELU, we follow Appendix B), Adam <code>lr 1e-3</code>, weight decay <code>1e-4</code>, class-weighted BCE, early stopping on a 20% validation split stratified and grouped by problem, patience 5, batch 64, at most 50 epochs (the 20% split, patience, batch and epoch cap are ours). Probe seeds 0, 1, 2: <strong>seed 0 decides</strong>, seeds 1 and 2 are reported.</li>
+<li><strong>Token rule (one rule for all three systems):</strong> every generated token of the reasoning trace, including inserted cue text, forced-answer text and DEER's trial answers, counted with one tokenizer (the model's).</li>
+<li><strong>Grader (all three systems, from saved text):</strong> the last <code>\boxed{}</code> with numeric equivalence from DEER's MIT <code>utils/grader.py</code>, with <code>latex2sympy2</code> 1.9.1 and <code>antlr4-python3-runtime==4.7.2</code>, vendored under a published diff that drops <code>parse_latex</code> and <code>parse_expr</code> from <code>symbolic_equal._parse</code>.</li>
+</ul>
+<p><strong>DEER settings</strong> (<code>bashes/bash-vllm-deer.sh</code> recommended MATH settings; no GSM8K script exists): <code>--threshold 0.95 --policy avg1 --points 1 --max_judge_steps 10 --prob_check_max_tokens 20 --max_generated_tokens 13000 --temperature 0.0</code>. DEER's system prompt is replaced by <code>zst</code>, and its trial answers are logged, through a published patch; that patch also makes DEER's trial-answer call greedy (it otherwise samples at the engine default).</p>
+<ul>
+<li><strong>Primary DEER arm = cap-matched:</strong> <code>--think_ratio 0.98</code>, i.e. 12,740 thinking plus 260 answer tokens, a 13,000 total like CoT and LYNX. The paper also matches DEER's cap at 13,000 (Sec. 4.2).</li>
+<li><strong>Secondary arm = repo setting:</strong> <code>--think_ratio 0.6</code>, i.e. 7,800 thinking tokens. Reported, never used by the verdict.</li>
+<li><code>g_deer</code>, <code>L_deer</code>, <code>U_deer</code> and the parity check use the primary arm.</li>
+<li>The paper's Sec. 4.2 says DEER's count equals its visible tokens; we count DEER's trial answers explicitly (disclosed).</li>
+</ul>
+<p><strong>Replay.</strong> At <code>T = 0</code> the LYNX trajectory equals the CoT trajectory up to the exit cue, so LYNX at each <code>c</code> is evaluated as a replay on the saved greedy CoT traces: scan the saved cue events in order, exit at the first whose probe logit exceeds the threshold, force the answer there, grade. An online (token by token) implementation checks the replay (section 9, item 8).</p>
+<h2>7. Reduced probe scale</h2>
+<p>The paper draws 400 train and 200 calibration MATH problems per category (7 categories: 2,800 train plus 1,400 calibration, 4,200 in total). Our minimal run draws <strong>140 train and 70 calibration per category = 980 + 490 = 1,470 problems, 35% of the paper's scale.</strong> No MATH-500 is run. The minimal subset is a strict subset of the paper-scale draw (seed 0, per-category <code>default_rng([0, category_index])</code> permutation, item-id order). The &quot;full-rest&quot; extension (the other 2,730 problems) is <strong>cut</strong>: it will not be run, so the headline carries the label &quot;at reduced probe scale&quot;. A smaller probe set means a noisier probe and a coarser threshold (<code>m0</code> is smaller), and results may differ from the paper's.</p>
+<h2>8. Provenance</h2>
+<p><strong>Provenance: paper-first after prior code exposure, not clean-room.</strong> We had seen the upstream repository (<code>farukakgul/LYNX</code>, commit <code>e62c6c2f1b9b07bceb86d44cc6c58a416ffb116f</code>) before writing. It carries no <code>LICENSE</code> file, so we copied none of its code; the implementation was written from the paper text and a written spec first, followed by a read-only audit. Licence status is tracked at https://github.com/farukakgul/LYNX/issues/2. DEER is used under its MIT licence. The spec (<code>paper-only-spec.md</code>, with an ambiguity register of 20 items) is published with the code.</p>
+<h2>9. Disclosed deviations and our choices (known now)</h2>
+<ol>
+<li>Reduced probe scale and no MATH-500 (section 7).</li>
+<li>25 cue events per rollout, for builds and for replay (not in the paper).</li>
+<li>The exit rule is ours (section 5); part of its form follows the upstream code's set rule.</li>
+<li>Paper-side pins and our additions listed in section 6: probe split, patience, batch, epochs, z-scoring, forced-answer budget (32 tokens) and stop, bf16 features, whole-word cue matching, bootstrap <code>B</code> and seed, the 10 pp savings-parity check and the 5 pp <code>too_long</code> check.</li>
+<li>DEER: primary arm is cap-matched (12,740 + 260); the repo-setting arm (7,800) is secondary; DEER's trial-answer call is made greedy by our patch; trial answers are counted explicitly; DEER's <code>--max_generated_tokens</code> is 13,000 (its repo script uses 16,000 and its argparse default is 16,384).</li>
+<li>DEER is run with its recommended MATH settings because no GSM8K script exists upstream.</li>
+<li>Probe and thresholds are trained at <code>T = 0.6</code> on MATH and applied at <code>T = 0.0</code> on GSM8K, as in the paper; the runner reports the empirical GSM8K exit rate on incorrect cues for diagnosis.</li>
+<li><strong>Online-versus-replay gate (T4).</strong> The gate is <strong>teacher-forced on the saved token ids</strong>: the streaming, KV-cache online decisions are computed over the saved vLLM token ids and must match the replay's exit event and consumed-token count on at least 19 of 20 deterministically chosen items. A <strong>free decode</strong> (the model generating its own continuation in HF) is run as a disclosed <em>secondary</em>, on every third checked item and bounded to the saved length plus 256 tokens, and it never gates. History: a first design that gated on free decode failed (14 items checked, 6 agreed) because HF greedy decoding diverged from the saved vLLM ids at tokens 73 to 154, so free decode cannot equal replay by construction. The gate was redesigned before any main run.</li>
+<li>Single probe seed decides (seed 0); seeds 1 and 2 are reported only.</li>
+</ol>
+<h2>10. What this does not promise</h2>
+<ul>
+<li>It does not establish that LYNX works in general; it checks one model, one benchmark (GSM8K), one probe, at reduced scale.</li>
+<li><code>VERIFIED</code> means the partition rules in section 4 were met at <code>c*</code>. It does not mean the paper's <code>78.70%</code>, <code>69.14%</code> or <code>75.97%</code> were reproduced; accuracies and savings are reported next to the paper's numbers.</li>
+<li>The exit rule is ours and its guarantee is <code>P(exit | incorrect cue) &lt;= 1 - c</code> under exchangeability, nominal after the MATH-to-GSM8K shift. It is not the paper's <code>Pr[y = 1 | exit] &gt;= 1 - delta</code>.</li>
+<li>The bootstrap intervals cover item sampling on GSM8K. They do not cover variance in the probe training data draw or the probe seed.</li>
+<li>Savings parity (10 pp) and the <code>too_long</code> check (5 pp) are our additions; they can turn an otherwise clear result into <code>INCONCLUSIVE</code>.</li>
+<li>If no <code>c</code> has savings in 50-60%, the verdict is <code>INCONCLUSIVE</code> by design, whatever the accuracies.</li>
+<li>The cap-matched DEER arm is our primary choice; against the repo-setting DEER arm the result may differ, and it is reported but not decisive.</li>
+<li>The thresholds here were fixed after smoke and gate runs but before any main run. Any later change will be published as a dated amendment with its own commit; the original text stays in the history.</li>
+</ul>
+<h2>11. Authors' notes</h2>
+<!-- HUMAN: why -->
+<p>Authors' notes are added after the verdict; nothing here is written in advance of the results.</p>
+<!-- HUMAN: takeaway -->
+</main>
+</body>
+</html>

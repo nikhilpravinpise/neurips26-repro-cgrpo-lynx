@@ -1,0 +1,769 @@
+{
+  "schema_version": "2",
+  "name": "C-GRPO replay: one GSM8K item through base, static GRPO (G=32) and C-GRPO, then scored and compared (replay of saved Modal outputs)",
+  "runtime": {
+    "default": "client"
+  },
+  "references": [
+    {
+      "id": "ref_item",
+      "label": "GSM8K test item (replay index)",
+      "role": "reference",
+      "asset_type": "number",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Item index",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Item index",
+          "type": "number"
+        }
+      ],
+      "data": {
+        "out": 0
+      },
+      "width": 220,
+      "height": 100
+    },
+    {
+      "id": "ref_alpha",
+      "label": "Conformal alpha (what-if)",
+      "role": "reference",
+      "asset_type": "number",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Alpha",
+          "type": "number"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Alpha",
+          "type": "number"
+        }
+      ],
+      "data": {
+        "out": 0.065
+      },
+      "width": 220,
+      "height": 100
+    }
+  ],
+  "operators": [
+    {
+      "id": "op_item",
+      "label": "1. GSM8K item",
+      "role": "operator",
+      "kind": "fn",
+      "fn": "load_item",
+      "inputs": [
+        {
+          "id": "index",
+          "label": "Item index",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_0",
+          "label": "Result",
+          "type": "json",
+          "output_index": 0
+        },
+        {
+          "id": "out_1",
+          "label": "Card",
+          "type": "markdown",
+          "output_index": 1
+        }
+      ],
+      "data": {},
+      "width": 240,
+      "height": 145
+    },
+    {
+      "id": "op_base",
+      "label": "2a. Base model",
+      "role": "operator",
+      "kind": "fn",
+      "fn": "run_base",
+      "inputs": [
+        {
+          "id": "item",
+          "label": "Item",
+          "type": "json",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_0",
+          "label": "Result",
+          "type": "json",
+          "output_index": 0
+        },
+        {
+          "id": "out_1",
+          "label": "Card",
+          "type": "markdown",
+          "output_index": 1
+        }
+      ],
+      "data": {},
+      "width": 240,
+      "height": 145
+    },
+    {
+      "id": "op_g32",
+      "label": "2b. Static GRPO G=32",
+      "role": "operator",
+      "kind": "fn",
+      "fn": "run_static_grpo",
+      "inputs": [
+        {
+          "id": "item",
+          "label": "Item",
+          "type": "json",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_0",
+          "label": "Result",
+          "type": "json",
+          "output_index": 0
+        },
+        {
+          "id": "out_1",
+          "label": "Card",
+          "type": "markdown",
+          "output_index": 1
+        }
+      ],
+      "data": {},
+      "width": 240,
+      "height": 145
+    },
+    {
+      "id": "op_cgrpo",
+      "label": "2c. C-GRPO",
+      "role": "operator",
+      "kind": "fn",
+      "fn": "run_cgrpo",
+      "inputs": [
+        {
+          "id": "item",
+          "label": "Item",
+          "type": "json",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_0",
+          "label": "Result",
+          "type": "json",
+          "output_index": 0
+        },
+        {
+          "id": "out_1",
+          "label": "Card",
+          "type": "markdown",
+          "output_index": 1
+        }
+      ],
+      "data": {},
+      "width": 240,
+      "height": 145
+    },
+    {
+      "id": "op_budget",
+      "label": "3. Conformal budget",
+      "role": "operator",
+      "kind": "fn",
+      "fn": "conformal_budget",
+      "inputs": [
+        {
+          "id": "cgrpo",
+          "label": "C-GRPO result",
+          "type": "json",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_0",
+          "label": "Result",
+          "type": "json",
+          "output_index": 0
+        },
+        {
+          "id": "out_1",
+          "label": "Card",
+          "type": "markdown",
+          "output_index": 1
+        }
+      ],
+      "data": {},
+      "width": 240,
+      "height": 145
+    },
+    {
+      "id": "op_whatif",
+      "label": "3b. What-if alpha (eval samples)",
+      "role": "operator",
+      "kind": "fn",
+      "fn": "conformal_whatif",
+      "inputs": [
+        {
+          "id": "cgrpo",
+          "label": "C-GRPO result",
+          "type": "json",
+          "required": true
+        },
+        {
+          "id": "alpha",
+          "label": "Alpha",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_0",
+          "label": "Result",
+          "type": "json",
+          "output_index": 0
+        },
+        {
+          "id": "out_1",
+          "label": "Card",
+          "type": "markdown",
+          "output_index": 1
+        }
+      ],
+      "data": {},
+      "width": 240,
+      "height": 190
+    },
+    {
+      "id": "op_verify",
+      "label": "4. Verifier {1,0,-1}",
+      "role": "operator",
+      "kind": "fn",
+      "fn": "verify_rewards",
+      "inputs": [
+        {
+          "id": "base",
+          "label": "Base result",
+          "type": "json",
+          "required": true
+        },
+        {
+          "id": "g32",
+          "label": "Static G=32 result",
+          "type": "json",
+          "required": true
+        },
+        {
+          "id": "cgrpo",
+          "label": "C-GRPO result",
+          "type": "json",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_0",
+          "label": "Result",
+          "type": "json",
+          "output_index": 0
+        },
+        {
+          "id": "out_1",
+          "label": "Card",
+          "type": "markdown",
+          "output_index": 1
+        }
+      ],
+      "data": {},
+      "width": 240,
+      "height": 190
+    },
+    {
+      "id": "op_compare",
+      "label": "5. Side by side",
+      "role": "operator",
+      "kind": "fn",
+      "fn": "compare_side_by_side",
+      "inputs": [
+        {
+          "id": "verdicts",
+          "label": "Verdicts",
+          "type": "json",
+          "required": true
+        },
+        {
+          "id": "budget",
+          "label": "Budget",
+          "type": "json",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_0",
+          "label": "Result",
+          "type": "json",
+          "output_index": 0
+        },
+        {
+          "id": "out_1",
+          "label": "Card",
+          "type": "markdown",
+          "output_index": 1
+        }
+      ],
+      "data": {},
+      "width": 240,
+      "height": 170
+    },
+    {
+      "id": "op_aggregate",
+      "label": "6. Running totals",
+      "role": "operator",
+      "kind": "fn",
+      "fn": "aggregate_running",
+      "inputs": [
+        {
+          "id": "compare",
+          "label": "Comparison",
+          "type": "json",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out_0",
+          "label": "Result",
+          "type": "json",
+          "output_index": 0
+        },
+        {
+          "id": "out_1",
+          "label": "Card",
+          "type": "markdown",
+          "output_index": 1
+        }
+      ],
+      "data": {},
+      "width": 240,
+      "height": 145
+    }
+  ],
+  "subjects": [
+    {
+      "id": "sub_item",
+      "label": "Item",
+      "role": "subject",
+      "asset_type": "markdown",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Item",
+          "type": "markdown"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Item",
+          "type": "markdown"
+        }
+      ],
+      "data": {},
+      "width": 380,
+      "height": 280,
+      "manual_height": 280
+    },
+    {
+      "id": "sub_base",
+      "label": "Base output",
+      "role": "subject",
+      "asset_type": "markdown",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Base output",
+          "type": "markdown"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Base output",
+          "type": "markdown"
+        }
+      ],
+      "data": {},
+      "width": 380,
+      "height": 400,
+      "manual_height": 400
+    },
+    {
+      "id": "sub_g32",
+      "label": "Static GRPO G=32 output",
+      "role": "subject",
+      "asset_type": "markdown",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Static GRPO G=32 output",
+          "type": "markdown"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Static GRPO G=32 output",
+          "type": "markdown"
+        }
+      ],
+      "data": {},
+      "width": 380,
+      "height": 400,
+      "manual_height": 400
+    },
+    {
+      "id": "sub_cgrpo",
+      "label": "C-GRPO output",
+      "role": "subject",
+      "asset_type": "markdown",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "C-GRPO output",
+          "type": "markdown"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "C-GRPO output",
+          "type": "markdown"
+        }
+      ],
+      "data": {},
+      "width": 380,
+      "height": 400,
+      "manual_height": 400
+    },
+    {
+      "id": "sub_budget",
+      "label": "Conformal budget",
+      "role": "subject",
+      "asset_type": "markdown",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Conformal budget",
+          "type": "markdown"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Conformal budget",
+          "type": "markdown"
+        }
+      ],
+      "data": {},
+      "width": 380,
+      "height": 400,
+      "manual_height": 400
+    },
+    {
+      "id": "sub_whatif",
+      "label": "What-if alpha (saved eval samples)",
+      "role": "subject",
+      "asset_type": "markdown",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "What-if alpha (saved eval samples)",
+          "type": "markdown"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "What-if alpha (saved eval samples)",
+          "type": "markdown"
+        }
+      ],
+      "data": {},
+      "width": 380,
+      "height": 560,
+      "manual_height": 560
+    },
+    {
+      "id": "sub_verify",
+      "label": "Verifier",
+      "role": "subject",
+      "asset_type": "markdown",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Verifier",
+          "type": "markdown"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Verifier",
+          "type": "markdown"
+        }
+      ],
+      "data": {},
+      "width": 380,
+      "height": 280,
+      "manual_height": 280
+    },
+    {
+      "id": "sub_compare",
+      "label": "Side by side",
+      "role": "subject",
+      "asset_type": "markdown",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Side by side",
+          "type": "markdown"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Side by side",
+          "type": "markdown"
+        }
+      ],
+      "data": {},
+      "width": 380,
+      "height": 380,
+      "manual_height": 380
+    },
+    {
+      "id": "sub_aggregate",
+      "label": "Running totals",
+      "role": "subject",
+      "asset_type": "markdown",
+      "inputs": [
+        {
+          "id": "in",
+          "label": "Running totals",
+          "type": "markdown"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "out",
+          "label": "Running totals",
+          "type": "markdown"
+        }
+      ],
+      "data": {},
+      "width": 380,
+      "height": 640,
+      "manual_height": 640
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from_node_id": "ref_item",
+      "from_port_id": "out",
+      "to_node_id": "op_item",
+      "to_port_id": "index",
+      "type": "number"
+    },
+    {
+      "id": "e2",
+      "from_node_id": "op_item",
+      "from_port_id": "out_0",
+      "to_node_id": "op_base",
+      "to_port_id": "item",
+      "type": "json"
+    },
+    {
+      "id": "e3",
+      "from_node_id": "op_item",
+      "from_port_id": "out_0",
+      "to_node_id": "op_g32",
+      "to_port_id": "item",
+      "type": "json"
+    },
+    {
+      "id": "e4",
+      "from_node_id": "op_item",
+      "from_port_id": "out_0",
+      "to_node_id": "op_cgrpo",
+      "to_port_id": "item",
+      "type": "json"
+    },
+    {
+      "id": "e5",
+      "from_node_id": "op_cgrpo",
+      "from_port_id": "out_0",
+      "to_node_id": "op_budget",
+      "to_port_id": "cgrpo",
+      "type": "json"
+    },
+    {
+      "id": "e6",
+      "from_node_id": "op_base",
+      "from_port_id": "out_0",
+      "to_node_id": "op_verify",
+      "to_port_id": "base",
+      "type": "json"
+    },
+    {
+      "id": "e7",
+      "from_node_id": "op_g32",
+      "from_port_id": "out_0",
+      "to_node_id": "op_verify",
+      "to_port_id": "g32",
+      "type": "json"
+    },
+    {
+      "id": "e8",
+      "from_node_id": "op_cgrpo",
+      "from_port_id": "out_0",
+      "to_node_id": "op_verify",
+      "to_port_id": "cgrpo",
+      "type": "json"
+    },
+    {
+      "id": "e9",
+      "from_node_id": "op_verify",
+      "from_port_id": "out_0",
+      "to_node_id": "op_compare",
+      "to_port_id": "verdicts",
+      "type": "json"
+    },
+    {
+      "id": "e10",
+      "from_node_id": "op_budget",
+      "from_port_id": "out_0",
+      "to_node_id": "op_compare",
+      "to_port_id": "budget",
+      "type": "json"
+    },
+    {
+      "id": "e11",
+      "from_node_id": "op_compare",
+      "from_port_id": "out_0",
+      "to_node_id": "op_aggregate",
+      "to_port_id": "compare",
+      "type": "json"
+    },
+    {
+      "id": "e12",
+      "from_node_id": "op_item",
+      "from_port_id": "out_1",
+      "to_node_id": "sub_item",
+      "to_port_id": "in",
+      "type": "markdown"
+    },
+    {
+      "id": "e13",
+      "from_node_id": "op_base",
+      "from_port_id": "out_1",
+      "to_node_id": "sub_base",
+      "to_port_id": "in",
+      "type": "markdown"
+    },
+    {
+      "id": "e14",
+      "from_node_id": "op_g32",
+      "from_port_id": "out_1",
+      "to_node_id": "sub_g32",
+      "to_port_id": "in",
+      "type": "markdown"
+    },
+    {
+      "id": "e15",
+      "from_node_id": "op_cgrpo",
+      "from_port_id": "out_1",
+      "to_node_id": "sub_cgrpo",
+      "to_port_id": "in",
+      "type": "markdown"
+    },
+    {
+      "id": "e16",
+      "from_node_id": "op_budget",
+      "from_port_id": "out_1",
+      "to_node_id": "sub_budget",
+      "to_port_id": "in",
+      "type": "markdown"
+    },
+    {
+      "id": "e17",
+      "from_node_id": "op_verify",
+      "from_port_id": "out_1",
+      "to_node_id": "sub_verify",
+      "to_port_id": "in",
+      "type": "markdown"
+    },
+    {
+      "id": "e18",
+      "from_node_id": "op_compare",
+      "from_port_id": "out_1",
+      "to_node_id": "sub_compare",
+      "to_port_id": "in",
+      "type": "markdown"
+    },
+    {
+      "id": "e19",
+      "from_node_id": "op_aggregate",
+      "from_port_id": "out_1",
+      "to_node_id": "sub_aggregate",
+      "to_port_id": "in",
+      "type": "markdown"
+    },
+    {
+      "id": "e20",
+      "from_node_id": "op_cgrpo",
+      "from_port_id": "out_0",
+      "to_node_id": "op_whatif",
+      "to_port_id": "cgrpo",
+      "type": "json"
+    },
+    {
+      "id": "e21",
+      "from_node_id": "ref_alpha",
+      "from_port_id": "out",
+      "to_node_id": "op_whatif",
+      "to_port_id": "alpha",
+      "type": "number"
+    },
+    {
+      "id": "e22",
+      "from_node_id": "op_whatif",
+      "from_port_id": "out_1",
+      "to_node_id": "sub_whatif",
+      "to_port_id": "in",
+      "type": "markdown"
+    }
+  ]
+}

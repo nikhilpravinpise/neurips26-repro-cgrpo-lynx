@@ -1,0 +1,220 @@
+annotated-doc==0.0.7
+    # via
+    #   fastapi
+    #   typer
+annotated-types==0.8.0
+    # via pydantic
+anyio==4.16.0
+    # via
+    #   fastapi
+    #   gradio
+    #   httpx
+    #   httpx2
+    #   mcp
+    #   sse-starlette
+    #   starlette
+attrs==26.1.0
+    # via
+    #   jsonschema
+    #   referencing
+authlib==1.9.11
+    # via gradio
+brotli==1.2.1
+    # via gradio
+certifi==2026.11.20
+    # via
+    #   httpcore
+    #   httpx
+cffi==2.1.1
+    # via cryptography
+click==8.5.1
+    # via
+    #   huggingface-hub
+    #   uvicorn
+cryptography==51.0.1
+    # via
+    #   authlib
+    #   joserfc
+    #   pyjwt
+fastapi==0.166.0
+    # via gradio
+filelock==4.3.3
+    # via huggingface-hub
+fsspec==2026.9.0
+    # via
+    #   gradio-client
+    #   huggingface-hub
+gradio==6.33.0
+    # via -r requirements.in
+gradio-client==2.7.2
+    # via
+    #   gradio
+    #   hf-gradio
+groovy==0.1.2
+    # via gradio
+h11==0.16.0
+    # via
+    #   httpcore
+    #   httpcore2
+    #   uvicorn
+hf-gradio==0.4.1
+    # via gradio
+hf-xet==1.8.2
+    # via huggingface-hub
+httpcore==1.0.9
+    # via httpx
+httpcore2==2.18.1
+    # via httpx2
+httpx==0.29.0
+    # via
+    #   gradio
+    #   gradio-client
+    #   mcp
+    #   safehttpx
+httpx-sse==0.4.3
+    # via mcp
+httpx2==2.18.1
+    # via huggingface-hub
+huggingface-hub==2.6.0
+    # via
+    #   gradio
+    #   gradio-client
+idna==3.21
+    # via
+    #   anyio
+    #   httpx
+    #   httpx2
+itsdangerous==2.2.0
+    # via gradio
+jinja2==3.1.6
+    # via gradio
+joserfc==1.8.0
+    # via authlib
+jsonschema==4.26.0
+    # via mcp
+jsonschema-specifications==2025.9.1
+    # via jsonschema
+markdown-it-py==4.3.0
+    # via rich
+markupsafe==3.0.4
+    # via
+    #   gradio
+    #   jinja2
+mcp==1.30.0
+    # via gradio
+mdurl==0.1.2
+    # via markdown-it-py
+numpy==2.5.5
+    # via
+    #   gradio
+    #   pandas
+opentelemetry-api==1.46.1
+    # via fastapi
+orjson==3.13.0
+    # via gradio
+packaging==26.4
+    # via
+    #   gradio
+    #   gradio-client
+    #   huggingface-hub
+pandas==3.1.2
+    # via gradio
+pillow==13.0.0
+    # via gradio
+pycparser==3.12
+    # via cffi
+pydantic==2.12.5
+    # via
+    #   fastapi
+    #   gradio
+    #   mcp
+    #   pydantic-settings
+    #   typer
+pydantic-core==2.41.5
+    # via pydantic
+pydantic-settings==2.16.4
+    # via mcp
+pydub==0.25.1
+    # via gradio
+pygments==2.21.0
+    # via rich
+pyjwt==2.15.1
+    # via mcp
+python-dateutil==4.0.0
+    # via pandas
+python-dotenv==1.2.4
+    # via pydantic-settings
+python-multipart==0.0.34
+    # via
+    #   gradio
+    #   mcp
+pytz==2026.6
+    # via gradio
+pyyaml==6.0.4
+    # via
+    #   gradio
+    #   huggingface-hub
+referencing==0.37.0
+    # via
+    #   jsonschema
+    #   jsonschema-specifications
+rich==15.0.0
+    # via typer
+rpds-py==2026.9.1
+    # via
+    #   jsonschema
+    #   referencing
+safehttpx==0.1.7
+    # via gradio
+semantic-version==2.10.0
+    # via gradio
+shellingham==1.5.4
+    # via typer
+sse-starlette==3.7.1
+    # via mcp
+starlette==1.10.0
+    # via
+    #   fastapi
+    #   gradio
+    #   mcp
+    #   sse-starlette
+tomlkit==0.14.0
+    # via gradio
+tqdm==4.70.1
+    # via huggingface-hub
+truststore==0.10.5
+    # via
+    #   httpcore2
+    #   httpx2
+typer==0.29.3
+    # via
+    #   gradio
+    #   hf-gradio
+typing-extensions==4.16.0
+    # via
+    #   anyio
+    #   fastapi
+    #   gradio
+    #   gradio-client
+    #   httpx2
+    #   huggingface-hub
+    #   mcp
+    #   opentelemetry-api
+    #   pydantic
+    #   pydantic-core
+    #   pydantic-settings
+    #   referencing
+    #   starlette
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via
+    #   fastapi
+    #   mcp
+    #   pydantic
+    #   pydantic-settings
+tzdata==2026.6
+    # via python-dateutil
+uvicorn==0.56.0
+    # via
+    #   gradio
+    #   mcp

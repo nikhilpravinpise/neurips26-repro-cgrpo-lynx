@@ -1,0 +1,354 @@
+{
+  "adapter_dir": "/vol/runs/t4a-w3-01-train-cgrpo/adapter_capped",
+  "arm": "cgrpo",
+  "attempt_decision": "fresh",
+  "attempts": 1,
+  "calibration_seconds": 210.4931035041809,
+  "cap_message": "ledger cap reached: $1.6203 >= $1.51 before recalibration at step 8",
+  "delta_max": 0.95,
+  "delta_min": 0.05,
+  "epsilon": 0.05,
+  "final_delta": 0.05,
+  "final_qhats": {
+    "16": 0.9636853955488903,
+    "2": 1.0,
+    "32": 0.8990821645771516,
+    "4": 1.0,
+    "8": 1.0
+  },
+  "final_recalibration": false,
+  "ledger_usd": 1.3484104704975135,
+  "lock_sha256": "4b0eb16968aeb298fc3da870df38b3b96ee25d59801fb4412973050b966bd348",
+  "model_path": "/vol/models/models--Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28",
+  "patches_sha256": {
+    "01-binary-reward.patch": "3e05380a5eb117b268a2c59bad9aceff92a29ffeb5ae2e51de7a8bed65e2de95",
+    "02-eval-sampling-t1.patch": "c5757a854043dcb05bc6ece8c0df5234bec3e61d0f824a714d975cba7c492219"
+  },
+  "protocol": {
+    "baseline_n_rollouts": 32,
+    "ckpt_every": 5,
+    "cpu_cores": 4,
+    "dataset": "openai/gsm8k:main",
+    "dataset_revision": "740312add88f781978c0658806c59bc2815b9866",
+    "delta_max": 0.95,
+    "delta_min": 0.05,
+    "delta_mode": "auto",
+    "epsilon": 0.05,
+    "eval_ave_k": 32,
+    "eval_max_new_tokens": 256,
+    "eval_rung": "a",
+    "eval_temperature": 1.0,
+    "eval_top_p": 1.0,
+    "final_recalibration": false,
+    "gpu": "H100!",
+    "in_loop_eval": false,
+    "k_max": 32,
+    "memory_gib": 32,
+    "model_key": "QWEN2.5-7b",
+    "model_repo": "Qwen/Qwen2.5-7B-Instruct",
+    "model_snapshot_sha": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "resume_enabled": false,
+    "reward_set": [
+      1.0,
+      0.0,
+      -1.0
+    ],
+    "scale_deviation": false,
+    "seed": 0,
+    "smoke": true,
+    "train_temperature": 0.7,
+    "train_top_p": 0.9,
+    "trainconfig": {
+      "auto_delta": true,
+      "batch_size": 4,
+      "beta_kl": 0.05,
+      "dataset_config": "main",
+      "dataset_name": "openai/gsm8k",
+      "full_finetune": false,
+      "grad_clip": 0.5,
+      "k_values": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "logprob_microbatch": 1,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "lora_r": 16,
+      "lr": 2e-06,
+      "max_new_tokens": 256,
+      "max_seq_len": 512,
+      "model_key": "QWEN2.5-7b",
+      "n_cal": 40,
+      "n_train": 2000,
+      "recalibrate_every": 4,
+      "seed": 0,
+      "split_delta_calibration": false,
+      "steps": 10,
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "use_bf16": true,
+      "weight_decay": 0.01
+    },
+    "upstream_repo": "AryaFayyazi/CGRPO",
+    "upstream_sha": "dd4af76dc38a8fbbdc27ab2dc068946b9ede9f05",
+    "workspace": "W3"
+  },
+  "repo_commit": "59055487e5a9491166c380a5dacfef885ee6bdb1",
+  "repo_dirty": false,
+  "reward_set_used": [
+    1.0,
+    0.0,
+    -1.0
+  ],
+  "run_id": "t4a-w3-01",
+  "run_key": "t4a-w3-01-train-cgrpo",
+  "smoke": true,
+  "stage": "train-cgrpo",
+  "status": "CAP_REACHED",
+  "steps_done": 8,
+  "train_metrics": [
+    {
+      "arm": "cgrpo",
+      "avg_reward": 0.36764705181121826,
+      "delta": 0.05,
+      "hard_rate": 0.5,
+      "k_consumed": [
+        32,
+        32,
+        2,
+        2
+      ],
+      "k_consumed_mean": 17.0,
+      "k_generated": [
+        32,
+        32,
+        2,
+        2
+      ],
+      "k_generated_mean": 17.0,
+      "kl": 0.0,
+      "ledger_usd": 0.36950999562133335,
+      "loss": 5.95090913772583,
+      "loss_ema": 5.95090913772583,
+      "qhats": {
+        "16": 1.0,
+        "2": 1.0,
+        "32": 0.9081231202266189,
+        "4": 1.0,
+        "8": 1.0
+      },
+      "step": 1,
+      "step_seconds": 54.92750787734985,
+      "token_cost": 17396
+    },
+    {
+      "arm": "cgrpo",
+      "avg_reward": 0.05102040618658066,
+      "delta": 0.05,
+      "hard_rate": 0.75,
+      "k_consumed": [
+        32,
+        32,
+        32,
+        2
+      ],
+      "k_consumed_mean": 24.5,
+      "k_generated": [
+        32,
+        32,
+        32,
+        2
+      ],
+      "k_generated_mean": 24.5,
+      "kl": 0.00019162737589795142,
+      "ledger_usd": 0.45313106379332996,
+      "loss": 1.7926814556121826,
+      "loss_ema": 5.7429977536201475,
+      "qhats": {
+        "16": 1.0,
+        "2": 1.0,
+        "32": 0.9081231202266189,
+        "4": 1.0,
+        "8": 1.0
+      },
+      "step": 2,
+      "step_seconds": 62.276485204696655,
+      "token_cost": 25085
+    },
+    {
+      "arm": "cgrpo",
+      "avg_reward": 0.27941176295280457,
+      "delta": 0.05,
+      "hard_rate": 0.5,
+      "k_consumed": [
+        2,
+        2,
+        32,
+        32
+      ],
+      "k_consumed_mean": 17.0,
+      "k_generated": [
+        2,
+        2,
+        32,
+        32
+      ],
+      "k_generated_mean": 17.0,
+      "kl": 0.0003572677669581026,
+      "ledger_usd": 0.525893729007866,
+      "loss": 4.848546504974365,
+      "loss_ema": 5.698275191187858,
+      "qhats": {
+        "16": 1.0,
+        "2": 1.0,
+        "32": 0.9081231202266189,
+        "4": 1.0,
+        "8": 1.0
+      },
+      "step": 3,
+      "step_seconds": 54.555564641952515,
+      "token_cost": 17398
+    },
+    {
+      "arm": "cgrpo",
+      "avg_reward": 0.9210526347160339,
+      "delta": 0.05,
+      "hard_rate": 0.25,
+      "k_consumed": [
+        2,
+        2,
+        32,
+        2
+      ],
+      "k_consumed_mean": 9.5,
+      "k_generated": [
+        2,
+        2,
+        32,
+        2
+      ],
+      "k_generated_mean": 9.5,
+      "kl": 0.0009023468010127544,
+      "ledger_usd": 1.0219024248756847,
+      "loss": -1.9685848951339722,
+      "loss_ema": 5.314932186871766,
+      "qhats": {
+        "16": 0.9636853955488903,
+        "2": 1.0,
+        "32": 0.8990821645771516,
+        "4": 1.0,
+        "8": 1.0
+      },
+      "step": 4,
+      "step_seconds": 45.40226435661316,
+      "token_cost": 9690
+    },
+    {
+      "arm": "cgrpo",
+      "avg_reward": 0.3235294222831726,
+      "delta": 0.05,
+      "hard_rate": 0.5,
+      "k_consumed": [
+        2,
+        2,
+        32,
+        32
+      ],
+      "k_consumed_mean": 17.0,
+      "k_generated": [
+        2,
+        2,
+        32,
+        32
+      ],
+      "k_generated_mean": 17.0,
+      "kl": 0.00035434484016150236,
+      "ledger_usd": 1.0954182432526334,
+      "loss": 9.674783706665039,
+      "loss_ema": 5.532924762861429,
+      "qhats": {
+        "16": 0.9636853955488903,
+        "2": 1.0,
+        "32": 0.8990821645771516,
+        "4": 1.0,
+        "8": 1.0
+      },
+      "step": 5,
+      "step_seconds": 54.986894607543945,
+      "token_cost": 17394
+    },
+    {
+      "arm": "cgrpo",
+      "avg_reward": 0.3529411852359772,
+      "delta": 0.05,
+      "hard_rate": 0.5,
+      "k_consumed": [
+        2,
+        32,
+        2,
+        32
+      ],
+      "k_consumed_mean": 17.0,
+      "k_generated": [
+        2,
+        32,
+        2,
+        32
+      ],
+      "k_generated_mean": 17.0,
+      "kl": 0.00030805630376562476,
+      "ledger_usd": 1.171516555725549,
+      "loss": 10.102487564086914,
+      "loss_ema": 5.761402902922702,
+      "qhats": {
+        "16": 0.9636853955488903,
+        "2": 1.0,
+        "32": 0.8990821645771516,
+        "4": 1.0,
+        "8": 1.0
+      },
+      "step": 6,
+      "step_seconds": 54.522618770599365,
+      "token_cost": 17393
+    },
+    {
+      "arm": "cgrpo",
+      "avg_reward": 0.4765625,
+      "delta": 0.05,
+      "hard_rate": 1.0,
+      "k_consumed": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "k_consumed_mean": 32.0,
+      "k_generated": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "k_generated_mean": 32.0,
+      "kl": 0.0003708259609993547,
+      "ledger_usd": 1.2699624449690088,
+      "loss": 9.007439613342285,
+      "loss_ema": 5.923704738443681,
+      "qhats": {
+        "16": 0.9636853955488903,
+        "2": 1.0,
+        "32": 0.8990821645771516,
+        "4": 1.0,
+        "8": 1.0
+      },
+      "step": 7,
+      "step_seconds": 73.98611283302307,
+      "token_cost": 32740
+    }
+  ],
+  "upstream_sha": "dd4af76dc38a8fbbdc27ab2dc068946b9ede9f05",
+  "workspace": "W3"
+}

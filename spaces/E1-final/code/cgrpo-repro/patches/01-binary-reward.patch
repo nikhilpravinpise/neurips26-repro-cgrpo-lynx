@@ -1,0 +1,19 @@
+diff --git a/train.py b/train.py
+index ed7d0fc..78a6be4 100644
+--- a/train.py
++++ b/train.py
+@@ -869,11 +869,9 @@ def train(cfg: TrainConfig):
+                         # Verify if answer is correct (use completion, not full text)
+                         from verifier import verify_answer
+                         r = float(verify_answer(completion, gold[i], cfg.dataset_name))
+-
+-                        # Small format-shaping reward: encourage outputs with ####
+-                        # (mostly relevant for math problems)
+-                        if r == 0.0 and '####' in completion:
+-                            r = 0.1  # Partial credit for correct format
++                        # Binary reward (paper Sec. 4.4.2): the 0.1 partial credit for wrong
++                        # answers containing '####' is removed; reward set is exactly {1, 0, -1}.
++                        assert r in (0.0, 1.0), f"non-binary reward {r!r}"
+                 
+                 rewards_list.append(r)
+                 all_full_texts.append(o)

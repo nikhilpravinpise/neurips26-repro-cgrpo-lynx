@@ -1,0 +1,13 @@
+diff --git a/grader/grader.py b/grader/grader.py
+index 688c1e4..57b80d5 100644
+--- a/grader/grader.py
++++ b/grader/grader.py
+@@ -356,7 +356,7 @@ def numeric_equal(prediction: float, reference: float):
+ 
+ def symbolic_equal(a, b):
+     def _parse(s):
+-        for f in [parse_latex, parse_expr, latex2sympy]:
++        for f in [latex2sympy]:
+             try:
+                 return f(s.replace("\\\\", "\\"))
+             except:

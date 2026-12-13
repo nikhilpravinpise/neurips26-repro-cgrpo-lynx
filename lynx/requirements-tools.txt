@@ -1,0 +1,8 @@
+# Page pipeline (tools/build_p2.py, tools/check_p2.py and their tests); install on top of requirements-dev.txt
+matplotlib==3.11.2
+markdown-it-py>=3
+# optional, only for tools/screenshot_p2.py (run it with a Python that has Playwright and a Chromium)
+# playwright
+# the E7 packager (tools/package_e7.py) also needs torch (CPU is enough) and safetensors; pyarrow is optional (viewer-load check)
+safetensors
+# pyarrow

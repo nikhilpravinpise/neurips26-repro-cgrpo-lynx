@@ -1,0 +1,11 @@
+# Local driver + tests for lynx-repro (GPU work runs on Modal with lynx-repro/requirements/*.lock.txt)
+modal>=1.5.5,<1.7
+numpy
+pytest
+ruff==0.9.3
+latex2sympy2==1.9.1
+antlr4-python3-runtime==4.7.2
+sympy
+regex
+word2number
+# optional: torch (CPU) enables tests/test_probe.py; without it that file is skipped

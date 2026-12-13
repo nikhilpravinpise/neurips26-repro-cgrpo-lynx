@@ -1,0 +1,333 @@
+{
+  "protocol": {
+    "paper": "2512.05325",
+    "model": {
+      "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562"
+    },
+    "datasets": {
+      "gsm8k": {
+        "id": "openai/gsm8k",
+        "revision": "740312add88f781978c0658806c59bc2815b9866"
+      },
+      "math_train": {
+        "id": "EleutherAI/hendrycks_math",
+        "revision": "21a5633873b6a120296cce3e2df9d5550074f4a3"
+      },
+      "math500": {
+        "id": "HuggingFaceH4/MATH-500",
+        "revision": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be"
+      }
+    },
+    "deer_source": {
+      "repo": "https://github.com/iie-ycx/DEER.git",
+      "commit": "c9dd19fbffa27f841cfe47502d015b63811b4d1b"
+    },
+    "prompt": "zst",
+    "grader": "deer-utils-grader+latex2sympy2==1.9.1+antlr4==4.7.2",
+    "thinking_cap": 12740,
+    "total_cap": 13000,
+    "rollout_temperature": 0.6,
+    "eval_temperature": 0.0,
+    "cue_words": [
+      "hmm",
+      "wait",
+      "alternatively"
+    ],
+    "cue_matching": "whole-word, case-insensitive, on decoded thinking text",
+    "feature": "hidden state at cue first sub-token",
+    "feature_layers": [
+      9,
+      16,
+      28
+    ],
+    "feature_dtype": "bf16 forward, cast to fp32",
+    "events_per_rollout": 25,
+    "answer_cue": "</think> Final Answer: \\boxed{",
+    "forced_answer_max_tokens": 32,
+    "probe": {
+      "hidden": [
+        256,
+        64
+      ],
+      "activation": "GELU",
+      "optimizer": "Adam",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "loss": "class-weighted BCE (paper Eq. 9)",
+      "val_frac": 0.2,
+      "val_split": "stratified, grouped by problem",
+      "patience": 5,
+      "batch": 64,
+      "max_epochs": 50,
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "population": "incorrect cues",
+    "exit_rule": "k=ceil((m0+1)c); exit iff logit > k-th smallest incorrect-cue logit; +inf if k>m0",
+    "c_grid": [
+      0.97,
+      0.95,
+      0.9,
+      0.8,
+      0.7
+    ],
+    "subset": "minimal",
+    "subset_sizes": {
+      "train_per_cat": 140,
+      "calib_per_cat": 70
+    },
+    "subset_seed": 0,
+    "smoke": false,
+    "seed": 0,
+    "eval_policy": "replay",
+    "token_rule": "all generated + inserted tokens, Qwen tokenizer; see paper-only-spec.md s9",
+    "deer": {
+      "threshold": 0.95,
+      "policy": "avg1",
+      "points": 1,
+      "max_judge_steps": 10,
+      "prob_check_max_tokens": 20,
+      "temperature": 0.0,
+      "think_ratio_primary": 0.98,
+      "think_ratio_secondary": 0.6,
+      "max_generated_tokens": 13000
+    },
+    "bootstrap": {
+      "B": 10000,
+      "seed": 0,
+      "alpha": 0.05
+    },
+    "workspace": "W2",
+    "lock_sha256": {
+      "lynx.lock.txt": "c71fd01d9074aa3a1fad59e861331f9daf43cc37d9bb52ac4a684893d3fd88da",
+      "deer.lock.txt": "dfacb356eb484c67222f3ea66b8ee9b07f523b13bdf098a862e1655338dbff9c"
+    },
+    "code": {
+      "sha": "b662d28f103a9bcf74de84133cac2a6994a2cd45",
+      "dirty": false
+    }
+  },
+  "run_id": "lynx-minimal-seed0",
+  "attempts": 1,
+  "n_items": 1319,
+  "cot": {
+    "acc": 0.7589082638362395,
+    "mean_tokens": 3764.822592873389,
+    "too_long": 0.11448066717210008
+  },
+  "probes": {
+    "0": {
+      "m0": 4057,
+      "n_calib_cues": 7667,
+      "positive_rate_calib": 0.4708490935176731,
+      "k": {
+        "0.97": 3937,
+        "0.95": 3856,
+        "0.9": 3653,
+        "0.8": 3247,
+        "0.7": 2841
+      },
+      "thr": {
+        "0.97": 2.504204034805298,
+        "0.95": 2.196716785430908,
+        "0.9": 1.7048782110214233,
+        "0.8": 0.7865452170372009,
+        "0.7": 0.03752974793314934
+      },
+      "epochs": 7,
+      "best_val_loss": 0.49920573830604553
+    },
+    "1": {
+      "m0": 4057,
+      "n_calib_cues": 7667,
+      "positive_rate_calib": 0.4708490935176731,
+      "k": {
+        "0.97": 3937,
+        "0.95": 3856,
+        "0.9": 3653,
+        "0.8": 3247,
+        "0.7": 2841
+      },
+      "thr": {
+        "0.97": 1.9211821556091309,
+        "0.95": 1.5101299285888672,
+        "0.9": 0.944066047668457,
+        "0.8": 0.20427648723125458,
+        "0.7": -0.3505845367908478
+      },
+      "epochs": 6,
+      "best_val_loss": 0.5388584733009338
+    },
+    "2": {
+      "m0": 4057,
+      "n_calib_cues": 7667,
+      "positive_rate_calib": 0.4708490935176731,
+      "k": {
+        "0.97": 3937,
+        "0.95": 3856,
+        "0.9": 3653,
+        "0.8": 3247,
+        "0.7": 2841
+      },
+      "thr": {
+        "0.97": 2.165703535079956,
+        "0.95": 1.788337230682373,
+        "0.9": 1.1453317403793335,
+        "0.8": 0.18147654831409454,
+        "0.7": -0.5099873542785645
+      },
+      "epochs": 7,
+      "best_val_loss": 0.5617223978042603
+    }
+  },
+  "lynx_by_seed": {
+    "0": {
+      "0.97": {
+        "acc": 0.8134950720242609,
+        "mean_tokens": 1314.1084154662624,
+        "savings_pp": 65.09507730978345,
+        "exit_rate": 0.8817285822592873
+      },
+      "0.95": {
+        "acc": 0.8097043214556482,
+        "mean_tokens": 1128.043214556482,
+        "savings_pp": 70.0372809945465,
+        "exit_rate": 0.9150871872630781
+      },
+      "0.9": {
+        "acc": 0.7793783169067475,
+        "mean_tokens": 817.9461713419257,
+        "savings_pp": 78.27397835716735,
+        "exit_rate": 0.9522365428354814
+      },
+      "0.8": {
+        "acc": 0.6800606520090978,
+        "mean_tokens": 496.98483699772555,
+        "savings_pp": 86.79924950677645,
+        "exit_rate": 0.9818043972706596
+      },
+      "0.7": {
+        "acc": 0.5223654283548143,
+        "mean_tokens": 352.352539802881,
+        "savings_pp": 90.64092580431637,
+        "exit_rate": 0.9893858984078847
+      }
+    },
+    "1": {
+      "0.97": {
+        "acc": 0.8172858225928734,
+        "mean_tokens": 1608.5754359363154,
+        "savings_pp": 57.27353955585413,
+        "exit_rate": 0.8332069749810462
+      },
+      "0.95": {
+        "acc": 0.8127369219105383,
+        "mean_tokens": 1285.7028051554207,
+        "savings_pp": 65.84957794321602,
+        "exit_rate": 0.8991660348749052
+      },
+      "0.9": {
+        "acc": 0.7558756633813495,
+        "mean_tokens": 914.0090978013646,
+        "savings_pp": 75.72238597559588,
+        "exit_rate": 0.9423805913570887
+      },
+      "0.8": {
+        "acc": 0.5633055344958302,
+        "mean_tokens": 526.2888551933282,
+        "savings_pp": 86.02088565369415,
+        "exit_rate": 0.9757391963608795
+      },
+      "0.7": {
+        "acc": 0.34874905231235787,
+        "mean_tokens": 274.0280515542077,
+        "savings_pp": 92.72135552753726,
+        "exit_rate": 0.9931766489764974
+      }
+    },
+    "2": {
+      "0.97": {
+        "acc": 0.8180439727065959,
+        "mean_tokens": 1121.8150113722518,
+        "savings_pp": 70.20271251304673,
+        "exit_rate": 0.7998483699772555
+      },
+      "0.95": {
+        "acc": 0.8134950720242609,
+        "mean_tokens": 827.4473085670962,
+        "savings_pp": 78.02161222328483,
+        "exit_rate": 0.8976497346474602
+      },
+      "0.9": {
+        "acc": 0.7846853677028052,
+        "mean_tokens": 594.5018953752843,
+        "savings_pp": 84.20903294352713,
+        "exit_rate": 0.9651250947687642
+      },
+      "0.8": {
+        "acc": 0.6429112964366944,
+        "mean_tokens": 490.74905231235783,
+        "savings_pp": 86.9648824026577,
+        "exit_rate": 0.9802880970432145
+      },
+      "0.7": {
+        "acc": 0.48673237300985595,
+        "mean_tokens": 368.4548900682335,
+        "savings_pp": 90.21322038478787,
+        "exit_rate": 0.9893858984078847
+      }
+    }
+  },
+  "deer_cap_matched": {
+    "acc": 0.7680060652009097,
+    "mean_tokens": 1258.2054586808188,
+    "mean_trial_tokens": 24.014404852160727,
+    "rows_file": "data/deer/cm/rows.jsonl",
+    "rows_sha256": "0d199bfb93a9cd5b37386905a7e66b8673ca28dd1b91ee754caef483a46a9a80",
+    "n_rows": 1319,
+    "think_cap_tokens": 12740,
+    "max_think_tokens": 12741,
+    "n_rows_at_cap": 52
+  },
+  "deer_repo_setting": {
+    "n": 1319,
+    "acc": 0.7657316148597423,
+    "mean_tokens": 1062.2228961334345,
+    "mean_trial_tokens": 23.94844579226687,
+    "rows_file": "data/deer/repo/rows.jsonl",
+    "rows_sha256": "5fcfa8a0e59a9307fafad6a422791f1a2ea6536cece1c04538d1b487a56f393a",
+    "n_rows": 1319,
+    "think_cap_tokens": 7800,
+    "max_think_tokens": 7801,
+    "n_rows_at_cap": 52
+  },
+  "deer_arms_check": {
+    "checked": true,
+    "distinct_files": true,
+    "rows_identical": false,
+    "smaller_think_cap_tokens": 7800,
+    "cap_never_bound": false,
+    "legitimate": true
+  },
+  "verdict": {
+    "ids_n": 1319,
+    "savings_pp_by_c": {
+      "0.97": 65.09507730978345,
+      "0.95": 70.0372809945465,
+      "0.9": 78.27397835716735,
+      "0.8": 86.79924950677645,
+      "0.7": 90.64092580431637
+    },
+    "c_star": null,
+    "savings_nonincreasing": true,
+    "verdict": "INCONCLUSIVE",
+    "rule": "1",
+    "reasons": [
+      "no c with savings in 50-60%"
+    ]
+  }
+}

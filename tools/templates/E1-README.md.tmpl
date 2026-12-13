@@ -1,0 +1,167 @@
+---
+title: C-GRPO reproduction (2611.05591)
+emoji: 📊
+colorFrom: blue
+colorTo: indigo
+sdk: static
+pinned: false
+license: mit
+tags:
+  - arxiv:2611.05591
+  - neurips-2026
+  - reproduction
+  - grpo
+  - conformal-prediction
+  - reasoning
+  - modal
+---
+
+{{@banner}}
+# C-GRPO (arXiv {{claim.arxiv_id}}): reproduction results
+
+<p><span class="badge badge-{{@badge_class}}">{{H.verdict.value}}</span> <strong>against the card's falsification thresholds</strong></p>
+
+**Cost and time per verdict: ${{H.cost.per_verdict_usd}}** of Modal GPU ledger ({{H.cost.per_verdict_h100_h}} H100-h, both arms, training plus evaluation, H100). **Wall clock:** the two training arms ran concurrently on separate Modal workspaces; their recorded training time (logged step seconds plus calibration) was {{H.cost.train_time_h.cgrpo}} h for C-GRPO and {{H.cost.train_time_h.g32}} h for G=32, so {{H.cost.train_time_h.longest}} h for the slower arm. Evaluation, model-loading and queueing time were not recorded, so there is no measured end-to-end wall clock. **Re-run:** `bash run.sh full` prints the projected cost and the exact Modal commands, and `bash run.sh full --yes` runs them.
+
+{{@what_we_found}}
+**Rule output:** {{H.verdict.reason}}
+
+{{@table_key_numbers}}
+
+The magnitude comparison with the paper is descriptive and never changes the verdict. The verdict is about the claim card's two falsification thresholds (rollouts above {{reference.thresholds.k_max}}, or pass@1 more than {{reference.thresholds.d_margin_abs_pp}} pp below G=32). It is not a statement that the paper is right or wrong in general. **Relation to the claim card.** The official claim card's falsification clause (papers Space, [data file of this paper]({{links.card_source_url}})) is the same two-part test: mean training rollouts per prompt not well below the static G=32 arm (its example: above {{reference.thresholds.k_max}}), or pass@1 more than about {{reference.thresholds.d_margin_abs_pp}} pp below static GRPO with G=32. Our pre-registered rule makes each part operational with a {{reference.thresholds.ci_level_pct}}% interval: the rollout part falsifies when the lower end of the k-bar interval is above {{reference.thresholds.k_max}}, the accuracy part when the upper end of the D interval is below the margin, and a D interval that straddles the margin is INCONCLUSIVE rather than falsified. Headline run: `{{H.run_id}}`. Full deviation list and run record: [REPORT.md](REPORT.md).
+
+> {{claim.text}}
+
+## Figures
+
+<p><picture><source media="(max-width: 600px)" srcset="figures/kbar_steps-narrow.png"><img src="figures/kbar_steps.png" alt="Generated rollouts per prompt over training steps, with the paper's k-bar and the threshold"></picture></p>
+
+<p><picture><source media="(max-width: 600px)" srcset="figures/accuracy-narrow.png"><img src="figures/accuracy.png" alt="GSM8K accuracy: base, static G=32 and C-GRPO, primary and greedy"></picture></p>
+
+<p><picture><source media="(max-width: 600px)" srcset="figures/cost-narrow.png"><img src="figures/cost.png" alt="Ledger dollars per arm and per verdict"></picture></p>
+
+SVG versions, narrow (phone) versions and plotted-value sidecars are in `figures/`.
+
+## Paper vs ours
+
+{{@table_paper_vs_ours}}
+
+Intervals are {{reference.thresholds.ci_level_pct}}% percentile bootstrap intervals (B = {{reference.thresholds.bootstrap_b}}): over prompts for k-bar, over items for accuracy and D. They are conditional on one training seed per arm. "pending" means the stage has not finished or its file is not here yet; "not recorded" means the stage ran but did not save that field; "smoke-refused" means only a smoke run exists (never a result).
+
+## Cost and the dry-run
+
+**$/verdict: ${{H.cost.per_verdict_usd}}** ({{H.cost.per_verdict_h100_h}} H100-h), both arms, training plus evaluation.
+
+{{@table_cost}}
+
+Dollars come from the run's GPU-seconds ledger at the plan's cap rates (H100 ${{reference.ledger.h100_usd_per_h}}/h, ${{reference.ledger.rate_usd_per_h}}/h with the pinned CPU and memory), not from Modal's billing report. Arm caps: C-GRPO ${{reference.caps.train_cgrpo_usd}}, G=32 ${{reference.caps.train_g32_usd}}, each evaluation ${{reference.caps.eval_usd}}. The per-verdict figure counts only the four verdict-input stages (two training arms, two evaluations); it excludes the base-model evaluation, every gate and smoke run, failed runs and prefetch, which are listed with their own costs in [logs/INDEX.md](logs/INDEX.md).
+
+The dry-run costs **${{reference.dryrun.cost_usd}}** and makes no Modal call:
+
+```
+python cgrpo-repro/repro_cgrpo.py --stage none
+```
+
+## Honest scale
+
+- Training steps run: C-GRPO {{H.arms.cgrpo.train.steps_done}}, G=32 {{H.arms.g32.train.steps_done}}, against {{reference.pinned.steps}} in the paper (status: {{H.arms.cgrpo.train.status}} / {{H.arms.g32.train.status}}).
+- Evaluation: {{H.arms.cgrpo.eval.n_items}} of {{H.scale.eval_items_expected}} GSM8K test items, rung {{H.scale.eval_rung}}, Ave@{{reference.pinned.ave_k}} samples per item at T={{reference.pinned.eval_temperature}}. The paper evaluates fewer items.
+- Seeds on this page: {{seeds.n_runs_requested}} out of {{reference.pinned.seeds_planned}} planned (seeds {{reference.pinned.seed_first_index}} to {{reference.pinned.seed_last_index}}); a planned seed missing from the table below was not run.
+- Generation is capped at {{reference.pinned.max_new_tokens}} new tokens; truncation rates are in the table above.
+- Training attempts: C-GRPO {{H.arms.cgrpo.train.attempts}}, G=32 {{H.arms.g32.train.attempts}} (more than one means a preemption restart).
+- The arms ran in separate Modal workspaces: C-GRPO on {{H.arms.cgrpo.train.workspace}}, G=32 on {{H.arms.g32.train.workspace}}.
+
+## Seeds
+
+{{@table_seeds}}
+
+Combined statement over paired seeds: **{{seeds.combined_verdict}}** ({{seeds.combined_reason}}). k-bar across runs: mean {{seeds.k_bar_mean}}, min {{seeds.k_bar_min}}, max {{seeds.k_bar_max}} over {{seeds.n_with_k_bar}} runs. If paired seeds disagree the combined statement is INCONCLUSIVE.
+
+## Supplementary: independent greedy re-check
+
+{{@supp_recheck}}
+
+## Re-run it
+
+Everything below runs from the `code/` folder of this Space (download it, then `cd code`). The vendored upstream is copied byte for byte with its MIT `LICENSE`; the pinned container environment is `cgrpo-repro/requirements.lock`, and the local launcher needs only `requirements-local.txt`.
+
+**Dry-run, ${{reference.dryrun.cost_usd}}, no network, no Modal call.** It validates every pinned setting and prints the plan and the projected cost; the tests run on CPU only.
+
+```
+pip install -r requirements-local.txt
+python cgrpo-repro/repro_cgrpo.py --stage none
+python -m pytest tests -q
+sha256sum -c MANIFEST.sha256
+```
+
+**The whole pipeline with one command (`bash run.sh full`).** One attached `modal run` of `--stage all` on a single workspace: prefetch, both training arms (concurrently), both verdict-input evaluations and the verdict, then the base-model evaluation. `bash run.sh full` only prints the dry-run's projected cost and these commands; `bash run.sh full --yes` runs them (it spends Modal money, bounded by the caps above). If the client dies mid-run, run the same command again: `--resume-enabled` continues from the last checkpoint.
+
+```
+modal run cgrpo-repro/repro_cgrpo.py --stage all --confirm-gpu-cost --run-id full1 --workspace W1 --seed 0 --resume-enabled --eval-rung a
+modal run cgrpo-repro/repro_cgrpo.py --stage eval-base --confirm-gpu-cost --run-id full1 --workspace W1 --seed 0 --eval-rung a
+```
+
+**Smoke run of the whole pipeline on Modal.** It spends GPU money, capped at ${{reference.caps.smoke_all_usd}} in total, and is never a verdict input. It needs a Modal account (`modal setup`, or `MODAL_PROFILE` for a named profile) and refuses to start without `--confirm-gpu-cost` and a `--run-id`.
+
+```
+modal run cgrpo-repro/repro_cgrpo.py --stage all --smoke --confirm-gpu-cost --run-id smoke1
+```
+
+**The full seeds.** Per-arm caps: C-GRPO ${{reference.caps.train_cgrpo_usd}}, static G=32 ${{reference.caps.train_g32_usd}}, each evaluation ${{reference.caps.eval_usd}}. The training arms run detached and need `--resume-enabled` so a preempted container resumes from its last checkpoint. Evaluations must use the run id of their training stage. Results land in `results/<run-id>/`; `fetch-*` copies the files of a detached run from the Modal Volume (run it under the profile of the workspace that holds that arm); the verdict is computed locally from them. The first seed:
+
+```
+modal run cgrpo-repro/repro_cgrpo.py --stage prefetch --confirm-gpu-cost --run-id seed0
+modal run --detach cgrpo-repro/repro_cgrpo.py --stage train-cgrpo --confirm-gpu-cost --run-id seed0 --seed 0 --resume-enabled
+modal run --detach cgrpo-repro/repro_cgrpo.py --stage train-g32 --confirm-gpu-cost --run-id seed0 --seed 0 --resume-enabled
+modal run cgrpo-repro/repro_cgrpo.py --stage eval-cgrpo --confirm-gpu-cost --run-id seed0 --seed 0 --eval-rung a
+modal run cgrpo-repro/repro_cgrpo.py --stage eval-g32 --confirm-gpu-cost --run-id seed0 --seed 0 --eval-rung a
+modal run cgrpo-repro/repro_cgrpo.py --stage eval-base --confirm-gpu-cost --run-id seed0 --seed 0 --eval-rung a
+modal run cgrpo-repro/repro_cgrpo.py --stage fetch-cgrpo --confirm-gpu-cost --run-id seed0
+modal run cgrpo-repro/repro_cgrpo.py --stage fetch-g32 --confirm-gpu-cost --run-id seed0
+python cgrpo-repro/repro_cgrpo.py --stage verdict --run-id seed0
+```
+
+A further seed repeats the sequence with its own run id and `--seed` value (the prefetch is done once per Modal workspace), for example:
+
+```
+modal run --detach cgrpo-repro/repro_cgrpo.py --stage train-cgrpo --confirm-gpu-cost --run-id seed1 --seed 1 --resume-enabled
+modal run --detach cgrpo-repro/repro_cgrpo.py --stage train-g32 --confirm-gpu-cost --run-id seed1 --seed 1 --resume-enabled
+modal run cgrpo-repro/repro_cgrpo.py --stage eval-cgrpo --confirm-gpu-cost --run-id seed1 --seed 1 --eval-rung a
+modal run cgrpo-repro/repro_cgrpo.py --stage eval-g32 --confirm-gpu-cost --run-id seed1 --seed 1 --eval-rung a
+```
+
+Every flag above is checked against the runner's own argument parser by the test suite of the repository. `python cgrpo-repro/repro_cgrpo.py --help` lists all flags.
+
+## Code, environment, logs, artifacts
+
+- Code: the runnable code is in this Space, folder [code/]({{links.code_url}}) (the GitHub repository is private): `cgrpo-repro/` as of repo commit `{{H.protocol.repo_commit}}`, the runner and protocol tests, and `MANIFEST.sha256` with the sha256 of every file. Re-run it: see the next section. Upstream: [{{links.upstream_repo}}]({{links.upstream_url}}) at `{{links.upstream_sha}}`.
+- Environment: pinned lockfile [requirements.lock](requirements.lock), sha256 `{{H.protocol.lock_sha256}}`.
+- Entry point: [run.sh](run.sh) runs the free dry-run plan (`bash run.sh`), prints the Modal commands (`bash run.sh commands`), and has a `full` mode that prints the projected cost and the whole pipeline's commands (`bash run.sh full`) and runs them only with an explicit `--yes`.
+- Machine-readable results: [results.json](results.json) (claim id, paper value, our value, tolerance, hardware, GPU time, one entry per paper-vs-ours pair), generated from the same file as every table on this page.
+- Logs: the full output of every run, including the failed, capped and resumed ones, is in [logs/](logs/INDEX.md); the index lists each log with its run, stage and outcome. Only workspace names, local paths and Modal app URLs were replaced by neutral tokens.
+- Agent traces: Claude Code sessions (raw export, public): [neurips26-claude-code-traces]({{links.trace_cc_url}}); ML Intern greedy re-check session (raw export, public): [hf-chat-traces]({{links.trace_chat_url}}).
+- Open artifact (E3): [adapters]({{links.e3_model_url}}) and [outputs dataset]({{links.e3_dataset_url}}).
+- Pre-registration commits on this Space: [`{{links.prereg_commit}}`]({{links.prereg_commit_url}}) (text and verdict rule) and [`{{links.prereg_cleanup_commit}}`]({{links.prereg_cleanup_commit_url}}) (cleanup). The paper: [arXiv {{claim.arxiv_id}}]({{links.arxiv_url}}).
+
+## Authors' takeaway
+
+<!-- HUMAN: takeaway -->
+[Authors' takeaway pending]
+<!-- /HUMAN: takeaway -->
+
+## Why I built this
+
+<!-- HUMAN: why -->
+[Authors' note pending]
+<!-- /HUMAN: why -->
+
+## Pre-registration (published unchanged)
+
+The block below is the pre-registration text exactly as published at commit `{{links.prereg_commit}}`, byte for byte, including its own empty authors' notes section. Its "No verdict yet" status line describes that commit and is not updated; the verdict is the badge at the top of this page. Write the takeaway and the note in the two slots above, not inside this block. It is collapsed here; click the line below to read it.
+
+<details class="prereg">
+<summary>Pre-registration text, published unchanged (click to expand)</summary>
+
+{{@prereg_full}}
+
+</details>
